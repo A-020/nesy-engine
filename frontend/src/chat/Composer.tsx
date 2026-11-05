@@ -20,17 +20,19 @@ interface Props {
   busy?: boolean
   onStop?: () => void
   disabled?: boolean
+  /** Sending is not possible now (for example no model can answer), but typing still is. */
+  blocked?: boolean
   placeholder?: string
   autoFocus?: boolean
 }
 
 export const Composer = forwardRef<HTMLTextAreaElement, Props>(function Composer(
-  { value, onChange, onSend, busy = false, onStop, disabled = false,
+  { value, onChange, onSend, busy = false, onStop, disabled = false, blocked = false,
     placeholder = 'Describe your application or ask about a weakness...', autoFocus }, ref,
 ) {
   const text = value.trim()
   const tooLong = value.length > MAX_CHARS
-  const canSend = !busy && !disabled && text.length > 0 && !tooLong
+  const canSend = !busy && !disabled && !blocked && text.length > 0 && !tooLong
 
   function submit(e?: FormEvent) {
     e?.preventDefault()

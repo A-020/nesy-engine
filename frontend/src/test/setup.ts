@@ -4,10 +4,12 @@ import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
 import { resetSessions } from '@/chat/session'
+import { resetChoiceMemory } from '@/models/use-model'
 
 afterEach(() => {
   cleanup()
   resetSessions()
+  resetChoiceMemory()
   vi.unstubAllGlobals()
   if (typeof localStorage !== 'undefined') localStorage.clear()
   if (typeof document !== 'undefined') document.documentElement.className = ''

@@ -19,17 +19,22 @@ beforeEach(() => {
 })
 
 const box = () => screen.getByRole('textbox', { name: 'Message' })
+/** The model list has arrived, so a message can be sent (Task 4.16). */
+const modelReady = () => screen.findByRole('button', { name: 'Model: echo-fixture (local)' })
 const sends = () => fake.calls.filter((c) => c.method === 'POST' && c.path.endsWith('/messages'))
 
 describe('a new chat', () => {
   it('the first message creates the chat, opens it and shows the answer', async () => {
     const { router, user: u } = renderApp('/')
+    await modelReady()
     await u.type(await screen.findByRole('textbox', { name: 'Message' }), 'My login page has no rate limiting{Enter}')
     await waitFor(() => expect(here(router)).toMatch(/^\/chat\/n\d+$/))
     const conversation = await screen.findByLabelText('Conversation')
     expect(await within(conversation).findByText('My login page has no rate limiting')).toBeInTheDocument()
     expect(await screen.findByRole('article', { name: 'Assessment' })).toBeInTheDocument()
-    expect(sends()[0]?.body).toEqual({ content: 'My login page has no rate limiting' })
+    // the chosen model is sent with the message (Task 4.16): here the server default
+    expect(sends()[0]?.body).toEqual({ content: 'My login page has no rate limiting', mode: 'slm',
+                                       model: 'echo-fixture' })
     // the sidebar shows the new chat under its new title
     expect(await screen.findByRole('link', { name: 'My login page has no rate limiting' })).toBeInTheDocument()
   })
@@ -46,6 +51,7 @@ describe('a new chat', () => {
     fake.fail = (m, p) => (m === 'POST' && p === '/api/conversations'
       ? apiError(503, 'service_unavailable', 'The reasoning service is not available.') : undefined)
     const { user: u } = renderApp('/')
+    await modelReady()
     await u.type(await screen.findByRole('textbox', { name: 'Message' }), 'hello{Enter}')
     expect(await screen.findByRole('alert')).toHaveTextContent('The reasoning service is not available.')
     expect(box()).toHaveValue('hello')

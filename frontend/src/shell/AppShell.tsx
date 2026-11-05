@@ -7,6 +7,7 @@ import { Outlet } from 'react-router'
 
 import { Separator } from '@/components/ui/separator'
 import { SIDEBAR_STORAGE_KEY, SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { ModelPicker } from '@/models/ModelPicker'
 import { AppSidebar } from './AppSidebar'
 import { useCurrentTitle } from './page-title'
 
@@ -35,7 +36,7 @@ export function AppShell() {
           <SidebarTrigger aria-label="Toggle sidebar (Ctrl+B)" />
           <Separator orientation="vertical" className="mr-1 h-4!" />
           <PageTitleSlot />
-          {/* Task 4.16: the model selector and Gemini quota go here. */}
+          <div className="ml-auto"><ModelPicker /></div>
         </header>
         <div id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           <Outlet />

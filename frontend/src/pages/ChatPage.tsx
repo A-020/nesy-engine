@@ -9,6 +9,8 @@ import { Link, useParams } from 'react-router'
 
 import { api, isApiError, queryKeys } from '@/api'
 import { Composer } from '@/chat/Composer'
+import { sendFields } from '@/models/choice'
+import { useActiveModel } from '@/models/use-model'
 import { ContextBar } from '@/chat/ContextBar'
 import { MessageList } from '@/chat/MessageList'
 import {
@@ -18,6 +20,7 @@ import {
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ModelProblem } from '@/models/ModelProblem'
 import { usePageTitle } from '@/shell/page-title'
 
 export function ChatPage() {
@@ -41,6 +44,7 @@ function ChatView({ id }: { id: string }) {
   // A message the server refused (or that was stopped before it was saved) goes back in the box.
   // Read, not take: StrictMode runs this twice in development. The next send replaces it.
   const [text, setText] = useState(() => getLive(id).unsent ?? '')
+  const active = useActiveModel()
   const box = useRef<HTMLTextAreaElement>(null)
 
   const last = chat.data?.messages.at(-1)
@@ -77,7 +81,9 @@ function ChatView({ id }: { id: string }) {
   function send(message: string) {
     clearError(id)
     setText('')
-    void sendMessage(qc, id, message).then(() => {
+    if (!active.choice || !active.ready) return
+    const { mode, model } = sendFields(active.choice)
+    void sendMessage(qc, id, message, mode, model).then(() => {
       const unsent = takeUnsent(id)
       if (unsent) setText(unsent)
     })
@@ -111,7 +117,9 @@ function ChatView({ id }: { id: string }) {
             </Alert>
           )}
           <ContextBar chatId={id} indicators={chat.data.context_indicators} />
+          {active.problem && <ModelProblem text={active.problem} />}
           <Composer ref={box} autoFocus value={text} onChange={setText} onSend={send} busy={busy}
+                    blocked={!active.ready}
                     onStop={() => stopListening(id)} />
         </div>
       </div>

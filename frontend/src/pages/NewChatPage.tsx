@@ -12,6 +12,9 @@ import type { ConversationDetail } from '@/api'
 import { useMe } from '@/auth/hooks'
 import { Composer } from '@/chat/Composer'
 import { sendMessage } from '@/chat/session'
+import { sendFields } from '@/models/choice'
+import { ModelProblem } from '@/models/ModelProblem'
+import { useActiveModel } from '@/models/use-model'
 import { EXAMPLES } from '@/chats/examples'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { usePageTitle } from '@/shell/page-title'
@@ -25,8 +28,11 @@ export function NewChatPage() {
   const [error, setError] = useState<string>()
   const [creating, setCreating] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
+  const active = useActiveModel()
 
   async function send(message: string) {
+    if (!active.choice || !active.ready) return
+    const { mode, model } = sendFields(active.choice)
     setError(undefined)
     setCreating(true)
     try {
@@ -34,7 +40,7 @@ export function NewChatPage() {
       // Seed the cache, so the chat page shows the message at once.
       qc.setQueryData<ConversationDetail>(queryKeys.conversations.detail(chat.id),
         { ...chat, context_indicators: [], messages: [] })
-      void sendMessage(qc, chat.id, message)
+      void sendMessage(qc, chat.id, message, mode, model)
       navigate(`/chat/${encodeURIComponent(chat.id)}`)
     } catch (e) {
       setError(isApiError(e) ? e.message : 'The chat could not be started.')
@@ -76,7 +82,9 @@ export function NewChatPage() {
         {error && (
           <Alert variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>
         )}
-        <Composer ref={box} value={text} onChange={setText} onSend={send} disabled={creating} />
+        {active.problem && <ModelProblem text={active.problem} />}
+        <Composer ref={box} value={text} onChange={setText} onSend={send} disabled={creating}
+                  blocked={!active.ready} />
       </div>
     </div>
   )

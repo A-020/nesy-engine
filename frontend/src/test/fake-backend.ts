@@ -15,8 +15,9 @@
 import { vi } from 'vitest'
 
 import detailFixture from '@/api/fixtures/conversation_detail.json'
+import modelsFixture from '@/api/fixtures/models.json'
 import user from '@/api/fixtures/user.json'
-import type { Message } from '@/api'
+import type { Message, Models } from '@/api'
 
 export interface FakeChat {
   id: string
@@ -44,6 +45,8 @@ export interface FakeBackend {
   answer?: (chat: FakeChat, content: string) => Event[] | Response
   /** While set, the stream waits before its last event. */
   hold?: Promise<void>
+  /** GET /api/models (Task 4.16). Defaults to the real backend fixture. */
+  models: Models
 }
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -132,6 +135,7 @@ function stream(events: Event[], fake: FakeBackend, c: FakeChat, signal?: AbortS
 export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend {
   const fake: FakeBackend = {
     user, signedIn: false, down: false, chats: [], calls: [],
+    models: structuredClone(modelsFixture) as Models,
     login: () => undefined, register: () => undefined, fail: () => undefined, ...init,
   }
 
@@ -171,6 +175,8 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
         fake.signedIn = false
         return new Response(null, { status: 204 })
 
+      case 'GET /api/models':
+        return json(fake.models)
       case 'GET /api/conversations': {
         const q = (url.searchParams.get('q') ?? '').toLowerCase()
         const limit = Number(url.searchParams.get('limit') ?? 30)

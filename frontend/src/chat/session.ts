@@ -112,8 +112,9 @@ function setContext(qc: QueryClient, chatId: string, indicators: string[]) {
 
 // ------------------------------------------------------------------ sending
 
+/** `model`: the local model chosen in the menu (Task 4.16); undefined for Gemini. */
 export async function sendMessage(qc: QueryClient, chatId: string, content: string,
-                                  mode?: Mode): Promise<void> {
+                                  mode?: Mode, model?: string): Promise<void> {
   if (isBusy(getLive(chatId))) return
   const controller = new AbortController()
   controllers.set(chatId, controller)
@@ -121,7 +122,7 @@ export async function sendMessage(qc: QueryClient, chatId: string, content: stri
   let saved = false
 
   try {
-    const result = await api.messages.send(chatId, { content, mode }, {
+    const result = await api.messages.send(chatId, { content, mode, model }, {
       onMessage: (e) => {
         saved = true
         addMessage(qc, chatId, e.message, e.title)
