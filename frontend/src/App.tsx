@@ -1,9 +1,23 @@
 /**
- * Task 4.11: routes. Only a setup status page for now; the login and register
- * pages (4.12), the app shell (4.13) and the chat view (4.14) replace it.
+ * Routes.
+ *   /login, /register   guests only (Task 4.12)
+ *   /status             backend status, public (Task 4.11)
+ *   everything else     signed in only; the app shell arrives in Task 4.13
  */
 import { createBrowserRouter } from 'react-router'
+import type { RouteObject } from 'react-router'
 
+import { GuestOnly, RequireAuth } from '@/auth/guards'
+import { LoginPage } from '@/pages/auth/LoginPage'
+import { RegisterPage } from '@/pages/auth/RegisterPage'
+import { HomePlaceholder } from '@/pages/HomePlaceholder'
 import { SetupStatus } from '@/pages/SetupStatus'
 
-export const router = createBrowserRouter([{ path: '*', element: <SetupStatus /> }])
+export const routes: RouteObject[] = [
+  { path: '/login', element: <GuestOnly><LoginPage /></GuestOnly> },
+  { path: '/register', element: <GuestOnly><RegisterPage /></GuestOnly> },
+  { path: '/status', element: <SetupStatus /> },
+  { element: <RequireAuth />, children: [{ path: '*', element: <HomePlaceholder /> }] },
+]
+
+export const router = createBrowserRouter(routes)
