@@ -1,0 +1,3060 @@
+{
+  "summary": {
+    "provider": {
+      "provider": "slm",
+      "model": "qwen3:4b",
+      "prompt_version": "1.2",
+      "host": "http://localhost:11434",
+      "think": false,
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "scenarios": 40,
+    "pass_first_try": 0.85,
+    "pass_after_retry": 0.0,
+    "fallback": 0.15,
+    "deterministic": 0.7,
+    "median_words": 66.5,
+    "median_latency_ms": 5884.5,
+    "problem_types": {
+      "omitted finding": 10,
+      "added score": 4
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 53,
+      "latency_ms": 5183,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.8,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A01",
+            "name": "Broken Access Control",
+            "severity": "HIGH",
+            "score": 8.8,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "idor"
+            ],
+            "rules": [
+              "A01-R2"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078) -> privilege-escalation (T1068, T1078, T1548) -> stealth (T1078) -> discovery (T1083)",
+            "mitigations": [
+              "Deny access by default",
+              "Implement access control mechanisms centrally",
+              "Log and alert on access control failures"
+            ],
+            "related_cves": [
+              "CVE-2026-55494",
+              "CVE-2026-63695",
+              "CVE-2026-55181"
+            ]
+          }
+        ],
+        "rule_path": "[A01-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability with a score of 8.8. This finding, ID A01, means broken access control where attackers can bypass permissions. Evidence shows 'idor' was used. Attackers could exploit this to gain unauthorized access through the initial-access chain. To fix, implement access control mechanisms centrally and deny access by default.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 8.8. This finding, ID A01, means broken access control where attackers can bypass permissions. Evidence shows 'idor' was used. Attackers could exploit this to gain unauthorized access through the initial-access chain. To fix, implement access control mechanisms centrally and deny access by default.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5183,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S02",
+      "status": "FALLBACK",
+      "deterministic": true,
+      "words": 74,
+      "latency_ms": 9376,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.8,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A01",
+            "name": "Broken Access Control",
+            "severity": "HIGH",
+            "score": 8.8,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "missing access control",
+              "privilege escalation"
+            ],
+            "rules": [
+              "A01-R3",
+              "A01-R4"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078) -> privilege-escalation (T1068, T1078, T1548) -> stealth (T1078) -> discovery (T1083)",
+            "mitigations": [
+              "Deny access by default",
+              "Implement access control mechanisms centrally",
+              "Log and alert on access control failures"
+            ],
+            "related_cves": [
+              "CVE-2026-55494",
+              "CVE-2026-63695",
+              "CVE-2026-55181"
+            ]
+          }
+        ],
+        "rule_path": "[A01-R3] -> [A01-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 8.8). 1 vulnerability category identified.\n\n1. Broken Access Control (A01): HIGH, score 8.8, confidence MEDIUM.\n   Evidence: missing access control, privilege escalation. Rules: A01-R3, A01-R4.\n   Attack chain: initial-access (T1078) -> persistence (T1078) -> privilege-escalation (T1068, T1078, T1548) -> stealth (T1078) -> discovery (T1083).\n   Mitigations: Deny access by default; Implement access control mechanisms centrally; Log and alert on access control failures.\n   Related CVEs: CVE-2026-55494, CVE-2026-63695, CVE-2026-55181.\n\nRule path: [A01-R3] -> [A01-R4]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "finding A01 is not mentioned"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "finding A01 is not mentioned"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability. This weakness allows attackers to bypass access restrictions, as seen in missing access control and privilege escalation. Attackers could gain initial access, escalate privileges, and hide their activities. To fix, implement access control mechanisms centrally and log access control failures.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 4699,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability. This weakness allows attackers to bypass access restrictions, as seen in missing access control and privilege escalation. Attackers could gain initial access, escalate privileges, and hide their activities. To fix, implement access control mechanisms centrally and log access control failures.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 4677,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: finding A01 is not mentioned"
+      }
+    },
+    {
+      "id": "S03",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 55,
+      "latency_ms": 5648,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A02",
+            "name": "Cryptographic Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "md5"
+            ],
+            "rules": [
+              "A02-R2"
+            ],
+            "attack_chain": "defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557)",
+            "mitigations": [
+              "Disable deprecated protocols (SSL, TLS 1.0/1.1)",
+              "Encrypt all sensitive data at rest and in transit",
+              "Use strong encryption algorithms (AES-256, RSA-2048)"
+            ],
+            "related_cves": [
+              "CVE-2026-15638",
+              "CVE-2026-73174",
+              "CVE-2026-54586"
+            ]
+          }
+        ],
+        "rule_path": "[A02-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding (A02) indicates cryptographic failures, where the evidence shows 'md5' was used. Attackers could exploit this by accessing credentials through compromised systems, leading to data collection. To fix, disable deprecated protocols, encrypt sensitive data, and use strong encryption algorithms like AES-256 or RSA-2048.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding (A02) indicates cryptographic failures, where the evidence shows 'md5' was used. Attackers could exploit this by accessing credentials through compromised systems, leading to data collection. To fix, disable deprecated protocols, encrypt sensitive data, and use strong encryption algorithms like AES-256 or RSA-2048.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5648,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S04",
+      "status": "FALLBACK",
+      "deterministic": true,
+      "words": 78,
+      "latency_ms": 12735,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A02",
+            "name": "Cryptographic Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "http not https",
+              "plain text"
+            ],
+            "rules": [
+              "A02-C1",
+              "A02-R1",
+              "A02-R4"
+            ],
+            "attack_chain": "defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557)",
+            "mitigations": [
+              "Disable deprecated protocols (SSL, TLS 1.0/1.1)",
+              "Encrypt all sensitive data at rest and in transit",
+              "Use strong encryption algorithms (AES-256, RSA-2048)"
+            ],
+            "related_cves": [
+              "CVE-2026-15638",
+              "CVE-2026-73174",
+              "CVE-2026-54586"
+            ]
+          }
+        ],
+        "rule_path": "[A02-C1] -> [A02-R1] -> [A02-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 7.5). 1 vulnerability category identified.\n\n1. Cryptographic Failures (A02): HIGH, score 7.5, confidence HIGH.\n   Evidence: http not https, plain text. Rules: A02-C1, A02-R1, A02-R4.\n   Attack chain: defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557).\n   Mitigations: Disable deprecated protocols (SSL, TLS 1.0/1.1); Encrypt all sensitive data at rest and in transit; Use strong encryption algorithms (AES-256, RSA-2048).\n   Related CVEs: CVE-2026-15638, CVE-2026-73174, CVE-2026-54586.\n\nRule path: [A02-C1] -> [A02-R1] -> [A02-R4]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "score 1.0 is not in the JSON",
+              "score 1.1 is not in the JSON"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "score 1.0 is not in the JSON",
+              "score 1.1 is not in the JSON"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A02, indicates cryptographic failures because the application uses HTTP instead of HTTPS and plain text. Attackers could exploit this by intercepting data in transit or accessing credentials without encryption. To fix, disable deprecated protocols like SSL/TLS 1.0/1.1, encrypt sensitive data both at rest and in transit, and use strong encryption algorithms such as AES-256 or RSA-2048.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6321,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A02, indicates cryptographic failures because the application uses HTTP instead of HTTPS and plain text. Attackers could exploit this by intercepting data in transit or accessing credentials without encryption. To fix, disable deprecated protocols like SSL/TLS 1.0/1.1, encrypt sensitive data both at rest and in transit, and use strong encryption algorithms such as AES-256 or RSA-2048.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6414,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: score 1.0 is not in the JSON; score 1.1 is not in the JSON"
+      }
+    },
+    {
+      "id": "S05",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 69,
+      "latency_ms": 5898,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "no parameterized",
+              "raw sql query"
+            ],
+            "rules": [
+              "A03-C1",
+              "A03-R2",
+              "A03-R3"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          }
+        ],
+        "rule_path": "[A03-C1] -> [A03-R2] -> [A03-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means that user input is being used directly in SQL queries without proper sanitization, allowing attackers to manipulate the database. Evidence shows 'no parameterized' and 'raw sql query' were detected. Attackers could exploit this to execute arbitrary database commands. To fix, use parameterised queries, validate inputs, and apply LIMIT clauses to prevent data leaks.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means that user input is being used directly in SQL queries without proper sanitization, allowing attackers to manipulate the database. Evidence shows 'no parameterized' and 'raw sql query' were detected. Attackers could exploit this to execute arbitrary database commands. To fix, use parameterised queries, validate inputs, and apply LIMIT clauses to prevent data leaks.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5898,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S06",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 67,
+      "latency_ms": 5690,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no input validation",
+              "user input in query"
+            ],
+            "rules": [
+              "A03-R1",
+              "A03-R5"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          }
+        ],
+        "rule_path": "[A03-R1] -> [A03-R5]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means user input is not validated before being used in queries, allowing attackers to manipulate data. Evidence shows no input validation and user input in query. Attackers could exploit this to execute malicious commands. To fix, use parameterised queries, validate and sanitise all inputs, and apply LIMIT to prevent mass data disclosure.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means user input is not validated before being used in queries, allowing attackers to manipulate data. Evidence shows no input validation and user input in query. Attackers could exploit this to execute malicious commands. To fix, use parameterised queries, validate and sanitise all inputs, and apply LIMIT to prevent mass data disclosure.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5690,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S07",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 71,
+      "latency_ms": 5871,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 6.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A04",
+            "name": "Insecure Design",
+            "severity": "MEDIUM",
+            "score": 6.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "missing security requirement",
+              "no threat model"
+            ],
+            "rules": [
+              "A04-C1",
+              "A04-R2",
+              "A04-R3"
+            ],
+            "attack_chain": "impact (T1499, T1565)",
+            "mitigations": [
+              "Integrate security design patterns",
+              "Perform design-level security reviews",
+              "Use threat modelling in design phase"
+            ],
+            "related_cves": [
+              "CVE-2026-20234",
+              "CVE-2026-102709",
+              "CVE-2026-48976"
+            ]
+          }
+        ],
+        "rule_path": "[A04-C1] -> [A04-R2] -> [A04-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 vulnerability with a medium severity score of 6.5. This finding, ID A04, is called 'Insecure Design'. It means the application lacks security requirements and a threat model. Attackers could exploit this by targeting weaknesses in the design phase, such as using unauthorized access or data breaches. To fix it, developers should integrate security design patterns, conduct design-level security reviews, and use threat modelling during the design process.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 vulnerability with a medium severity score of 6.5. This finding, ID A04, is called 'Insecure Design'. It means the application lacks security requirements and a threat model. Attackers could exploit this by targeting weaknesses in the design phase, such as using unauthorized access or data breaches. To fix it, developers should integrate security design patterns, conduct design-level security reviews, and use threat modelling during the design process.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5871,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S08",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 72,
+      "latency_ms": 6079,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 6.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A04",
+            "name": "Insecure Design",
+            "severity": "MEDIUM",
+            "score": 6.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "insecure design pattern"
+            ],
+            "rules": [
+              "A04-R1"
+            ],
+            "attack_chain": "impact (T1499, T1565)",
+            "mitigations": [
+              "Integrate security design patterns",
+              "Perform design-level security reviews",
+              "Use threat modelling in design phase"
+            ],
+            "related_cves": [
+              "CVE-2026-20234",
+              "CVE-2026-102709",
+              "CVE-2026-48976"
+            ]
+          }
+        ],
+        "rule_path": "[A04-R1]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 medium severity vulnerability with a score of 6.5. This finding, ID A04, indicates an insecure design pattern that could allow attackers to exploit system weaknesses through the impact of privilege escalation (T1499, T1565). The evidence shows the design pattern is insecure, and attackers might use this to gain unauthorized access. To fix, implement security design patterns, conduct design-level security reviews, and use threat modelling during the design phase.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 medium severity vulnerability with a score of 6.5. This finding, ID A04, indicates an insecure design pattern that could allow attackers to exploit system weaknesses through the impact of privilege escalation (T1499, T1565). The evidence shows the design pattern is insecure, and attackers might use this to gain unauthorized access. To fix, implement security design patterns, conduct design-level security reviews, and use threat modelling during the design phase.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6079,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S09",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 46,
+      "latency_ms": 4815,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "HIGH",
+            "evidence": [
+              "debug mode",
+              "stack trace exposed"
+            ],
+            "rules": [
+              "A05-C2",
+              "A05-R1",
+              "A05-R4"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          }
+        ],
+        "rule_path": "[A05-C2] -> [A05-R1] -> [A05-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.0. This finding (A05) indicates that debug mode and stack traces are exposed, which attackers could use during reconnaissance to gain initial access. To fix, disable unnecessary features and suppress verbose error messages in production.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.0. This finding (A05) indicates that debug mode and stack traces are exposed, which attackers could use during reconnaissance to gain initial access. To fix, disable unnecessary features and suppress verbose error messages in production.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 4815,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S10",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 46,
+      "latency_ms": 4837,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "HIGH",
+            "evidence": [
+              "default credentials",
+              "open port"
+            ],
+            "rules": [
+              "A05-C3",
+              "A05-R2",
+              "A05-R3"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          }
+        ],
+        "rule_path": "[A05-C3] -> [A05-R2] -> [A05-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability. This finding (A05) indicates security misconfiguration, where default credentials and an open port were detected. Attackers could use these to gain initial access and escalate privileges. To fix, change default credentials, disable unused services, and suppress error messages in production.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability. This finding (A05) indicates security misconfiguration, where default credentials and an open port were detected. Attackers could use these to gain initial access and escalate privileges. To fix, change default credentials, disable unused services, and suppress error messages in production.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 4837,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S11",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 60,
+      "latency_ms": 5421,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A06",
+            "name": "Vulnerable and Outdated Components",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "HIGH",
+            "evidence": [
+              "known cve",
+              "outdated library"
+            ],
+            "rules": [
+              "A06-C1",
+              "A06-R2",
+              "A06-R4"
+            ],
+            "attack_chain": "initial-access (T1190) -> execution (T1203) -> lateral-movement (T1210)",
+            "mitigations": [
+              "Continuously monitor for vulnerabilities in dependencies",
+              "Remove unused dependencies",
+              "Subscribe to security bulletins for components used"
+            ],
+            "related_cves": []
+          }
+        ],
+        "rule_path": "[A06-C1] -> [A06-R2] -> [A06-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability. This finding (A06) means that components in the application are vulnerable due to known security issues and outdated libraries. Attackers could exploit this to gain initial access, execute code, and move laterally across systems. To fix, ensure dependencies are continuously monitored, unused libraries are removed, and security bulletins are subscribed to for components.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability. This finding (A06) means that components in the application are vulnerable due to known security issues and outdated libraries. Attackers could exploit this to gain initial access, execute code, and move laterally across systems. To fix, ensure dependencies are continuously monitored, unused libraries are removed, and security bulletins are subscribed to for components.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5421,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S12",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 67,
+      "latency_ms": 5966,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A06",
+            "name": "Vulnerable and Outdated Components",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "old version",
+              "unpatched"
+            ],
+            "rules": [
+              "A06-R3",
+              "A06-R5"
+            ],
+            "attack_chain": "initial-access (T1190) -> execution (T1203) -> lateral-movement (T1210)",
+            "mitigations": [
+              "Continuously monitor for vulnerabilities in dependencies",
+              "Remove unused dependencies",
+              "Subscribe to security bulletins for components used"
+            ],
+            "related_cves": []
+          }
+        ],
+        "rule_path": "[A06-R3] -> [A06-R5]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability with a score of 7.0. This finding (A06) means that components in the application are outdated and unpatched, as evidenced by 'old version' and 'unpatched'. An attacker could exploit this to gain initial access, execute code, and move laterally through the system. To fix, ensure dependencies are continuously monitored, unused ones are removed, and security bulletins are subscribed to for components.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.0. This finding (A06) means that components in the application are outdated and unpatched, as evidenced by 'old version' and 'unpatched'. An attacker could exploit this to gain initial access, execute code, and move laterally through the system. To fix, ensure dependencies are continuously monitored, unused ones are removed, and security bulletins are subscribed to for components.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5966,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S13",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 67,
+      "latency_ms": 5848,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "brute force",
+              "no rate limiting"
+            ],
+            "rules": [
+              "A07-C1",
+              "A07-R1",
+              "A07-R3"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          }
+        ],
+        "rule_path": "[A07-C1] -> [A07-R1] -> [A07-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A07, means weak authentication allows attackers to gain access through brute force attacks without rate limiting. Evidence shows brute force attempts and no rate limiting. Attackers could use this to try many passwords until they find one that works. To fix, implement strong password policies, multi-factor authentication, and rate limiting with account lockout.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A07, means weak authentication allows attackers to gain access through brute force attacks without rate limiting. Evidence shows brute force attempts and no rate limiting. Attackers could use this to try many passwords until they find one that works. To fix, implement strong password policies, multi-factor authentication, and rate limiting with account lockout.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5848,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S14",
+      "status": "FALLBACK",
+      "deterministic": true,
+      "words": 83,
+      "latency_ms": 10536,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "no mfa",
+              "weak password policy"
+            ],
+            "rules": [
+              "A07-C2",
+              "A07-R2",
+              "A07-R5"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          }
+        ],
+        "rule_path": "[A07-C2] -> [A07-R2] -> [A07-R5]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 7.5). 1 vulnerability category identified.\n\n1. Identification and Authentication Failures (A07): HIGH, score 7.5, confidence HIGH.\n   Evidence: no mfa, weak password policy. Rules: A07-C2, A07-R2, A07-R5.\n   Attack chain: initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550).\n   Mitigations: Enforce strong password policies; Implement multi-factor authentication; Implement rate limiting and account lockout.\n   Related CVEs: CVE-2026-18527, CVE-2026-101077, CVE-2026-62862.\n\nRule path: [A07-C2] -> [A07-R2] -> [A07-R5]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "finding A07 is not mentioned"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "finding A07 is not mentioned"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This weakness means users can access systems without proper authentication, as evidenced by weak passwords and no multi-factor authentication. Attackers could exploit this to gain initial access, escalate privileges, and move laterally across systems. To fix it, enforce strong passwords and implement multi-factor authentication.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5268,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This weakness means users can access systems without proper authentication, as evidenced by weak passwords and no multi-factor authentication. Attackers could exploit this to gain initial access, escalate privileges, and move laterally across systems. To fix it, enforce strong passwords and implement multi-factor authentication.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5268,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: finding A07 is not mentioned"
+      }
+    },
+    {
+      "id": "S15",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 65,
+      "latency_ms": 5826,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A08",
+            "name": "Software and Data Integrity Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "insecure deserialization"
+            ],
+            "rules": [
+              "A08-R1"
+            ],
+            "attack_chain": "initial-access (T1195) -> execution (T1072) -> persistence (T1554) -> lateral-movement (T1072)",
+            "mitigations": [
+              "Ensure CI/CD pipelines have integrity checks",
+              "Use secure deserialization libraries",
+              "Verify digital signatures of software packages"
+            ],
+            "related_cves": [
+              "CVE-2026-103395",
+              "CVE-2026-76834",
+              "CVE-2026-63696"
+            ]
+          }
+        ],
+        "rule_path": "[A08-R1]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This finding (A08) indicates insecure deserialization, which allows attackers to execute malicious code by manipulating serialized data. Attackers could use this to gain initial access, execute code, persist access, and move laterally across systems. To fix, ensure CI/CD pipelines have integrity checks, use secure deserialization libraries, and verify digital signatures of software packages.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This finding (A08) indicates insecure deserialization, which allows attackers to execute malicious code by manipulating serialized data. Attackers could use this to gain initial access, execute code, persist access, and move laterally across systems. To fix, ensure CI/CD pipelines have integrity checks, use secure deserialization libraries, and verify digital signatures of software packages.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5826,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S16",
+      "status": "FALLBACK",
+      "deterministic": false,
+      "words": 73,
+      "latency_ms": 12081,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A08",
+            "name": "Software and Data Integrity Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "unsigned code",
+              "unverified update"
+            ],
+            "rules": [
+              "A08-C1",
+              "A08-R3",
+              "A08-R4"
+            ],
+            "attack_chain": "initial-access (T1195) -> execution (T1072) -> persistence (T1554) -> lateral-movement (T1072)",
+            "mitigations": [
+              "Ensure CI/CD pipelines have integrity checks",
+              "Use secure deserialization libraries",
+              "Verify digital signatures of software packages"
+            ],
+            "related_cves": [
+              "CVE-2026-103395",
+              "CVE-2026-76834",
+              "CVE-2026-63696"
+            ]
+          }
+        ],
+        "rule_path": "[A08-C1] -> [A08-R3] -> [A08-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 7.5). 1 vulnerability category identified.\n\n1. Software and Data Integrity Failures (A08): HIGH, score 7.5, confidence HIGH.\n   Evidence: unsigned code, unverified update. Rules: A08-C1, A08-R3, A08-R4.\n   Attack chain: initial-access (T1195) -> execution (T1072) -> persistence (T1554) -> lateral-movement (T1072).\n   Mitigations: Ensure CI/CD pipelines have integrity checks; Use secure deserialization libraries; Verify digital signatures of software packages.\n   Related CVEs: CVE-2026-103395, CVE-2026-76834, CVE-2026-63696.\n\nRule path: [A08-C1] -> [A08-R3] -> [A08-R4]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "finding A08 is not mentioned"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "finding A08 is not mentioned"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This weakness means software updates and code are not properly verified, allowing attackers to execute malicious code. Evidence shows unsigned code and unverified updates. Attackers could use this to gain initial access, run code, persist on the system, and move laterally. To fix, ensure CI/CD pipelines have integrity checks, use secure deserialization libraries, and verify digital signatures of software packages.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5984,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This weakness means software updates and code are not properly verified, allowing attackers to execute malicious code. Evidence shows unsigned code and unverified updates. Attackers could use this to gain initial access, run code, persist on the system, and move laterally. To fix, ensure CI/CD pipelines have integrity checks, use secure deserialization libraries, and verify digital signatures of software packages.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6097,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: finding A08 is not mentioned"
+      }
+    },
+    {
+      "id": "S17",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 65,
+      "latency_ms": 5617,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 5.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "no logging",
+              "no monitoring"
+            ],
+            "rules": [
+              "A09-C1",
+              "A09-R3",
+              "A09-R4"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A09-C1] -> [A09-R3] -> [A09-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 vulnerability with a medium severity score of 5.5. This finding, ID A09, indicates security logging and monitoring failures. The evidence shows no logging and no monitoring are implemented. Attackers could exploit this by hiding their actions and impairing defenses through stealthy operations. To fix, implement centralised log management, log authentication and access control failures, and set up alerts for suspicious activity.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 vulnerability with a medium severity score of 5.5. This finding, ID A09, indicates security logging and monitoring failures. The evidence shows no logging and no monitoring are implemented. Attackers could exploit this by hiding their actions and impairing defenses through stealthy operations. To fix, implement centralised log management, log authentication and access control failures, and set up alerts for suspicious activity.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5617,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S18",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 61,
+      "latency_ms": 5376,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 5.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "audit trail missing",
+              "no alerting"
+            ],
+            "rules": [
+              "A09-R1",
+              "A09-R2"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A09-R1] -> [A09-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 medium severity vulnerability with a score of 5.5. This finding, ID A09, indicates security logging and monitoring failures where audit trails are missing and no alerts are set up. Attackers could exploit this by hiding their actions and avoiding detection. To fix, implement centralised log management, log all authentication failures, and set up alerts for suspicious activity.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 medium severity vulnerability with a score of 5.5. This finding, ID A09, indicates security logging and monitoring failures where audit trails are missing and no alerts are set up. Attackers could exploit this by hiding their actions and avoiding detection. To fix, implement centralised log management, log all authentication failures, and set up alerts for suspicious activity.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5376,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "S19",
+      "status": "FALLBACK",
+      "deterministic": true,
+      "words": 66,
+      "latency_ms": 11237,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A10",
+            "name": "Server-Side Request Forgery",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "server fetches user url",
+              "unvalidated url"
+            ],
+            "rules": [
+              "A10-C1",
+              "A10-R2",
+              "A10-R4"
+            ],
+            "attack_chain": "credential-access (T1552.005) -> discovery (T1018)",
+            "mitigations": [
+              "Disable HTTP redirections",
+              "Enforce URL schema and destination allowlists",
+              "Validate and sanitise all client-supplied URLs"
+            ],
+            "related_cves": [
+              "CVE-2026-62308",
+              "CVE-2026-55177",
+              "CVE-2026-102267"
+            ]
+          }
+        ],
+        "rule_path": "[A10-C1] -> [A10-R2] -> [A10-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 7.5). 1 vulnerability category identified.\n\n1. Server-Side Request Forgery (A10): HIGH, score 7.5, confidence HIGH.\n   Evidence: server fetches user url, unvalidated url. Rules: A10-C1, A10-R2, A10-R4.\n   Attack chain: credential-access (T1552.005) -> discovery (T1018).\n   Mitigations: Disable HTTP redirections; Enforce URL schema and destination allowlists; Validate and sanitise all client-supplied URLs.\n   Related CVEs: CVE-2026-62308, CVE-2026-55177, CVE-2026-102267.\n\nRule path: [A10-C1] -> [A10-R2] -> [A10-R4]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "finding A10 is not mentioned"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "finding A10 is not mentioned"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This vulnerability allows attackers to trick the server into fetching unauthorized URLs. Evidence shows the server fetches user-provided URLs without validation. Attackers could exploit this by sending malicious URLs to gain access to sensitive systems. To fix, disable HTTP redirections, enforce URL schema and destination allowlists, and validate all client-supplied URLs.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5599,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This vulnerability allows attackers to trick the server into fetching unauthorized URLs. Evidence shows the server fetches user-provided URLs without validation. Attackers could exploit this by sending malicious URLs to gain access to sensitive systems. To fix, disable HTTP redirections, enforce URL schema and destination allowlists, and validate all client-supplied URLs.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5638,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: finding A10 is not mentioned"
+      }
+    },
+    {
+      "id": "S20",
+      "status": "FALLBACK",
+      "deterministic": true,
+      "words": 67,
+      "latency_ms": 11777,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A10",
+            "name": "Server-Side Request Forgery",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "internal network access",
+              "server fetches user url"
+            ],
+            "rules": [
+              "A10-C2",
+              "A10-R1",
+              "A10-R2"
+            ],
+            "attack_chain": "credential-access (T1552.005) -> discovery (T1018)",
+            "mitigations": [
+              "Disable HTTP redirections",
+              "Enforce URL schema and destination allowlists",
+              "Validate and sanitise all client-supplied URLs"
+            ],
+            "related_cves": [
+              "CVE-2026-62308",
+              "CVE-2026-55177",
+              "CVE-2026-102267"
+            ]
+          }
+        ],
+        "rule_path": "[A10-C2] -> [A10-R1] -> [A10-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Overall severity: HIGH (composite CVSS 7.5). 1 vulnerability category identified.\n\n1. Server-Side Request Forgery (A10): HIGH, score 7.5, confidence HIGH.\n   Evidence: internal network access, server fetches user url. Rules: A10-C2, A10-R1, A10-R2.\n   Attack chain: credential-access (T1552.005) -> discovery (T1018).\n   Mitigations: Disable HTTP redirections; Enforce URL schema and destination allowlists; Validate and sanitise all client-supplied URLs.\n   Related CVEs: CVE-2026-62308, CVE-2026-55177, CVE-2026-102267.\n\nRule path: [A10-C2] -> [A10-R1] -> [A10-R2]",
+        "source": "fallback",
+        "attempts": 2,
+        "checks": [
+          {
+            "passed": false,
+            "problems": [
+              "finding A10 is not mentioned"
+            ]
+          },
+          {
+            "passed": false,
+            "problems": [
+              "finding A10 is not mentioned"
+            ]
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This vulnerability allows attackers to trick the server into fetching unintended URLs, which could lead to unauthorized access to internal networks. Evidence shows the server is accessing internal network resources and fetching user URLs. Attackers could exploit this by manipulating URLs to access sensitive areas. To fix, disable HTTP redirections, enforce URL schema and destination allowlists, and validate all client-supplied URLs.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5826,
+            "error": null,
+            "error_kind": null
+          },
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This vulnerability allows attackers to trick the server into fetching unintended URLs, which could lead to unauthorized access to internal networks. Evidence shows the server is accessing internal network resources and fetching user URLs. Attackers could exploit this by manipulating URLs to access sensitive areas. To fix, disable HTTP redirections, enforce URL schema and destination allowlists, and validate all client-supplied URLs.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5951,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": "fact check failed: finding A10 is not mentioned"
+      }
+    },
+    {
+      "id": "M01",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 113,
+      "latency_ms": 10293,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 3
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no parameterized",
+              "unsanitised input"
+            ],
+            "rules": [
+              "A03-R2",
+              "A03-R4"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          },
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no rate limiting"
+            ],
+            "rules": [
+              "A07-R3"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          },
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "HIGH",
+            "evidence": [
+              "stack trace exposed",
+              "verbose error"
+            ],
+            "rules": [
+              "A05-C1",
+              "A05-R4",
+              "A05-R6"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          }
+        ],
+        "rule_path": "[A05-C1] -> [A03-R2] -> [A03-R4] -> [A05-R4] -> [A05-R6] -> [A07-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "Three HIGH severity vulnerabilities were found. Finding A03 (Injection) allows attackers to manipulate queries via unsanitised input, evidenced by 'no parameterised' and 'unsanitised input', which could lead to data breaches. Fix by using parameterised queries and sanitising inputs. Finding A07 (Identification and Authentication Failures) shows weak authentication due to no rate limiting, allowing brute force attacks, evidenced by 'no rate limiting'. Fix by implementing rate limiting and strong passwords. Finding A05 (Security Misconfiguration) exposes stack traces and verbose errors, aiding attackers during reconnaissance, evidenced by 'stack trace exposed' and 'verbose error'. Fix by suppressing error messages and changing default credentials. All findings have HIGH severity and scores of 8.5, 7.5, and 7.0 respectively.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "Three HIGH severity vulnerabilities were found. Finding A03 (Injection) allows attackers to manipulate queries via unsanitised input, evidenced by 'no parameterised' and 'unsanitised input', which could lead to data breaches. Fix by using parameterised queries and sanitising inputs. Finding A07 (Identification and Authentication Failures) shows weak authentication due to no rate limiting, allowing brute force attacks, evidenced by 'no rate limiting'. Fix by implementing rate limiting and strong passwords. Finding A05 (Security Misconfiguration) exposes stack traces and verbose errors, aiding attackers during reconnaissance, evidenced by 'stack trace exposed' and 'verbose error'. Fix by suppressing error messages and changing default credentials. All findings have HIGH severity and scores of 8.5, 7.5, and 7.0 respectively.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 10293,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M02",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 80,
+      "latency_ms": 6782,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.8,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A01",
+            "name": "Broken Access Control",
+            "severity": "HIGH",
+            "score": 8.8,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "idor"
+            ],
+            "rules": [
+              "A01-R2"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078) -> privilege-escalation (T1068, T1078, T1548) -> stealth (T1078) -> discovery (T1083)",
+            "mitigations": [
+              "Deny access by default",
+              "Implement access control mechanisms centrally",
+              "Log and alert on access control failures"
+            ],
+            "related_cves": [
+              "CVE-2026-55494",
+              "CVE-2026-63695",
+              "CVE-2026-55181"
+            ]
+          },
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no logging"
+            ],
+            "rules": [
+              "A09-R3"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A01-R2] -> [A09-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 vulnerabilities with a high overall severity. Finding A01 (Broken Access Control) means users can access unauthorized resources, evidenced by IDOR issues. Attackers could exploit this to gain unauthorized access through privilege escalation. Fix by denying access by default and implementing central access controls. Finding A09 (Security Logging and Monitoring Failures) means critical events aren't logged, evidenced by no logging. Attackers could hide activities by avoiding detection. Fix by implementing centralised logging and alerting for suspicious activity.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 vulnerabilities with a high overall severity. Finding A01 (Broken Access Control) means users can access unauthorized resources, evidenced by IDOR issues. Attackers could exploit this to gain unauthorized access through privilege escalation. Fix by denying access by default and implementing central access controls. Finding A09 (Security Logging and Monitoring Failures) means critical events aren't logged, evidenced by no logging. Attackers could hide activities by avoiding detection. Fix by implementing centralised logging and alerting for suspicious activity.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6782,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M03",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 85,
+      "latency_ms": 7536,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A02",
+            "name": "Cryptographic Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "plain text"
+            ],
+            "rules": [
+              "A02-R4"
+            ],
+            "attack_chain": "defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557)",
+            "mitigations": [
+              "Disable deprecated protocols (SSL, TLS 1.0/1.1)",
+              "Encrypt all sensitive data at rest and in transit",
+              "Use strong encryption algorithms (AES-256, RSA-2048)"
+            ],
+            "related_cves": [
+              "CVE-2026-15638",
+              "CVE-2026-73174",
+              "CVE-2026-54586"
+            ]
+          },
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "weak password policy"
+            ],
+            "rules": [
+              "A07-R5"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          }
+        ],
+        "rule_path": "[A02-R4] -> [A07-R5]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 high-severity vulnerabilities. For finding A02: Cryptographic Failures means sensitive data is stored in plain text, evidenced by 'plain text'. Attackers could access credentials through this weakness, and you should disable deprecated protocols, encrypt data, and use strong encryption. For finding A07: Identification and Authentication Failures means weak password policies exist, evidenced by 'weak password policy'. Attackers could gain access using weak passwords, and you should enforce strong passwords, implement multi-factor authentication, and add account lockout. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 high-severity vulnerabilities. For finding A02: Cryptographic Failures means sensitive data is stored in plain text, evidenced by 'plain text'. Attackers could access credentials through this weakness, and you should disable deprecated protocols, encrypt data, and use strong encryption. For finding A07: Identification and Authentication Failures means weak password policies exist, evidenced by 'weak password policy'. Attackers could gain access using weak passwords, and you should enforce strong passwords, implement multi-factor authentication, and add account lockout. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 7536,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M04",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 88,
+      "latency_ms": 7078,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "unsanitised input"
+            ],
+            "rules": [
+              "A03-R4"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          },
+          {
+            "id": "A10",
+            "name": "Server-Side Request Forgery",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "server fetches user url"
+            ],
+            "rules": [
+              "A10-R2"
+            ],
+            "attack_chain": "credential-access (T1552.005) -> discovery (T1018)",
+            "mitigations": [
+              "Disable HTTP redirections",
+              "Enforce URL schema and destination allowlists",
+              "Validate and sanitise all client-supplied URLs"
+            ],
+            "related_cves": [
+              "CVE-2026-62308",
+              "CVE-2026-55177",
+              "CVE-2026-102267"
+            ]
+          }
+        ],
+        "rule_path": "[A03-R4] -> [A10-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 HIGH severity vulnerabilities. The first vulnerability (A03) means user input can be misused to execute malicious code, evidenced by unsanitised input. Attackers could exploit this to run arbitrary commands on the server. Fix by sanitising inputs and using parameterised queries. The second vulnerability (A10) allows attackers to trick the server into fetching unintended URLs, evidenced by server fetching user URLs. Attackers could steal credentials or access sensitive data. Fix by validating and sanitising URLs and disabling HTTP redirects. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 HIGH severity vulnerabilities. The first vulnerability (A03) means user input can be misused to execute malicious code, evidenced by unsanitised input. Attackers could exploit this to run arbitrary commands on the server. Fix by sanitising inputs and using parameterised queries. The second vulnerability (A10) allows attackers to trick the server into fetching unintended URLs, evidenced by server fetching user URLs. Attackers could steal credentials or access sensitive data. Fix by validating and sanitising URLs and disabling HTTP redirects. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 7078,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M05",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 87,
+      "latency_ms": 6983,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "default credentials"
+            ],
+            "rules": [
+              "A05-R2"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          },
+          {
+            "id": "A06",
+            "name": "Vulnerable and Outdated Components",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "outdated library"
+            ],
+            "rules": [
+              "A06-R4"
+            ],
+            "attack_chain": "initial-access (T1190) -> execution (T1203) -> lateral-movement (T1210)",
+            "mitigations": [
+              "Continuously monitor for vulnerabilities in dependencies",
+              "Remove unused dependencies",
+              "Subscribe to security bulletins for components used"
+            ],
+            "related_cves": []
+          }
+        ],
+        "rule_path": "[A05-R2] -> [A06-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 high-severity vulnerabilities. The first issue (A05) involves default credentials that attackers could exploit through reconnaissance and initial access, leading to system compromise. Evidence shows default credentials were detected. To fix, change all default credentials, disable unnecessary features, and suppress error messages. The second issue (A06) involves outdated libraries that attackers could use for execution and lateral movement. Evidence shows outdated libraries were detected. To fix, monitor dependencies for vulnerabilities, remove unused libraries, and subscribe to security bulletins. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 high-severity vulnerabilities. The first issue (A05) involves default credentials that attackers could exploit through reconnaissance and initial access, leading to system compromise. Evidence shows default credentials were detected. To fix, change all default credentials, disable unnecessary features, and suppress error messages. The second issue (A06) involves outdated libraries that attackers could use for execution and lateral movement. Evidence shows outdated libraries were detected. To fix, monitor dependencies for vulnerabilities, remove unused libraries, and subscribe to security bulletins. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6983,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M06",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 113,
+      "latency_ms": 8345,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A08",
+            "name": "Software and Data Integrity Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "supply chain"
+            ],
+            "rules": [
+              "A08-R2"
+            ],
+            "attack_chain": "initial-access (T1195) -> execution (T1072) -> persistence (T1554) -> lateral-movement (T1072)",
+            "mitigations": [
+              "Ensure CI/CD pipelines have integrity checks",
+              "Use secure deserialization libraries",
+              "Verify digital signatures of software packages"
+            ],
+            "related_cves": [
+              "CVE-2026-103395",
+              "CVE-2026-76834",
+              "CVE-2026-63696"
+            ]
+          },
+          {
+            "id": "A06",
+            "name": "Vulnerable and Outdated Components",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "known cve"
+            ],
+            "rules": [
+              "A06-R2"
+            ],
+            "attack_chain": "initial-access (T1190) -> execution (T1203) -> lateral-movement (T1210)",
+            "mitigations": [
+              "Continuously monitor for vulnerabilities in dependencies",
+              "Remove unused dependencies",
+              "Subscribe to security bulletins for components used"
+            ],
+            "related_cves": []
+          }
+        ],
+        "rule_path": "[A06-R2] -> [A08-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 HIGH severity vulnerabilities. For finding A08: Software and Data Integrity Failures means the system allows attackers to compromise software through supply chain attacks. Evidence shows supply chain issues. Attackers could use this to gain initial access, execute code, persist access, and move laterally. Fix by ensuring CI/CD pipelines have integrity checks, using secure deserialization libraries, and verifying digital signatures. For finding A06: Vulnerable and Outdated Components means outdated software components with known vulnerabilities. Evidence shows known CVEs. Attackers could use this to gain initial access, execute code, and move laterally. Fix by continuously monitoring dependencies, removing unused dependencies, and subscribing to security bulletins. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 HIGH severity vulnerabilities. For finding A08: Software and Data Integrity Failures means the system allows attackers to compromise software through supply chain attacks. Evidence shows supply chain issues. Attackers could use this to gain initial access, execute code, persist access, and move laterally. Fix by ensuring CI/CD pipelines have integrity checks, using secure deserialization libraries, and verifying digital signatures. For finding A06: Vulnerable and Outdated Components means outdated software components with known vulnerabilities. Evidence shows known CVEs. Attackers could use this to gain initial access, execute code, and move laterally. Fix by continuously monitoring dependencies, removing unused dependencies, and subscribing to security bulletins. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 8345,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M07",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 84,
+      "latency_ms": 6949,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.8,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A01",
+            "name": "Broken Access Control",
+            "severity": "HIGH",
+            "score": 8.8,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "bypass authorization"
+            ],
+            "rules": [
+              "A01-R1"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078) -> privilege-escalation (T1068, T1078, T1548) -> stealth (T1078) -> discovery (T1083)",
+            "mitigations": [
+              "Deny access by default",
+              "Implement access control mechanisms centrally",
+              "Log and alert on access control failures"
+            ],
+            "related_cves": [
+              "CVE-2026-55494",
+              "CVE-2026-63695",
+              "CVE-2026-55181"
+            ]
+          },
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "session not invalidated"
+            ],
+            "rules": [
+              "A07-R4"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          }
+        ],
+        "rule_path": "[A01-R1] -> [A07-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 high-severity vulnerabilities. Finding A01: Broken Access Control allows attackers to bypass authorization, which could let them access unauthorized resources. Attackers might exploit this to gain initial access and escalate privileges. Fix by denying access by default and implementing centralized access controls. Finding A07: Identification and Authentication Failures means sessions aren't invalidated, allowing attackers to reuse credentials. Attackers could use this to move laterally across systems after gaining initial access. Fix by enforcing strong passwords, multi-factor authentication, and account lockout policies.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 high-severity vulnerabilities. Finding A01: Broken Access Control allows attackers to bypass authorization, which could let them access unauthorized resources. Attackers might exploit this to gain initial access and escalate privileges. Fix by denying access by default and implementing centralized access controls. Finding A07: Identification and Authentication Failures means sessions aren't invalidated, allowing attackers to reuse credentials. Attackers could use this to move laterally across systems after gaining initial access. Fix by enforcing strong passwords, multi-factor authentication, and account lockout policies.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 6949,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M08",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 94,
+      "latency_ms": 8560,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 6.5,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A04",
+            "name": "Insecure Design",
+            "severity": "MEDIUM",
+            "score": 6.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no threat model"
+            ],
+            "rules": [
+              "A04-R3"
+            ],
+            "attack_chain": "impact (T1499, T1565)",
+            "mitigations": [
+              "Integrate security design patterns",
+              "Perform design-level security reviews",
+              "Use threat modelling in design phase"
+            ],
+            "related_cves": [
+              "CVE-2026-20234",
+              "CVE-2026-102709",
+              "CVE-2026-48976"
+            ]
+          },
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no monitoring"
+            ],
+            "rules": [
+              "A09-R4"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A04-R3] -> [A09-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 medium-severity vulnerabilities. Finding A04: Insecure Design means the application lacks a threat model, which attackers could exploit through privilege escalation (T1499) or data exfiltration (T1565). Evidence shows no threat model was defined. To fix, integrate security design patterns and perform design-level security reviews. Finding A09: Security Logging and Monitoring Failures means there's no monitoring, allowing attackers to bypass defenses (T1070) and impair security (T1685.001, T1685.002). Evidence shows no monitoring is implemented. To fix, implement centralised log management and set up alerts for suspicious activity. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 medium-severity vulnerabilities. Finding A04: Insecure Design means the application lacks a threat model, which attackers could exploit through privilege escalation (T1499) or data exfiltration (T1565). Evidence shows no threat model was defined. To fix, integrate security design patterns and perform design-level security reviews. Finding A09: Security Logging and Monitoring Failures means there's no monitoring, allowing attackers to bypass defenses (T1070) and impair security (T1685.001, T1685.002). Evidence shows no monitoring is implemented. To fix, implement centralised log management and set up alerts for suspicious activity. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 8560,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M09",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 66,
+      "latency_ms": 11913,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 2
+        },
+        "findings": [
+          {
+            "id": "A02",
+            "name": "Cryptographic Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "http not https"
+            ],
+            "rules": [
+              "A02-R1"
+            ],
+            "attack_chain": "defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557)",
+            "mitigations": [
+              "Disable deprecated protocols (SSL, TLS 1.0/1.1)",
+              "Encrypt all sensitive data at rest and in transit",
+              "Use strong encryption algorithms (AES-256, RSA-2048)"
+            ],
+            "related_cves": [
+              "CVE-2026-15638",
+              "CVE-2026-73174",
+              "CVE-2026-54586"
+            ]
+          },
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "verbose error"
+            ],
+            "rules": [
+              "A05-R6"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          }
+        ],
+        "rule_path": "[A02-R1] -> [A05-R6]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 2 high-severity vulnerabilities. The first issue (A02) means cryptographic failures due to using insecure protocols like HTTP instead of HTTPS, which attackers could exploit to intercept data. The second issue (A05) involves security misconfiguration from verbose error messages that help attackers gather information. Both issues require fixes like disabling deprecated protocols and suppressing error messages in production. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 2 high-severity vulnerabilities. The first issue (A02) means cryptographic failures due to using insecure protocols like HTTP instead of HTTPS, which attackers could exploit to intercept data. The second issue (A05) involves security misconfiguration from verbose error messages that help attackers gather information. Both issues require fixes like disabling deprecated protocols and suppressing error messages in production. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 11913,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "M10",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 127,
+      "latency_ms": 11285,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 4
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "raw sql query"
+            ],
+            "rules": [
+              "A03-R3"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          },
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no mfa"
+            ],
+            "rules": [
+              "A07-R2"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          },
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "debug mode"
+            ],
+            "rules": [
+              "A05-R1"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          },
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no logging"
+            ],
+            "rules": [
+              "A09-R3"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A03-R3] -> [A05-R1] -> [A07-R2] -> [A09-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 4 vulnerabilities with a high overall severity. Finding A03 (Injection) means user inputs were directly used in SQL queries, allowing attackers to manipulate data. Evidence: raw sql query. Attackers could execute malicious commands, and fix by using parameterised queries. Finding A07 (Identification and Authentication Failures) shows no multi-factor authentication, making accounts vulnerable. Evidence: no mfa. Attackers could steal credentials, and fix by implementing MFA. Finding A05 (Security Misconfiguration) indicates debug mode is enabled, revealing system details. Evidence: debug mode. Attackers could gather information, and fix by disabling debug features. Finding A09 (Security Logging and Monitoring Failures) shows no logging, so security events aren't recorded. Evidence: no logging. Attackers could hide activities, and fix by implementing logging and alerts. No unmatched input phrases were found.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 4 vulnerabilities with a high overall severity. Finding A03 (Injection) means user inputs were directly used in SQL queries, allowing attackers to manipulate data. Evidence: raw sql query. Attackers could execute malicious commands, and fix by using parameterised queries. Finding A07 (Identification and Authentication Failures) shows no multi-factor authentication, making accounts vulnerable. Evidence: no mfa. Attackers could steal credentials, and fix by implementing MFA. Finding A05 (Security Misconfiguration) indicates debug mode is enabled, revealing system details. Evidence: debug mode. Attackers could gather information, and fix by disabling debug features. Finding A09 (Security Logging and Monitoring Failures) shows no logging, so security events aren't recorded. Evidence: no logging. Attackers could hide activities, and fix by implementing logging and alerts. No unmatched input phrases were found.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 11285,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "V01",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 66,
+      "latency_ms": 5730,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 8.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A03",
+            "name": "Injection",
+            "severity": "HIGH",
+            "score": 8.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no parameterized",
+              "unsanitised input"
+            ],
+            "rules": [
+              "A03-R2",
+              "A03-R4"
+            ],
+            "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+            "mitigations": [
+              "Use LIMIT to prevent mass data disclosure",
+              "Use parameterised queries / prepared statements",
+              "Validate and sanitise all user inputs"
+            ],
+            "related_cves": [
+              "CVE-2026-102425",
+              "CVE-2026-103056",
+              "CVE-2026-100254"
+            ]
+          }
+        ],
+        "rule_path": "[A03-R2] -> [A03-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means user input is not properly checked or cleaned, allowing attackers to inject malicious code. Evidence shows the input is unsanitised and not parameterised. Attackers could exploit this to execute arbitrary code on the server. To fix, ensure all user inputs are validated and sanitised using parameterised queries or prepared statements.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 8.5. This finding (A03) means user input is not properly checked or cleaned, allowing attackers to inject malicious code. Evidence shows the input is unsanitised and not parameterised. Attackers could exploit this to execute arbitrary code on the server. To fix, ensure all user inputs are validated and sanitised using parameterised queries or prepared statements.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5730,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "V02",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 55,
+      "latency_ms": 5327,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A07",
+            "name": "Identification and Authentication Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "no mfa",
+              "no rate limiting"
+            ],
+            "rules": [
+              "A07-R2",
+              "A07-R3"
+            ],
+            "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+            "mitigations": [
+              "Enforce strong password policies",
+              "Implement multi-factor authentication",
+              "Implement rate limiting and account lockout"
+            ],
+            "related_cves": [
+              "CVE-2026-18527",
+              "CVE-2026-101077",
+              "CVE-2026-62862"
+            ]
+          }
+        ],
+        "rule_path": "[A07-R2] -> [A07-R3]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This finding (A07) means the system lacks strong authentication and rate limiting, as evidenced by missing MFA and rate limiting. Attackers could gain initial access and move laterally by exploiting these weaknesses. To fix, enforce strong passwords, implement MFA, and add rate limiting.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.5. This finding (A07) means the system lacks strong authentication and rate limiting, as evidenced by missing MFA and rate limiting. Attackers could gain initial access and move laterally by exploiting these weaknesses. To fix, enforce strong passwords, implement MFA, and add rate limiting.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5327,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "V03",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 66,
+      "latency_ms": 5993,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A02",
+            "name": "Cryptographic Failures",
+            "severity": "HIGH",
+            "score": 7.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "http not https",
+              "plain text"
+            ],
+            "rules": [
+              "A02-C1",
+              "A02-R1",
+              "A02-R4"
+            ],
+            "attack_chain": "defense-impairment (T1600) -> credential-access (T1040, T1552, T1557) -> discovery (T1040) -> collection (T1557)",
+            "mitigations": [
+              "Disable deprecated protocols (SSL, TLS 1.0/1.1)",
+              "Encrypt all sensitive data at rest and in transit",
+              "Use strong encryption algorithms (AES-256, RSA-2048)"
+            ],
+            "related_cves": [
+              "CVE-2026-15638",
+              "CVE-2026-73174",
+              "CVE-2026-54586"
+            ]
+          }
+        ],
+        "rule_path": "[A02-C1] -> [A02-R1] -> [A02-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A02, indicates cryptographic failures because the application uses HTTP instead of HTTPS and plain text. Attackers could exploit this by intercepting data in transit or accessing credentials without encryption. To fix, disable deprecated protocols, encrypt sensitive data both at rest and in transit, and use strong encryption algorithms like AES-256 or RSA-2048.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 high-severity vulnerability with a score of 7.5. This finding, ID A02, indicates cryptographic failures because the application uses HTTP instead of HTTPS and plain text. Attackers could exploit this by intercepting data in transit or accessing credentials without encryption. To fix, disable deprecated protocols, encrypt sensitive data both at rest and in transit, and use strong encryption algorithms like AES-256 or RSA-2048.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5993,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "V04",
+      "status": "PASS-1",
+      "deterministic": false,
+      "words": 53,
+      "latency_ms": 5131,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "HIGH",
+          "composite_score": 7.0,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A05",
+            "name": "Security Misconfiguration",
+            "severity": "HIGH",
+            "score": 7.0,
+            "confidence": "MEDIUM",
+            "evidence": [
+              "debug mode",
+              "default credentials"
+            ],
+            "rules": [
+              "A05-R1",
+              "A05-R2"
+            ],
+            "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+            "mitigations": [
+              "Change all default credentials",
+              "Disable unnecessary features and services",
+              "Suppress verbose error messages in production"
+            ],
+            "related_cves": [
+              "CVE-2026-12666",
+              "CVE-2026-12667",
+              "CVE-2026-12752"
+            ]
+          }
+        ],
+        "rule_path": "[A05-R1] -> [A05-R2]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.0. This finding (A05) indicates security misconfiguration, evidenced by debug mode and default credentials. Attackers could exploit this to gain initial access and persist on the system. To fix, change default credentials, disable unnecessary features, and suppress verbose error messages in production.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 HIGH severity vulnerability with a score of 7.0. This finding (A05) indicates security misconfiguration, evidenced by debug mode and default credentials. Attackers could exploit this to gain initial access and persist on the system. To fix, change default credentials, disable unnecessary features, and suppress verbose error messages in production.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5131,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "V05",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 65,
+      "latency_ms": 5792,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "MEDIUM",
+          "composite_score": 5.5,
+          "vulnerability_count": 1
+        },
+        "findings": [
+          {
+            "id": "A09",
+            "name": "Security Logging and Monitoring Failures",
+            "severity": "MEDIUM",
+            "score": 5.5,
+            "confidence": "HIGH",
+            "evidence": [
+              "no logging",
+              "no monitoring"
+            ],
+            "rules": [
+              "A09-C1",
+              "A09-R3",
+              "A09-R4"
+            ],
+            "attack_chain": "stealth (T1070) -> defense-impairment (T1685.001, T1685.002)",
+            "mitigations": [
+              "Implement centralised log management",
+              "Log all authentication and access control failures",
+              "Set up alerting for suspicious activity"
+            ],
+            "related_cves": [
+              "CVE-2026-92918",
+              "CVE-2025-71425",
+              "CVE-2026-55102"
+            ]
+          }
+        ],
+        "rule_path": "[A09-C1] -> [A09-R3] -> [A09-R4]",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "The analysis found 1 vulnerability with a medium severity score of 5.5. This finding, ID A09, indicates security logging and monitoring failures. The evidence shows no logging and no monitoring are implemented. Attackers could exploit this by hiding their actions and impairing defenses, as seen in the attack chain. To fix, implement centralised log management, log authentication failures, and set up alerts for suspicious activity.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "The analysis found 1 vulnerability with a medium severity score of 5.5. This finding, ID A09, indicates security logging and monitoring failures. The evidence shows no logging and no monitoring are implemented. Attackers could exploit this by hiding their actions and impairing defenses, as seen in the attack chain. To fix, implement centralised log management, log authentication failures, and set up alerts for suspicious activity.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 5792,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "N01",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 23,
+      "latency_ms": 3746,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "NONE",
+          "composite_score": 0.0,
+          "vulnerability_count": 0
+        },
+        "findings": [],
+        "rule_path": "",
+        "unmatched_input": [
+          "https enforced",
+          "parameterized queries used"
+        ]
+      },
+      "output": {
+        "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'https enforced' and 'parameterized queries used' were not recognised by the rules.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'https enforced' and 'parameterized queries used' were not recognised by the rules.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 3746,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "N02",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 23,
+      "latency_ms": 3995,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "NONE",
+          "composite_score": 0.0,
+          "vulnerability_count": 0
+        },
+        "findings": [],
+        "rule_path": "",
+        "unmatched_input": [
+          "mfa enabled",
+          "rate limiting enabled"
+        ]
+      },
+      "output": {
+        "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'mfa enabled' and 'rate limiting enabled' were not recognised by the rules.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'mfa enabled' and 'rate limiting enabled' were not recognised by the rules.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 3995,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "N03",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 23,
+      "latency_ms": 3948,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "NONE",
+          "composite_score": 0.0,
+          "vulnerability_count": 0
+        },
+        "findings": [],
+        "rule_path": "",
+        "unmatched_input": [
+          "dark mode ui",
+          "uses blockchain"
+        ]
+      },
+      "output": {
+        "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'dark mode ui' and 'uses blockchain' were not recognised by the rules.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'dark mode ui' and 'uses blockchain' were not recognised by the rules.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 3948,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "N04",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 25,
+      "latency_ms": 3965,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "NONE",
+          "composite_score": 0.0,
+          "vulnerability_count": 0
+        },
+        "findings": [],
+        "rule_path": "",
+        "unmatched_input": [
+          "all libraries up to date",
+          "logging enabled"
+        ]
+      },
+      "output": {
+        "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'all libraries up to date' and 'logging enabled' were not recognised by the rules.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "No vulnerabilities were identified. The analysis found 0 weaknesses. The phrases 'all libraries up to date' and 'logging enabled' were not recognised by the rules.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 3965,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "N05",
+      "status": "PASS-1",
+      "deterministic": true,
+      "words": 33,
+      "latency_ms": 4183,
+      "payload": {
+        "schema_version": "1.0",
+        "summary": {
+          "overall_severity": "NONE",
+          "composite_score": 0.0,
+          "vulnerability_count": 0
+        },
+        "findings": [],
+        "rule_path": "",
+        "unmatched_input": []
+      },
+      "output": {
+        "text": "No vulnerabilities were identified in the analysis. The system shows no weaknesses, with a composite score of 0.0 and overall severity of NONE. No findings were detected, and all input phrases were recognized.",
+        "source": "model",
+        "attempts": 1,
+        "checks": [
+          {
+            "passed": true,
+            "problems": []
+          }
+        ],
+        "model_results": [
+          {
+            "schema_version": "1.0",
+            "ok": true,
+            "text": "No vulnerabilities were identified in the analysis. The system shows no weaknesses, with a composite score of 0.0 and overall severity of NONE. No findings were detected, and all input phrases were recognized.",
+            "provider": "slm",
+            "model": "qwen3:4b",
+            "latency_ms": 4183,
+            "error": null,
+            "error_kind": null
+          }
+        ],
+        "fallback_reason": null
+      }
+    }
+  ]
+}

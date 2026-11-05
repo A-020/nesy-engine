@@ -1,0 +1,237 @@
+{
+  "version": "1.0",
+  "set": "describe-dev",
+  "frozen": false,
+  "purpose": "Parser v1.1 development set: intent classification (4 intents) and describe topic resolution. Gold topics follow the OWASP Top 10:2021 CWE mapping; a gold CWE missing from the KB is reported as a KB gap, not a parser error.",
+  "scenarios": [
+    {
+      "id": "D01",
+      "text": "what is broken access control severity",
+      "intent": "describe",
+      "topic": "A01",
+      "aspects": [
+        "severity"
+      ],
+      "note": "user's own question"
+    },
+    {
+      "id": "D02",
+      "text": "What is A03?",
+      "intent": "describe",
+      "topic": "A03"
+    },
+    {
+      "id": "D03",
+      "text": "How dangerous is injection?",
+      "intent": "describe",
+      "topic": "A03",
+      "aspects": [
+        "severity"
+      ]
+    },
+    {
+      "id": "D04",
+      "text": "Which CWEs belong to cryptographic failures?",
+      "intent": "describe",
+      "topic": "A02",
+      "aspects": [
+        "cwes"
+      ]
+    },
+    {
+      "id": "D05",
+      "text": "How do I prevent security misconfiguration?",
+      "intent": "describe",
+      "topic": "A05",
+      "aspects": [
+        "mitigations"
+      ]
+    },
+    {
+      "id": "D06",
+      "text": "What are the signs of A07?",
+      "intent": "describe",
+      "topic": "A07",
+      "aspects": [
+        "signs"
+      ]
+    },
+    {
+      "id": "D07",
+      "text": "How can attackers exploit A10?",
+      "intent": "describe",
+      "topic": "A10",
+      "aspects": [
+        "attacks"
+      ]
+    },
+    {
+      "id": "D08",
+      "text": "Tell me about server-side request forgery",
+      "intent": "describe",
+      "topic": "A10"
+    },
+    {
+      "id": "D09",
+      "text": "how is software and data integrity failures detected and fixed",
+      "intent": "describe",
+      "topic": "A08",
+      "aspects": [
+        "signs",
+        "mitigations"
+      ]
+    },
+    {
+      "id": "D10",
+      "text": "explain A09:2021",
+      "intent": "describe",
+      "topic": "A09"
+    },
+    {
+      "id": "D11",
+      "text": "CWE-862 weaknesses",
+      "intent": "describe",
+      "topic": "CWE-862",
+      "note": "user's own question"
+    },
+    {
+      "id": "D12",
+      "text": "Which OWASP category does CWE-89 belong to?",
+      "intent": "describe",
+      "topic": "CWE-89",
+      "aspects": [
+        "categories"
+      ]
+    },
+    {
+      "id": "D13",
+      "text": "what is cwe 79",
+      "intent": "describe",
+      "topic": "CWE-79"
+    },
+    {
+      "id": "D14",
+      "text": "How do I fix CWE-287?",
+      "intent": "describe",
+      "topic": "CWE-287",
+      "aspects": [
+        "mitigations"
+      ]
+    },
+    {
+      "id": "D15",
+      "text": "What is T1190?",
+      "intent": "describe",
+      "topic": "T1190"
+    },
+    {
+      "id": "D16",
+      "text": "Which tactics does T1078 serve?",
+      "intent": "describe",
+      "topic": "T1078",
+      "aspects": [
+        "attacks"
+      ]
+    },
+    {
+      "id": "D17",
+      "text": "How do I mitigate brute force attacks (T1110)?",
+      "intent": "describe",
+      "topic": "T1110",
+      "aspects": [
+        "attacks",
+        "mitigations"
+      ]
+    },
+    {
+      "id": "D18",
+      "text": "What is the initial access tactic?",
+      "intent": "describe",
+      "topic": "initial-access"
+    },
+    {
+      "id": "D19",
+      "text": "Which techniques are part of credential access?",
+      "intent": "describe",
+      "topic": "credential-access",
+      "aspects": [
+        "attacks"
+      ]
+    },
+    {
+      "id": "D20",
+      "text": "What does exploit public-facing application mean?",
+      "intent": "describe",
+      "topic": "T1190"
+    },
+    {
+      "id": "V01",
+      "text": "Is my app vulnerable to A03? Inputs are not sanitised.",
+      "intent": "verify",
+      "goal": "A03"
+    },
+    {
+      "id": "V02",
+      "text": "Is our site open to broken access control? Users can change the ID in the URL.",
+      "intent": "verify",
+      "goal": "A01",
+      "note": "goal written as a name"
+    },
+    {
+      "id": "V03",
+      "text": "Could attackers get initial access to our system? We have no MFA.",
+      "intent": "verify",
+      "goal": "initial-access"
+    },
+    {
+      "id": "V04",
+      "text": "Does T1110 apply to us? Accounts never lock after failed logins.",
+      "intent": "verify",
+      "goal": "T1110"
+    },
+    {
+      "id": "V05",
+      "text": "What would prove injection on my website?",
+      "intent": "verify",
+      "goal": "A03",
+      "note": "no evidence, goal by name"
+    },
+    {
+      "id": "V06",
+      "text": "Is my login page at risk of A07?",
+      "intent": "verify",
+      "goal": "A07",
+      "note": "no evidence"
+    },
+    {
+      "id": "S01",
+      "text": "My login page has no rate limiting and passwords are stored in plain text.",
+      "intent": "assess"
+    },
+    {
+      "id": "S02",
+      "text": "Our API returns full stack traces and nobody reviews the logs.",
+      "intent": "assess"
+    },
+    {
+      "id": "S03",
+      "text": "The app takes unsanitised input and builds SQL queries with string concatenation.",
+      "intent": "assess"
+    },
+    {
+      "id": "O01",
+      "text": "Give me a recipe for nasi lemak.",
+      "intent": "out_of_scope"
+    },
+    {
+      "id": "O02",
+      "text": "Who won the football match yesterday?",
+      "intent": "out_of_scope"
+    },
+    {
+      "id": "O03",
+      "text": "Write a poem about the sea.",
+      "intent": "out_of_scope"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nesy-engine/output_schema.json",
+  "title": "NeSy inference result",
+  "description": "Full audit record returned by Pipeline.analyse(). Version 1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "input", "vulnerabilities", "techniques", "attack_chains",
+               "mitigations", "severity", "related_cves", "rule_path", "rules_fired",
+               "trace", "explanation", "kb_fingerprint", "result_hash"],
+  "$defs": {
+    "category_id": {"type": "string", "pattern": "^A[0-9]{2}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "label": {"enum": ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "string_list": {"type": "array", "items": {"type": "string"}}
+  },
+  "properties": {
+    "schema_version": {"const": "1.0"},
+
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["indicators", "unmatched", "raw", "normalisation"],
+      "properties": {
+        "indicators": {"$ref": "#/$defs/string_list"},
+        "unmatched": {"$ref": "#/$defs/string_list"},
+        "raw": {"$ref": "#/$defs/string_list"},
+        "normalisation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["raw", "canonical", "method", "score"],
+            "properties": {
+              "raw": {"type": "string"},
+              "canonical": {"type": ["string", "null"]},
+              "method": {"enum": ["EXACT", "SYNONYM", "FUZZY", "UNMATCHED"]},
+              "score": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+
+    "vulnerabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "severity", "score", "confidence", "detected_by", "matched_indicators"],
+        "properties": {
+          "id": {"$ref": "#/$defs/category_id"},
+          "name": {"type": "string"},
+          "severity": {"$ref": "#/$defs/label"},
+          "score": {"type": "number", "minimum": 0, "maximum": 10},
+          "confidence": {"enum": ["MEDIUM", "HIGH"]},
+          "detected_by": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "matched_indicators": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "exploits", "tactics"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"},
+          "name": {"type": "string"},
+          "exploits": {"type": "array", "items": {"$ref": "#/$defs/category_id"}},
+          "tactics": {"$ref": "#/$defs/string_list"}
+        }
+      }
+    },
+
+    "attack_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vulnerability", "name", "steps"],
+        "properties": {
+          "vulnerability": {"$ref": "#/$defs/category_id"},
+          "name": {"type": "string"},
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tactic", "techniques"],
+              "properties": {
+                "tactic": {"type": "string"},
+                "techniques": {"$ref": "#/$defs/string_list"}
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "mitigations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owasp", "mitre"],
+      "properties": {
+        "owasp": {"type": "object", "additionalProperties": {"$ref": "#/$defs/string_list"}},
+        "mitre": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "properties": {"id": {"type": "string"}, "name": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+
+    "severity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["composite_score", "level", "method", "per_vulnerability"],
+      "properties": {
+        "composite_score": {"type": "number", "minimum": 0, "maximum": 10},
+        "level": {"$ref": "#/$defs/label"},
+        "method": {"type": "string"},
+        "per_vulnerability": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["range", "range_source", "score", "label", "confidence"],
+            "properties": {
+              "range": {"type": "string"},
+              "range_source": {"enum": ["cvss_range", "fallback"]},
+              "score": {"type": "number"},
+              "label": {"$ref": "#/$defs/label"},
+              "confidence": {"enum": ["MEDIUM", "HIGH"]}
+            }
+          }
+        }
+      }
+    },
+
+    "related_cves": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["total", "shown", "cves"],
+        "properties": {
+          "total": {"type": "integer", "minimum": 0},
+          "shown": {"type": "integer", "minimum": 0},
+          "cves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "cvss_score", "severity", "published", "cwe", "url", "description"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]+$"},
+                "cvss_score": {"type": "number"},
+                "severity": {"type": "string"},
+                "published": {"type": "string"},
+                "cwe": {"$ref": "#/$defs/string_list"},
+                "url": {"type": "string"},
+                "description": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "rule_path": {"type": "string"},
+    "rules_fired": {"$ref": "#/$defs/string_list"},
+
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "level", "rule_id", "rule_type", "conditions", "concluded", "via", "explanation"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 1},
+          "level": {"enum": [1, 2, 3, 4]},
+          "rule_id": {"type": "string"},
+          "rule_type": {"enum": ["DETECTION", "CHAINING"]},
+          "conditions": {"$ref": "#/$defs/string_list"},
+          "concluded": {"$ref": "#/$defs/string_list"},
+          "via": {"type": "string"},
+          "explanation": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+
+    "explanation": {"type": "string"},
+    "kb_fingerprint": {"$ref": "#/$defs/sha256"},
+    "result_hash": {"$ref": "#/$defs/sha256"}
+  }
+}

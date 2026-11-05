@@ -1,0 +1,322 @@
+{
+  "version": "1.0",
+  "set": "formatter_test_2",
+  "frozen": "2026-11-04",
+  "note": "Held-out TEST set 2 for the cited formatter (v2: cite-1.2 / check-1.3). Written by an AI assistant before v2 was run on any scenario. Engine input is the 'indicators' list; descriptions are empty because the formatter does not read user text. Covers new category combinations, indicators not used as main evidence before, payloads with four and five findings and unrecognised phrases. Do NOT tune on it. Run once and report as is.",
+  "scenarios": [
+    {
+      "id": "FT01",
+      "group": "single",
+      "expected": [
+        "A01"
+      ],
+      "indicators": [
+        "bypass authorization"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT02",
+      "group": "single",
+      "expected": [
+        "A02"
+      ],
+      "indicators": [
+        "weak cipher",
+        "sha1"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT03",
+      "group": "single",
+      "expected": [
+        "A03"
+      ],
+      "indicators": [
+        "raw sql query"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT04",
+      "group": "single",
+      "expected": [
+        "A04"
+      ],
+      "indicators": [
+        "insecure design pattern"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT05",
+      "group": "single",
+      "expected": [
+        "A05"
+      ],
+      "indicators": [
+        "unnecessary service"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT06",
+      "group": "single",
+      "expected": [
+        "A06"
+      ],
+      "indicators": [
+        "deprecated component"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT07",
+      "group": "single",
+      "expected": [
+        "A07"
+      ],
+      "indicators": [
+        "session not invalidated",
+        "brute force"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT08",
+      "group": "single",
+      "expected": [
+        "A08"
+      ],
+      "indicators": [
+        "supply chain"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT09",
+      "group": "single",
+      "expected": [
+        "A09"
+      ],
+      "indicators": [
+        "audit trail missing",
+        "no monitoring"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT10",
+      "group": "single",
+      "expected": [
+        "A10"
+      ],
+      "indicators": [
+        "ssrf"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT11",
+      "group": "single",
+      "expected": [
+        "A01"
+      ],
+      "indicators": [
+        "privilege escalation"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT12",
+      "group": "multi",
+      "expected": [
+        "A01",
+        "A02"
+      ],
+      "indicators": [
+        "idor",
+        "no encryption"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT13",
+      "group": "multi",
+      "expected": [
+        "A04",
+        "A06"
+      ],
+      "indicators": [
+        "no threat model",
+        "old version"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT14",
+      "group": "multi",
+      "expected": [
+        "A08",
+        "A10"
+      ],
+      "indicators": [
+        "unsigned code",
+        "unvalidated url"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT15",
+      "group": "multi",
+      "expected": [
+        "A09",
+        "A10"
+      ],
+      "indicators": [
+        "no alerting",
+        "internal network access"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT16",
+      "group": "multi",
+      "expected": [
+        "A01",
+        "A03",
+        "A10"
+      ],
+      "indicators": [
+        "missing access control",
+        "user input in query",
+        "server fetches user url"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT17",
+      "group": "multi",
+      "expected": [
+        "A02",
+        "A04",
+        "A06"
+      ],
+      "indicators": [
+        "plain text",
+        "missing security requirement",
+        "known cve"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT18",
+      "group": "multi",
+      "expected": [
+        "A05",
+        "A07",
+        "A08"
+      ],
+      "indicators": [
+        "open port",
+        "weak password policy",
+        "insecure deserialization"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT19",
+      "group": "multi",
+      "expected": [
+        "A06",
+        "A09",
+        "A10"
+      ],
+      "indicators": [
+        "unpatched",
+        "no logging",
+        "ssrf"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT20",
+      "group": "large",
+      "expected": [
+        "A01",
+        "A04",
+        "A07",
+        "A08"
+      ],
+      "indicators": [
+        "bypass authorization",
+        "insecure design pattern",
+        "no mfa",
+        "unverified update"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT21",
+      "group": "large",
+      "expected": [
+        "A02",
+        "A03",
+        "A05",
+        "A09",
+        "A10"
+      ],
+      "indicators": [
+        "md5",
+        "unsanitised input",
+        "debug mode",
+        "no monitoring",
+        "unvalidated url"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT22",
+      "group": "unmatched",
+      "expected": [],
+      "indicators": [
+        "uses blockchain"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT23",
+      "group": "unmatched",
+      "expected": [
+        "A07"
+      ],
+      "indicators": [
+        "dark mode ui",
+        "no mfa"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT24",
+      "group": "unmatched",
+      "expected": [
+        "A05",
+        "A06"
+      ],
+      "indicators": [
+        "verbose error",
+        "runs on kubernetes",
+        "outdated library"
+      ],
+      "description": ""
+    },
+    {
+      "id": "FT25",
+      "group": "negative",
+      "expected": [],
+      "indicators": [],
+      "description": ""
+    }
+  ]
+}

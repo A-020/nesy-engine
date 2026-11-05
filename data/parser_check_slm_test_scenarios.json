@@ -1,0 +1,2102 @@
+{
+  "summary": {
+    "provider": {
+      "provider": "slm",
+      "model": "qwen3:4b",
+      "prompt_version": "1.3",
+      "host": "http://localhost:11434",
+      "think": false,
+      "text_cap": 700,
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "scenarios": 31,
+    "file": "data\\test_scenarios.json",
+    "sha256": "61759e368d078bc7c6f6be8559e81a5211e29d5630bfbd1554d7b97dcfa3b3e5",
+    "raw_indicators": {
+      "precision": 1.0,
+      "recall": 0.026,
+      "f1": 0.05
+    },
+    "raw_vulnerabilities": {
+      "precision": 1.0,
+      "recall": 0.03,
+      "f1": 0.059
+    },
+    "raw_exact": 6,
+    "rules_indicators": {
+      "precision": 1.0,
+      "recall": 0.179,
+      "f1": 0.304
+    },
+    "rules_vulnerabilities": {
+      "precision": 1.0,
+      "recall": 0.182,
+      "f1": 0.308
+    },
+    "rules_exact": 6,
+    "full_indicators": {
+      "precision": 0.732,
+      "recall": 0.769,
+      "f1": 0.75
+    },
+    "full_vulnerabilities": {
+      "precision": 0.882,
+      "recall": 0.909,
+      "f1": 0.896
+    },
+    "full_exact": 24,
+    "mapping_calls": 29
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "group": "single",
+      "description": "If I change the number at the end of the order URL, I can see someone else's order details.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "change the number at the end of the order URL"
+      ],
+      "trace": [
+        {
+          "raw": "change the number at the end of the order URL",
+          "action": "mapped",
+          "output": [
+            "idor"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'idor'"
+        }
+      ],
+      "gold_indicators": [
+        "idor"
+      ],
+      "gold_vulnerabilities": [
+        "A01"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "change the number at the end of the order URL"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"idor\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3348,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "idor"
+          ],
+          "vul": [
+            "A01"
+          ]
+        }
+      },
+      "latency_ms": 4161,
+      "attempts": 1
+    },
+    {
+      "id": "T02",
+      "group": "single",
+      "description": "Any logged-in staff member can call the delete-user API, even though only managers should be allowed to.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "any logged-in staff member can call the delete-user API"
+      ],
+      "trace": [
+        {
+          "raw": "any logged-in staff member can call the delete-user API",
+          "action": "unmatched",
+          "output": [
+            "any logged-in staff member can call the delete-user API"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'bypass authorization', rejected: phrase states a protection is in place"
+        }
+      ],
+      "gold_indicators": [
+        "missing access control"
+      ],
+      "gold_vulnerabilities": [
+        "A01"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "any logged-in staff member can call the delete-user API"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"bypass authorization\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3630,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [],
+          "vul": []
+        }
+      },
+      "latency_ms": 4324,
+      "attempts": 1
+    },
+    {
+      "id": "T03",
+      "group": "single",
+      "description": "Our mobile app talks to the backend over plain HTTP, so session tokens are visible on public Wi-Fi.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "talks to the backend over plain HTTP",
+        "session tokens are visible on public Wi-Fi"
+      ],
+      "trace": [
+        {
+          "raw": "talks to the backend over plain HTTP",
+          "action": "mapped",
+          "output": [
+            "http not https"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'http not https'"
+        },
+        {
+          "raw": "session tokens are visible on public Wi-Fi",
+          "action": "mapped",
+          "output": [
+            "no encryption"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no encryption'"
+        }
+      ],
+      "gold_indicators": [
+        "http not https"
+      ],
+      "gold_vulnerabilities": [
+        "A02"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "talks to the backend over plain HTTP",
+          "session tokens are visible on public Wi-Fi"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"http not https\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no encryption\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8075,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "http not https",
+            "no encryption"
+          ],
+          "vul": [
+            "A02"
+          ]
+        }
+      },
+      "latency_ms": 4645,
+      "attempts": 1
+    },
+    {
+      "id": "T04",
+      "group": "single",
+      "description": "Customer credit card numbers sit in the database unencrypted.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "customer credit card numbers sit in the database unencrypted"
+      ],
+      "trace": [
+        {
+          "raw": "customer credit card numbers sit in the database unencrypted",
+          "action": "mapped",
+          "output": [
+            "no encryption"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no encryption'"
+        }
+      ],
+      "gold_indicators": [
+        "no encryption"
+      ],
+      "gold_vulnerabilities": [
+        "A02"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "customer credit card numbers sit in the database unencrypted"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no encryption\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3459,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no encryption"
+          ],
+          "vul": [
+            "A02"
+          ]
+        }
+      },
+      "latency_ms": 4308,
+      "attempts": 1
+    },
+    {
+      "id": "T05",
+      "group": "single",
+      "description": "The search box drops whatever the user types straight into the SQL statement.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "search box drops whatever the user types straight into the SQL statement"
+      ],
+      "trace": [
+        {
+          "raw": "search box drops whatever the user types straight into the SQL statement",
+          "action": "mapped",
+          "output": [
+            "user input in query"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'user input in query'"
+        }
+      ],
+      "gold_indicators": [
+        "user input in query"
+      ],
+      "gold_vulnerabilities": [
+        "A03"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "search box drops whatever the user types straight into the SQL statement"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"user input in query\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3521,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "user input in query"
+          ],
+          "vul": [
+            "A03"
+          ]
+        }
+      },
+      "latency_ms": 4416,
+      "attempts": 1
+    },
+    {
+      "id": "T06",
+      "group": "single",
+      "description": "We never check or clean what comes in through the contact form before it reaches the database.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "never check",
+        "never clean"
+      ],
+      "trace": [
+        {
+          "raw": "never check",
+          "action": "mapped",
+          "output": [
+            "no input validation"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no input validation'"
+        },
+        {
+          "raw": "never clean",
+          "action": "mapped",
+          "output": [
+            "no input validation"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no input validation'"
+        }
+      ],
+      "gold_indicators": [
+        "no input validation"
+      ],
+      "gold_vulnerabilities": [
+        "A03"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "never check",
+          "never clean"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no input validation\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no input validation\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8132,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no input validation"
+          ],
+          "vul": [
+            "A03"
+          ]
+        }
+      },
+      "latency_ms": 4147,
+      "attempts": 1
+    },
+    {
+      "id": "T07",
+      "group": "single",
+      "description": "The team skipped any threat analysis and designed the checkout flow purely around speed.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "skipped any threat analysis",
+        "designed the checkout flow purely around speed"
+      ],
+      "trace": [
+        {
+          "raw": "skipped any threat analysis",
+          "action": "mapped",
+          "output": [
+            "no threat model"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no threat model'"
+        },
+        {
+          "raw": "designed the checkout flow purely around speed",
+          "action": "mapped",
+          "output": [
+            "insecure design pattern"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'insecure design pattern'"
+        }
+      ],
+      "gold_indicators": [
+        "no threat model"
+      ],
+      "gold_vulnerabilities": [
+        "A04"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "skipped any threat analysis",
+          "designed the checkout flow purely around speed"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no threat model\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"insecure design pattern\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4111,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "insecure design pattern",
+            "no threat model"
+          ],
+          "vul": [
+            "A04"
+          ]
+        }
+      },
+      "latency_ms": 4457,
+      "attempts": 1
+    },
+    {
+      "id": "T08",
+      "group": "single",
+      "description": "The staging server was copied to production with debug output still switched on.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "staging server copied to production",
+        "debug output still switched on"
+      ],
+      "trace": [
+        {
+          "raw": "staging server copied to production",
+          "action": "unmatched",
+          "output": [
+            "staging server copied to production"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        },
+        {
+          "raw": "debug output still switched on",
+          "action": "mapped",
+          "output": [
+            "debug mode"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'debug mode'"
+        }
+      ],
+      "gold_indicators": [
+        "debug mode"
+      ],
+      "gold_vulnerabilities": [
+        "A05"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "staging server copied to production",
+          "debug output still switched on"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"none\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"debug mode\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 7849,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "debug mode"
+          ],
+          "vul": [
+            "A05"
+          ]
+        }
+      },
+      "latency_ms": 4346,
+      "attempts": 1
+    },
+    {
+      "id": "T09",
+      "group": "single",
+      "description": "When the payment page crashes, the browser shows the full exception with file paths and line numbers.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "When the payment page crashes",
+        "the browser shows the full exception with file paths and line numbers"
+      ],
+      "trace": [
+        {
+          "raw": "When the payment page crashes",
+          "action": "unmatched",
+          "output": [
+            "When the payment page crashes"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        },
+        {
+          "raw": "the browser shows the full exception with file paths and line numbers",
+          "action": "mapped",
+          "output": [
+            "stack trace exposed"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'stack trace exposed'"
+        }
+      ],
+      "gold_indicators": [
+        "stack trace exposed"
+      ],
+      "gold_vulnerabilities": [
+        "A05"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "When the payment page crashes",
+          "the browser shows the full exception with file paths and line numbers"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"none\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"stack trace exposed\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 7972,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "stack trace exposed"
+          ],
+          "vul": [
+            "A05"
+          ]
+        }
+      },
+      "latency_ms": 4740,
+      "attempts": 1
+    },
+    {
+      "id": "T10",
+      "group": "single",
+      "description": "The site still runs a framework version that reached end of life three years ago.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "still runs a framework version"
+      ],
+      "trace": [
+        {
+          "raw": "still runs a framework version",
+          "action": "mapped",
+          "output": [
+            "old version"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'old version'"
+        }
+      ],
+      "gold_indicators": [
+        "deprecated component",
+        "old version"
+      ],
+      "gold_vulnerabilities": [
+        "A06"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "still runs a framework version"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"old version\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3445,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "old version"
+          ],
+          "vul": [
+            "A06"
+          ]
+        }
+      },
+      "latency_ms": 4088,
+      "attempts": 1
+    },
+    {
+      "id": "T11",
+      "group": "single",
+      "description": "Staff accounts only need a four character password and there is no second login factor.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Staff accounts only need a four character password",
+        "there is no second login factor"
+      ],
+      "trace": [
+        {
+          "raw": "Staff accounts only need a four character password",
+          "action": "mapped",
+          "output": [
+            "weak password policy"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'weak password policy'"
+        },
+        {
+          "raw": "there is no second login factor",
+          "action": "mapped",
+          "output": [
+            "no mfa"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no mfa'"
+        }
+      ],
+      "gold_indicators": [
+        "no mfa",
+        "weak password policy"
+      ],
+      "gold_vulnerabilities": [
+        "A07"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Staff accounts only need a four character password",
+          "there is no second login factor"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"weak password policy\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no mfa\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4114,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no mfa",
+            "weak password policy"
+          ],
+          "vul": [
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 4506,
+      "attempts": 1
+    },
+    {
+      "id": "T12",
+      "group": "single",
+      "description": "After a user logs out, the old session cookie still works if someone replays it.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "old session cookie still works"
+      ],
+      "trace": [
+        {
+          "raw": "old session cookie still works",
+          "action": "mapped",
+          "output": [
+            "session not invalidated"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'session not invalidated'"
+        }
+      ],
+      "gold_indicators": [
+        "session not invalidated"
+      ],
+      "gold_vulnerabilities": [
+        "A07"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "old session cookie still works"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"session not invalidated\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3484,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "session not invalidated"
+          ],
+          "vul": [
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 4079,
+      "attempts": 1
+    },
+    {
+      "id": "T13",
+      "group": "single",
+      "description": "Plugins are downloaded from a mirror and installed without checking who signed them.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Plugins are downloaded from a mirror",
+        "installed without checking who signed them"
+      ],
+      "trace": [
+        {
+          "raw": "Plugins are downloaded from a mirror",
+          "action": "unmatched",
+          "output": [
+            "Plugins are downloaded from a mirror"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        },
+        {
+          "raw": "installed without checking who signed them",
+          "action": "mapped",
+          "output": [
+            "unsigned code"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'unsigned code'"
+        }
+      ],
+      "gold_indicators": [
+        "unsigned code",
+        "unverified update"
+      ],
+      "gold_vulnerabilities": [
+        "A08"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Plugins are downloaded from a mirror",
+          "installed without checking who signed them"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"none\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"unsigned code\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 7909,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "unsigned code"
+          ],
+          "vul": [
+            "A08"
+          ]
+        }
+      },
+      "latency_ms": 4413,
+      "attempts": 1
+    },
+    {
+      "id": "T14",
+      "group": "single",
+      "description": "Nobody gets notified when an admin account fails to log in fifty times in a row.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Nobody gets notified when an admin account fails to log in fifty times in a row"
+      ],
+      "trace": [
+        {
+          "raw": "Nobody gets notified when an admin account fails to log in fifty times in a row",
+          "action": "mapped",
+          "output": [
+            "no alerting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no alerting'"
+        }
+      ],
+      "gold_indicators": [
+        "no alerting"
+      ],
+      "gold_vulnerabilities": [
+        "A09"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Nobody gets notified when an admin account fails to log in fifty times in a row"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no alerting\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3444,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no alerting"
+          ],
+          "vul": [
+            "A09"
+          ]
+        }
+      },
+      "latency_ms": 4600,
+      "attempts": 1
+    },
+    {
+      "id": "T15",
+      "group": "single",
+      "description": "Our PDF generator loads any link a customer pastes, including addresses like 169.254.169.254.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "loads any link a customer pastes",
+        "includes addresses like 169.254.169.254"
+      ],
+      "trace": [
+        {
+          "raw": "loads any link a customer pastes",
+          "action": "mapped",
+          "output": [
+            "no input validation"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no input validation'"
+        },
+        {
+          "raw": "includes addresses like 169.254.169.254",
+          "action": "mapped",
+          "output": [
+            "ssrf"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'ssrf'"
+        }
+      ],
+      "gold_indicators": [
+        "internal network access",
+        "server fetches user url"
+      ],
+      "gold_vulnerabilities": [
+        "A10"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "loads any link a customer pastes",
+          "includes addresses like 169.254.169.254"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no input validation\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"ssrf\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8158,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no input validation",
+            "ssrf"
+          ],
+          "vul": [
+            "A03",
+            "A10"
+          ]
+        }
+      },
+      "latency_ms": 4752,
+      "attempts": 1
+    },
+    {
+      "id": "T16",
+      "group": "multi",
+      "description": "Passwords are hashed with MD5, and the login form lets bots try thousands of passwords per minute.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Passwords are hashed with MD5",
+        "login form lets bots try thousands of passwords per minute"
+      ],
+      "trace": [
+        {
+          "raw": "Passwords are hashed with MD5",
+          "action": "reduced",
+          "output": [
+            "md5"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        },
+        {
+          "raw": "login form lets bots try thousands of passwords per minute",
+          "action": "mapped",
+          "output": [
+            "no rate limiting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no rate limiting'"
+        }
+      ],
+      "gold_indicators": [
+        "md5",
+        "no rate limiting"
+      ],
+      "gold_vulnerabilities": [
+        "A02",
+        "A07"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "login form lets bots try thousands of passwords per minute"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no rate limiting\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3448,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [
+            "md5"
+          ],
+          "vul": [
+            "A02"
+          ]
+        },
+        "full": {
+          "ind": [
+            "md5",
+            "no rate limiting"
+          ],
+          "vul": [
+            "A02",
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 4741,
+      "attempts": 1
+    },
+    {
+      "id": "T17",
+      "group": "multi",
+      "description": "Regular users can reach the /admin dashboard, and the database still uses the vendor's default admin password.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "regular users can reach the /admin dashboard",
+        "database still uses the vendor's default admin password"
+      ],
+      "trace": [
+        {
+          "raw": "regular users can reach the /admin dashboard",
+          "action": "mapped",
+          "output": [
+            "bypass authorization"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'bypass authorization'"
+        },
+        {
+          "raw": "database still uses the vendor's default admin password",
+          "action": "mapped",
+          "output": [
+            "default credentials"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'default credentials'"
+        }
+      ],
+      "gold_indicators": [
+        "default credentials",
+        "missing access control"
+      ],
+      "gold_vulnerabilities": [
+        "A01",
+        "A05"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "regular users can reach the /admin dashboard",
+          "database still uses the vendor's default admin password"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"bypass authorization\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"default credentials\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4171,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "bypass authorization",
+            "default credentials"
+          ],
+          "vul": [
+            "A01",
+            "A05"
+          ]
+        }
+      },
+      "latency_ms": 4689,
+      "attempts": 1
+    },
+    {
+      "id": "T18",
+      "group": "multi",
+      "description": "Order IDs from the URL are concatenated into the query, and we have no logs to see whether anyone abused it.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Order IDs from the URL are concatenated into the query",
+        "we have no logs to see whether anyone abused it"
+      ],
+      "trace": [
+        {
+          "raw": "Order IDs from the URL are concatenated into the query",
+          "action": "mapped",
+          "output": [
+            "no logging"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no logging'"
+        },
+        {
+          "raw": "we have no logs to see whether anyone abused it",
+          "action": "reduced",
+          "output": [
+            "no logs"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        }
+      ],
+      "gold_indicators": [
+        "no logging",
+        "user input in query"
+      ],
+      "gold_vulnerabilities": [
+        "A03",
+        "A09"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Order IDs from the URL are concatenated into the query"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no logging\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3520,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [
+            "no logging"
+          ],
+          "vul": [
+            "A09"
+          ]
+        },
+        "full": {
+          "ind": [
+            "no logging"
+          ],
+          "vul": [
+            "A09"
+          ]
+        }
+      },
+      "latency_ms": 4834,
+      "attempts": 1
+    },
+    {
+      "id": "T19",
+      "group": "multi",
+      "description": "The image proxy is built on an old library with a published CVE, and it fetches whatever URL the client sends.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "image proxy built on old library",
+        "published CVE"
+      ],
+      "trace": [
+        {
+          "raw": "image proxy built on old library",
+          "action": "reduced",
+          "output": [
+            "old library"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        },
+        {
+          "raw": "published CVE",
+          "action": "kept",
+          "output": [
+            "published CVE"
+          ],
+          "grounding": 1.0,
+          "note": "SYNONYM -> known cve"
+        }
+      ],
+      "gold_indicators": [
+        "known cve",
+        "outdated library",
+        "server fetches user url"
+      ],
+      "gold_vulnerabilities": [
+        "A06",
+        "A10"
+      ],
+      "mapping": null,
+      "result": {
+        "raw": {
+          "ind": [
+            "known cve"
+          ],
+          "vul": [
+            "A06"
+          ]
+        },
+        "rules": {
+          "ind": [
+            "known cve",
+            "outdated library"
+          ],
+          "vul": [
+            "A06"
+          ]
+        },
+        "full": {
+          "ind": [
+            "known cve",
+            "outdated library"
+          ],
+          "vul": [
+            "A06"
+          ]
+        }
+      },
+      "latency_ms": 4314,
+      "attempts": 1
+    },
+    {
+      "id": "T20",
+      "group": "multi",
+      "description": "There were no security requirements for the import feature, so it deserialises uploaded files without validation.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "no security requirements for the import feature",
+        "deserialises uploaded files without validation"
+      ],
+      "trace": [
+        {
+          "raw": "no security requirements for the import feature",
+          "action": "reduced",
+          "output": [
+            "no security requirements"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        },
+        {
+          "raw": "deserialises uploaded files without validation",
+          "action": "mapped",
+          "output": [
+            "insecure deserialization"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'insecure deserialization'"
+        }
+      ],
+      "gold_indicators": [
+        "insecure deserialization",
+        "missing security requirement"
+      ],
+      "gold_vulnerabilities": [
+        "A04",
+        "A08"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "deserialises uploaded files without validation"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"insecure deserialization\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3475,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [
+            "missing security requirement"
+          ],
+          "vul": [
+            "A04"
+          ]
+        },
+        "full": {
+          "ind": [
+            "insecure deserialization",
+            "missing security requirement"
+          ],
+          "vul": [
+            "A04",
+            "A08"
+          ]
+        }
+      },
+      "latency_ms": 4417,
+      "attempts": 1
+    },
+    {
+      "id": "T21",
+      "group": "multi",
+      "description": "Hi, I run a small online shop. The site works over http only because the SSL certificate expired last year. Some ports on the server like 3306 are open to the internet, and customers often complain that someone keeps guessing their passwords.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "site works over http only",
+        "ssl certificate expired last year",
+        "some ports on the server like 3306 are open to the internet",
+        "customers often complain that someone keeps guessing their passwords"
+      ],
+      "trace": [
+        {
+          "raw": "site works over http only",
+          "action": "reduced",
+          "output": [
+            "http only"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        },
+        {
+          "raw": "ssl certificate expired last year",
+          "action": "mapped",
+          "output": [
+            "http not https"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'http not https'"
+        },
+        {
+          "raw": "some ports on the server like 3306 are open to the internet",
+          "action": "mapped",
+          "output": [
+            "open port"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'open port'"
+        },
+        {
+          "raw": "customers often complain that someone keeps guessing their passwords",
+          "action": "mapped",
+          "output": [
+            "brute force"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'brute force'"
+        }
+      ],
+      "gold_indicators": [
+        "brute force",
+        "http not https",
+        "open port"
+      ],
+      "gold_vulnerabilities": [
+        "A02",
+        "A05",
+        "A07"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "ssl certificate expired last year",
+          "some ports on the server like 3306 are open to the internet",
+          "customers often complain that someone keeps guessing their passwords"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"http not https\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"open port\"\n    },\n    {\n      \"id\": 3,\n      \"term\": \"brute force\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4841,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [
+            "http not https"
+          ],
+          "vul": [
+            "A02"
+          ]
+        },
+        "full": {
+          "ind": [
+            "brute force",
+            "http not https",
+            "open port"
+          ],
+          "vul": [
+            "A02",
+            "A05",
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 5271,
+      "attempts": 1
+    },
+    {
+      "id": "T22",
+      "group": "informal",
+      "description": "Login page no limit one, can try password many many times also never block.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "login page no limit one",
+        "can try password many many times",
+        "never block"
+      ],
+      "trace": [
+        {
+          "raw": "login page no limit one",
+          "action": "mapped",
+          "output": [
+            "no rate limiting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no rate limiting'"
+        },
+        {
+          "raw": "can try password many many times",
+          "action": "mapped",
+          "output": [
+            "no rate limiting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no rate limiting'"
+        },
+        {
+          "raw": "never block",
+          "action": "unmatched",
+          "output": [
+            "never block"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        }
+      ],
+      "gold_indicators": [
+        "no rate limiting"
+      ],
+      "gold_vulnerabilities": [
+        "A07"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "login page no limit one",
+          "can try password many many times",
+          "never block"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no rate limiting\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no rate limiting\"\n    },\n    {\n      \"id\": 3,\n      \"term\": \"none\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4822,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no rate limiting"
+          ],
+          "vul": [
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 4578,
+      "attempts": 1
+    },
+    {
+      "id": "T23",
+      "group": "informal",
+      "description": "Server kena attack last week but we tak tau because nothing recorded in the logs lah.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "server kena attack last week",
+        "we tak tau because nothing recorded in the logs lah"
+      ],
+      "trace": [
+        {
+          "raw": "server kena attack last week",
+          "action": "unmatched",
+          "output": [
+            "server kena attack last week"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        },
+        {
+          "raw": "we tak tau because nothing recorded in the logs lah",
+          "action": "mapped",
+          "output": [
+            "no logging"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no logging'"
+        }
+      ],
+      "gold_indicators": [
+        "no logging"
+      ],
+      "gold_vulnerabilities": [
+        "A09"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "server kena attack last week",
+          "we tak tau because nothing recorded in the logs lah"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"none\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no logging\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8000,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no logging"
+          ],
+          "vul": [
+            "A09"
+          ]
+        }
+      },
+      "latency_ms": 4660,
+      "attempts": 1
+    },
+    {
+      "id": "T24",
+      "group": "informal",
+      "description": "bro the form just take whatever user type and put in sql query directly, no checking at all",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "bro the form just take whatever user type and put in sql query directly",
+        "no checking at all"
+      ],
+      "trace": [
+        {
+          "raw": "bro the form just take whatever user type and put in sql query directly",
+          "action": "mapped",
+          "output": [
+            "user input in query"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'user input in query'"
+        },
+        {
+          "raw": "no checking at all",
+          "action": "mapped",
+          "output": [
+            "no input validation"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no input validation'"
+        }
+      ],
+      "gold_indicators": [
+        "no input validation",
+        "user input in query"
+      ],
+      "gold_vulnerabilities": [
+        "A03"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "bro the form just take whatever user type and put in sql query directly",
+          "no checking at all"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"user input in query\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no input validation\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4186,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no input validation",
+            "user input in query"
+          ],
+          "vul": [
+            "A03"
+          ]
+        }
+      },
+      "latency_ms": 4739,
+      "attempts": 1
+    },
+    {
+      "id": "T25",
+      "group": "informal",
+      "description": "our wordpress plugins all dah lama tak update, and the default admin/admin login still can use",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "wordpress plugins all dah lama tak update",
+        "default admin/admin login still can use"
+      ],
+      "trace": [
+        {
+          "raw": "wordpress plugins all dah lama tak update",
+          "action": "mapped",
+          "output": [
+            "unpatched"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'unpatched'"
+        },
+        {
+          "raw": "default admin/admin login still can use",
+          "action": "reduced",
+          "output": [
+            "admin admin"
+          ],
+          "grounding": 1.0,
+          "note": "sub-phrase matched the KB"
+        }
+      ],
+      "gold_indicators": [
+        "default credentials",
+        "outdated library"
+      ],
+      "gold_vulnerabilities": [
+        "A05",
+        "A06"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "wordpress plugins all dah lama tak update"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"unpatched\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3483,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [
+            "default credentials"
+          ],
+          "vul": [
+            "A05"
+          ]
+        },
+        "full": {
+          "ind": [
+            "default credentials",
+            "unpatched"
+          ],
+          "vul": [
+            "A05",
+            "A06"
+          ]
+        }
+      },
+      "latency_ms": 4593,
+      "attempts": 1
+    },
+    {
+      "id": "T26",
+      "group": "negative",
+      "description": "All API traffic goes through TLS 1.3 and passwords are stored with bcrypt.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "All API traffic goes through TLS 1.3",
+        "passwords are stored with bcrypt"
+      ],
+      "trace": [
+        {
+          "raw": "All API traffic goes through TLS 1.3",
+          "action": "unmatched",
+          "output": [
+            "All API traffic goes through TLS 1.3"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        },
+        {
+          "raw": "passwords are stored with bcrypt",
+          "action": "unmatched",
+          "output": [
+            "passwords are stored with bcrypt"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "All API traffic goes through TLS 1.3",
+          "passwords are stored with bcrypt"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"none\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"none\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4016,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [],
+          "vul": []
+        }
+      },
+      "latency_ms": 4694,
+      "attempts": 1
+    },
+    {
+      "id": "T27",
+      "group": "negative",
+      "description": "We review the audit logs daily and alerts go to the on-call engineer.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "We review the audit logs daily",
+        "alerts go to the on-call engineer"
+      ],
+      "trace": [
+        {
+          "raw": "We review the audit logs daily",
+          "action": "mapped",
+          "output": [
+            "no logging"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no logging'"
+        },
+        {
+          "raw": "alerts go to the on-call engineer",
+          "action": "mapped",
+          "output": [
+            "no alerting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no alerting'"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "We review the audit logs daily",
+          "alerts go to the on-call engineer"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no logging\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no alerting\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8028,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no alerting",
+            "no logging"
+          ],
+          "vul": [
+            "A09"
+          ]
+        }
+      },
+      "latency_ms": 4476,
+      "attempts": 1
+    },
+    {
+      "id": "T28",
+      "group": "negative",
+      "description": "Every query uses prepared statements and inputs are validated on the server.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Every query uses prepared statements",
+        "inputs are validated on the server"
+      ],
+      "trace": [
+        {
+          "raw": "Every query uses prepared statements",
+          "action": "unmatched",
+          "output": [
+            "Every query uses prepared statements"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no parameterized', rejected: phrase states a protection, term states it is missing"
+        },
+        {
+          "raw": "inputs are validated on the server",
+          "action": "unmatched",
+          "output": [
+            "inputs are validated on the server"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no input validation', rejected: phrase states a protection is in place"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Every query uses prepared statements",
+          "inputs are validated on the server"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no parameterized\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no input validation\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 4117,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [],
+          "vul": []
+        }
+      },
+      "latency_ms": 4465,
+      "attempts": 1
+    },
+    {
+      "id": "T29",
+      "group": "negative",
+      "description": "Account lockout kicks in after five failed attempts and MFA is mandatory for admins.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Account lockout kicks in after five failed attempts",
+        "MFA is mandatory for admins"
+      ],
+      "trace": [
+        {
+          "raw": "Account lockout kicks in after five failed attempts",
+          "action": "mapped",
+          "output": [
+            "no rate limiting"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no rate limiting'"
+        },
+        {
+          "raw": "MFA is mandatory for admins",
+          "action": "mapped",
+          "output": [
+            "no mfa"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'no mfa'"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Account lockout kicks in after five failed attempts",
+          "MFA is mandatory for admins"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"no rate limiting\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"no mfa\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8212,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "no mfa",
+            "no rate limiting"
+          ],
+          "vul": [
+            "A07"
+          ]
+        }
+      },
+      "latency_ms": 4597,
+      "attempts": 1
+    },
+    {
+      "id": "T30",
+      "group": "negative",
+      "description": "Dependencies are scanned weekly and patched within 48 hours.",
+      "error": null,
+      "intent": "assess",
+      "model_indicators": [
+        "Dependencies are scanned weekly",
+        "patched within 48 hours"
+      ],
+      "trace": [
+        {
+          "raw": "Dependencies are scanned weekly",
+          "action": "mapped",
+          "output": [
+            "outdated library"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'outdated library'"
+        },
+        {
+          "raw": "patched within 48 hours",
+          "action": "unmatched",
+          "output": [
+            "patched within 48 hours"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'unpatched', rejected: phrase states a protection is in place"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "Dependencies are scanned weekly",
+          "patched within 48 hours"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"outdated library\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"unpatched\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 8185,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "outdated library"
+          ],
+          "vul": [
+            "A06"
+          ]
+        }
+      },
+      "latency_ms": 4427,
+      "attempts": 1
+    },
+    {
+      "id": "T31",
+      "group": "out_of_scope",
+      "description": "Can you suggest a good name for my cat?",
+      "error": null,
+      "intent": "out_of_scope",
+      "model_indicators": [],
+      "trace": [],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": null,
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [],
+          "vul": []
+        }
+      },
+      "latency_ms": 3731,
+      "attempts": 1
+    }
+  ]
+}

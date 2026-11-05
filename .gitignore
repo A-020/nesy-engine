@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# App data (Phase 3 and 4)
+data/nesy_app.db
+data/nesy_app.db-shm
+data/nesy_app.db-wal
+data/llm_usage.json
+data/llm_cache/
+data/explain_cache/
+
+# Editor
+.idea/
+
+# Frontend (Phase 4, Stage B)
+node_modules/
+frontend/dist/

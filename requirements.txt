@@ -1,0 +1,7 @@
+# Inference engine dependencies (Python 3.9 required)
+experta==1.9.4
+neo4j>=5.20,<6.0
+python-dotenv>=1.0
+pytest>=8.0
+jsonschema>=4.17,<5
+pydantic>=2.7,<3

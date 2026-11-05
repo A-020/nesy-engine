@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "overall_severity": "HIGH",
+    "composite_score": 8.5,
+    "vulnerability_count": 3
+  },
+  "findings": [
+    {
+      "id": "A03",
+      "name": "Injection",
+      "severity": "HIGH",
+      "score": 8.5,
+      "confidence": "MEDIUM",
+      "evidence": [
+        "no parameterized",
+        "unsanitised input"
+      ],
+      "rules": [
+        "A03-R2",
+        "A03-R4"
+      ],
+      "attack_chain": "initial-access (T1189, T1190) -> execution (T1059)",
+      "mitigations": [
+        "Use LIMIT to prevent mass data disclosure",
+        "Use parameterised queries / prepared statements",
+        "Validate and sanitise all user inputs"
+      ],
+      "related_cves": [
+        "CVE-2026-102425",
+        "CVE-2026-103056",
+        "CVE-2026-100254"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "Identification and Authentication Failures",
+      "severity": "HIGH",
+      "score": 7.5,
+      "confidence": "MEDIUM",
+      "evidence": [
+        "no rate limiting"
+      ],
+      "rules": [
+        "A07-R3"
+      ],
+      "attack_chain": "initial-access (T1078) -> persistence (T1078, T1556) -> privilege-escalation (T1078) -> stealth (T1078) -> defense-impairment (T1556) -> credential-access (T1110, T1110.004, T1539, T1556) -> lateral-movement (T1550)",
+      "mitigations": [
+        "Enforce strong password policies",
+        "Implement multi-factor authentication",
+        "Implement rate limiting and account lockout"
+      ],
+      "related_cves": [
+        "CVE-2026-18527",
+        "CVE-2026-101077",
+        "CVE-2026-62862"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "Security Misconfiguration",
+      "severity": "HIGH",
+      "score": 7.0,
+      "confidence": "HIGH",
+      "evidence": [
+        "stack trace exposed",
+        "verbose error"
+      ],
+      "rules": [
+        "A05-C1",
+        "A05-R4",
+        "A05-R6"
+      ],
+      "attack_chain": "reconnaissance (T1595) -> initial-access (T1078.001, T1133) -> persistence (T1078.001, T1133) -> privilege-escalation (T1078.001) -> stealth (T1078.001) -> discovery (T1046) -> collection (T1530)",
+      "mitigations": [
+        "Change all default credentials",
+        "Disable unnecessary features and services",
+        "Suppress verbose error messages in production"
+      ],
+      "related_cves": [
+        "CVE-2026-12666",
+        "CVE-2026-12667",
+        "CVE-2026-12752"
+      ]
+    }
+  ],
+  "rule_path": "[A05-C1] -> [A03-R2] -> [A03-R4] -> [A05-R4] -> [A05-R6] -> [A07-R3]",
+  "unmatched_input": []
+}

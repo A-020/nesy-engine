@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nesy-engine/llm_payload_schema.json",
+  "title": "Language model formatter payload",
+  "description": "The ONLY data given to the language model formatter (Layer 1 output). Built by to_llm_payload(). Version 1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "summary", "findings", "rule_path", "unmatched_input"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall_severity", "composite_score", "vulnerability_count"],
+      "properties": {
+        "overall_severity": {"enum": ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+        "composite_score": {"type": "number", "minimum": 0, "maximum": 10},
+        "vulnerability_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "severity", "score", "confidence", "evidence", "rules",
+                     "attack_chain", "mitigations", "related_cves"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^A[0-9]{2}$"},
+          "name": {"type": "string"},
+          "severity": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+          "score": {"type": "number"},
+          "confidence": {"enum": ["MEDIUM", "HIGH"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "rules": {"type": "array", "items": {"type": "string"}},
+          "attack_chain": {"type": "string"},
+          "mitigations": {"type": "array", "items": {"type": "string"}},
+          "related_cves": {"type": "array", "maxItems": 3, "items": {"type": "string"}}
+        }
+      }
+    },
+    "rule_path": {"type": "string"},
+    "unmatched_input": {"type": "array", "items": {"type": "string"}}
+  }
+}

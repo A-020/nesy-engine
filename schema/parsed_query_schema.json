@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "description": "What the language model must return for every user query.",
+  "properties": {
+    "intent": {
+      "description": "assess: the user describes a system and wants it analysed (forward chaining). verify: the user asks whether or how a specific vulnerability, technique or tactic applies (backward chaining). out_of_scope: the query is not about web application security.",
+      "enum": [
+        "assess",
+        "verify",
+        "out_of_scope"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "indicators": {
+      "description": "Short phrases copied or closely paraphrased from the user's text that describe an observed weakness, e.g. 'no rate limiting'. Do not include vulnerability names such as 'SQL injection'.",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Indicators",
+      "type": "array"
+    },
+    "goal": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only for verify. One OWASP category (A03), MITRE technique (T1190) or tactic (initial-access). Null otherwise.",
+      "title": "Goal"
+    }
+  },
+  "required": [
+    "intent"
+  ],
+  "title": "ParsedQuery",
+  "type": "object"
+}

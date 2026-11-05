@@ -1,0 +1,57 @@
+{
+  "bypass authorization": ["authorization bypass", "bypass authorisation", "authorisation bypass", "auth bypass", "bypass access check"],
+  "idor": ["insecure direct object reference", "insecure direct object references", "direct object reference"],
+  "missing access control": ["no access control", "lack of access control", "access control missing", "no authorization check", "no authorisation check"],
+  "privilege escalation": ["escalate privileges", "elevation of privilege", "privilege elevation"],
+
+  "http not https": ["no https", "uses http", "http only", "no tls", "no ssl", "unencrypted connection"],
+  "md5": ["md5 hash", "md5 hashing"],
+  "no encryption": ["not encrypted", "unencrypted data", "lack of encryption", "data not encrypted"],
+  "plain text": ["plaintext", "clear text", "cleartext", "stored in plain text", "plaintext password"],
+  "sha1": ["sha-1", "sha1 hash", "sha-1 hash"],
+  "weak cipher": ["weak encryption", "outdated cipher", "insecure cipher", "des", "rc4"],
+
+  "no input validation": ["input not validated", "missing input validation", "lack of input validation", "no validation"],
+  "no parameterized": ["no parameterised", "no parameterized query", "no parameterised query", "no parameterized queries", "no parameterised queries", "no prepared statement", "no prepared statements", "parameterized queries not used", "parameterised queries not used"],
+  "raw sql query": ["raw sql", "raw query", "string concatenation in sql", "dynamic sql"],
+  "unsanitised input": ["unsanitized input", "unsanitised user input", "unsanitized user input", "input not sanitised", "input not sanitized", "no input sanitisation", "no input sanitization"],
+  "user input in query": ["user input in sql", "user input concatenated", "input inside query"],
+
+  "insecure design pattern": ["insecure design", "flawed design"],
+  "missing security requirement": ["no security requirement", "no security requirements", "missing security requirements"],
+  "no threat model": ["no threat modelling", "no threat modeling", "missing threat model", "threat model missing"],
+
+  "debug mode": ["debug enabled", "debug mode enabled", "debug mode on", "debugging enabled"],
+  "default credentials": ["default password", "default username and password", "default login", "admin admin"],
+  "open port": ["open ports", "exposed port", "unnecessary open port"],
+  "stack trace exposed": ["stack trace", "stack traces", "exposes stack trace", "exposes stack traces", "shows stack trace"],
+  "unnecessary service": ["unnecessary services", "unused service", "unused services"],
+  "verbose error": ["verbose errors", "verbose error message", "verbose error messages", "detailed error message", "detailed error messages"],
+
+  "deprecated component": ["deprecated library", "deprecated package", "deprecated components"],
+  "known cve": ["known vulnerability", "known cves", "published cve"],
+  "old version": ["older version", "outdated version", "legacy version"],
+  "outdated library": ["outdated libraries", "outdated dependency", "outdated dependencies", "old library"],
+  "unpatched": ["not patched", "missing patch", "missing patches", "no security patch"],
+
+  "brute force": ["brute force attack", "brute-force", "password guessing", "credential stuffing"],
+  "no mfa": ["no 2fa", "no two factor", "no two-factor authentication", "no multi factor authentication", "no multi-factor authentication", "mfa not enabled"],
+  "no rate limiting": ["no rate limit", "rate limiting missing", "unlimited login attempts", "no login attempt limit", "no account lockout"],
+  "session not invalidated": ["session not expired", "no session timeout", "session not destroyed", "no logout invalidation"],
+  "weak password policy": ["weak password", "weak passwords", "no password policy", "short passwords allowed"],
+
+  "insecure deserialization": ["insecure deserialisation", "unsafe deserialization", "unsafe deserialisation", "untrusted deserialization"],
+  "supply chain": ["supply chain attack", "compromised dependency", "third party package risk"],
+  "unsigned code": ["code not signed", "no code signing", "unsigned package"],
+  "unverified update": ["unverified updates", "update not verified", "no update integrity check", "unsigned update"],
+
+  "audit trail missing": ["no audit trail", "missing audit trail", "no audit log", "no audit logs"],
+  "no alerting": ["no alerts", "alerts not configured", "no alert"],
+  "no logging": ["logging disabled", "no logs", "logs not kept", "missing logging"],
+  "no monitoring": ["monitoring disabled", "not monitored", "missing monitoring"],
+
+  "internal network access": ["access internal network", "reach internal services", "internal service access", "metadata endpoint access"],
+  "server fetches user url": ["server fetches url", "fetches user supplied url", "server side request to user url", "url fetch from user input"],
+  "ssrf": ["server side request forgery", "server-side request forgery"],
+  "unvalidated url": ["url not validated", "no url validation", "unvalidated urls"]
+}

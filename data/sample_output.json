@@ -1,0 +1,1651 @@
+{
+  "input": {
+    "indicators": [
+      "no parameterized",
+      "no rate limiting",
+      "stack trace exposed",
+      "unsanitised input",
+      "verbose error"
+    ],
+    "unmatched": [],
+    "raw": [
+      "unsanitised input",
+      "no parameterised queries",
+      "no rate limiting",
+      "verbose error messages",
+      "exposes stack traces"
+    ],
+    "normalisation": [
+      {
+        "raw": "unsanitised input",
+        "canonical": "unsanitised input",
+        "method": "EXACT",
+        "score": 1.0
+      },
+      {
+        "raw": "no parameterised queries",
+        "canonical": "no parameterized",
+        "method": "SYNONYM",
+        "score": 1.0
+      },
+      {
+        "raw": "no rate limiting",
+        "canonical": "no rate limiting",
+        "method": "EXACT",
+        "score": 1.0
+      },
+      {
+        "raw": "verbose error messages",
+        "canonical": "verbose error",
+        "method": "SYNONYM",
+        "score": 1.0
+      },
+      {
+        "raw": "exposes stack traces",
+        "canonical": "stack trace exposed",
+        "method": "SYNONYM",
+        "score": 1.0
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "id": "A03",
+      "name": "Injection",
+      "severity": "HIGH",
+      "score": 8.5,
+      "confidence": "MEDIUM",
+      "detected_by": [
+        "A03-R2",
+        "A03-R4"
+      ],
+      "matched_indicators": [
+        "no parameterized",
+        "unsanitised input"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "Identification and Authentication Failures",
+      "severity": "HIGH",
+      "score": 7.5,
+      "confidence": "MEDIUM",
+      "detected_by": [
+        "A07-R3"
+      ],
+      "matched_indicators": [
+        "no rate limiting"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "Security Misconfiguration",
+      "severity": "HIGH",
+      "score": 7.0,
+      "confidence": "HIGH",
+      "detected_by": [
+        "A05-C1",
+        "A05-R4",
+        "A05-R6"
+      ],
+      "matched_indicators": [
+        "stack trace exposed",
+        "verbose error"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "exploits": [
+        "A05"
+      ],
+      "tactics": [
+        "discovery"
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "exploits": [
+        "A03"
+      ],
+      "tactics": [
+        "execution"
+      ]
+    },
+    {
+      "id": "T1078",
+      "name": "Valid Accounts",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "initial-access",
+        "persistence",
+        "privilege-escalation",
+        "stealth"
+      ]
+    },
+    {
+      "id": "T1078.001",
+      "name": "Default Accounts",
+      "exploits": [
+        "A05"
+      ],
+      "tactics": [
+        "initial-access",
+        "persistence",
+        "privilege-escalation",
+        "stealth"
+      ]
+    },
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    {
+      "id": "T1110.004",
+      "name": "Credential Stuffing",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    {
+      "id": "T1133",
+      "name": "External Remote Services",
+      "exploits": [
+        "A05"
+      ],
+      "tactics": [
+        "initial-access",
+        "persistence"
+      ]
+    },
+    {
+      "id": "T1189",
+      "name": "Drive-by Compromise",
+      "exploits": [
+        "A03"
+      ],
+      "tactics": [
+        "initial-access"
+      ]
+    },
+    {
+      "id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "exploits": [
+        "A03"
+      ],
+      "tactics": [
+        "initial-access"
+      ]
+    },
+    {
+      "id": "T1530",
+      "name": "Data from Cloud Storage",
+      "exploits": [
+        "A05"
+      ],
+      "tactics": [
+        "collection"
+      ]
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "credential-access"
+      ]
+    },
+    {
+      "id": "T1550",
+      "name": "Use Alternate Authentication Material",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "lateral-movement"
+      ]
+    },
+    {
+      "id": "T1556",
+      "name": "Modify Authentication Process",
+      "exploits": [
+        "A07"
+      ],
+      "tactics": [
+        "persistence",
+        "defense-impairment",
+        "credential-access"
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "exploits": [
+        "A05"
+      ],
+      "tactics": [
+        "reconnaissance"
+      ]
+    }
+  ],
+  "attack_chains": [
+    {
+      "vulnerability": "A03",
+      "name": "Injection",
+      "steps": [
+        {
+          "tactic": "initial-access",
+          "techniques": [
+            "T1189",
+            "T1190"
+          ]
+        },
+        {
+          "tactic": "execution",
+          "techniques": [
+            "T1059"
+          ]
+        }
+      ]
+    },
+    {
+      "vulnerability": "A07",
+      "name": "Identification and Authentication Failures",
+      "steps": [
+        {
+          "tactic": "initial-access",
+          "techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "tactic": "persistence",
+          "techniques": [
+            "T1078",
+            "T1556"
+          ]
+        },
+        {
+          "tactic": "privilege-escalation",
+          "techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "tactic": "stealth",
+          "techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "tactic": "defense-impairment",
+          "techniques": [
+            "T1556"
+          ]
+        },
+        {
+          "tactic": "credential-access",
+          "techniques": [
+            "T1110",
+            "T1110.004",
+            "T1539",
+            "T1556"
+          ]
+        },
+        {
+          "tactic": "lateral-movement",
+          "techniques": [
+            "T1550"
+          ]
+        }
+      ]
+    },
+    {
+      "vulnerability": "A05",
+      "name": "Security Misconfiguration",
+      "steps": [
+        {
+          "tactic": "reconnaissance",
+          "techniques": [
+            "T1595"
+          ]
+        },
+        {
+          "tactic": "initial-access",
+          "techniques": [
+            "T1078.001",
+            "T1133"
+          ]
+        },
+        {
+          "tactic": "persistence",
+          "techniques": [
+            "T1078.001",
+            "T1133"
+          ]
+        },
+        {
+          "tactic": "privilege-escalation",
+          "techniques": [
+            "T1078.001"
+          ]
+        },
+        {
+          "tactic": "stealth",
+          "techniques": [
+            "T1078.001"
+          ]
+        },
+        {
+          "tactic": "discovery",
+          "techniques": [
+            "T1046"
+          ]
+        },
+        {
+          "tactic": "collection",
+          "techniques": [
+            "T1530"
+          ]
+        }
+      ]
+    }
+  ],
+  "mitigations": {
+    "owasp": {
+      "A03": [
+        "Use LIMIT to prevent mass data disclosure",
+        "Use parameterised queries / prepared statements",
+        "Validate and sanitise all user inputs"
+      ],
+      "A07": [
+        "Enforce strong password policies",
+        "Implement multi-factor authentication",
+        "Implement rate limiting and account lockout"
+      ],
+      "A05": [
+        "Change all default credentials",
+        "Disable unnecessary features and services",
+        "Suppress verbose error messages in production"
+      ]
+    },
+    "mitre": {
+      "T1046": [
+        {
+          "id": "M1030",
+          "name": "Network Segmentation"
+        },
+        {
+          "id": "M1031",
+          "name": "Network Intrusion Prevention"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program"
+        }
+      ],
+      "T1059": [
+        {
+          "id": "M1021",
+          "name": "Restrict Web-Based Content"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management"
+        },
+        {
+          "id": "M1033",
+          "name": "Limit Software Installation"
+        },
+        {
+          "id": "M1038",
+          "name": "Execution Prevention"
+        },
+        {
+          "id": "M1040",
+          "name": "Behavior Prevention on Endpoint"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program"
+        },
+        {
+          "id": "M1045",
+          "name": "Code Signing"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit"
+        },
+        {
+          "id": "M1049",
+          "name": "Antivirus/Antimalware"
+        }
+      ],
+      "T1078": [
+        {
+          "id": "M1013",
+          "name": "Application Developer Guidance"
+        },
+        {
+          "id": "M1015",
+          "name": "Active Directory Configuration"
+        },
+        {
+          "id": "M1017",
+          "name": "User Training"
+        },
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies"
+        }
+      ],
+      "T1078.001": [
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        }
+      ],
+      "T1110": [
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies"
+        }
+      ],
+      "T1110.004": [
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies"
+        }
+      ],
+      "T1133": [
+        {
+          "id": "M1021",
+          "name": "Restrict Web-Based Content"
+        },
+        {
+          "id": "M1030",
+          "name": "Network Segmentation"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1035",
+          "name": "Limit Access to Resource Over Network"
+        },
+        {
+          "id": "M1042",
+          "name": "Disable or Remove Feature or Program"
+        }
+      ],
+      "T1189": [
+        {
+          "id": "M1017",
+          "name": "User Training"
+        },
+        {
+          "id": "M1021",
+          "name": "Restrict Web-Based Content"
+        },
+        {
+          "id": "M1048",
+          "name": "Application Isolation and Sandboxing"
+        },
+        {
+          "id": "M1050",
+          "name": "Exploit Protection"
+        },
+        {
+          "id": "M1051",
+          "name": "Update Software"
+        }
+      ],
+      "T1190": [
+        {
+          "id": "M1016",
+          "name": "Vulnerability Scanning"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management"
+        },
+        {
+          "id": "M1030",
+          "name": "Network Segmentation"
+        },
+        {
+          "id": "M1035",
+          "name": "Limit Access to Resource Over Network"
+        },
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic"
+        },
+        {
+          "id": "M1048",
+          "name": "Application Isolation and Sandboxing"
+        },
+        {
+          "id": "M1050",
+          "name": "Exploit Protection"
+        },
+        {
+          "id": "M1051",
+          "name": "Update Software"
+        }
+      ],
+      "T1530": [
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1022",
+          "name": "Restrict File and Directory Permissions"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1037",
+          "name": "Filter Network Traffic"
+        },
+        {
+          "id": "M1041",
+          "name": "Encrypt Sensitive Information"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit"
+        }
+      ],
+      "T1539": [
+        {
+          "id": "M1017",
+          "name": "User Training"
+        },
+        {
+          "id": "M1021",
+          "name": "Restrict Web-Based Content"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit"
+        },
+        {
+          "id": "M1051",
+          "name": "Update Software"
+        },
+        {
+          "id": "M1054",
+          "name": "Software Configuration"
+        }
+      ],
+      "T1550": [
+        {
+          "id": "M1013",
+          "name": "Application Developer Guidance"
+        },
+        {
+          "id": "M1015",
+          "name": "Active Directory Configuration"
+        },
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1036",
+          "name": "Account Use Policies"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit"
+        }
+      ],
+      "T1556": [
+        {
+          "id": "M1018",
+          "name": "User Account Management"
+        },
+        {
+          "id": "M1022",
+          "name": "Restrict File and Directory Permissions"
+        },
+        {
+          "id": "M1024",
+          "name": "Restrict Registry Permissions"
+        },
+        {
+          "id": "M1025",
+          "name": "Privileged Process Integrity"
+        },
+        {
+          "id": "M1026",
+          "name": "Privileged Account Management"
+        },
+        {
+          "id": "M1027",
+          "name": "Password Policies"
+        },
+        {
+          "id": "M1028",
+          "name": "Operating System Configuration"
+        },
+        {
+          "id": "M1032",
+          "name": "Multi-factor Authentication"
+        },
+        {
+          "id": "M1047",
+          "name": "Audit"
+        }
+      ],
+      "T1595": [
+        {
+          "id": "M1056",
+          "name": "Pre-compromise"
+        }
+      ]
+    }
+  },
+  "severity": {
+    "composite_score": 8.5,
+    "level": "HIGH",
+    "method": "score = midpoint of cvss_range; composite = max; CVSS v3.1 labels; confidence HIGH if a combined rule fired, else MEDIUM",
+    "per_vulnerability": {
+      "A03": {
+        "range": "7.0-10.0",
+        "range_source": "cvss_range",
+        "score": 8.5,
+        "label": "HIGH",
+        "confidence": "MEDIUM"
+      },
+      "A05": {
+        "range": "5.0-9.0",
+        "range_source": "cvss_range",
+        "score": 7.0,
+        "label": "HIGH",
+        "confidence": "HIGH"
+      },
+      "A07": {
+        "range": "6.0-9.0",
+        "range_source": "cvss_range",
+        "score": 7.5,
+        "label": "HIGH",
+        "confidence": "MEDIUM"
+      }
+    }
+  },
+  "related_cves": {
+    "A03": {
+      "total": 23,
+      "shown": 5,
+      "cves": [
+        {
+          "id": "CVE-2026-102425",
+          "cvss_score": 9.5,
+          "severity": "CRITICAL",
+          "published": "2026-09-29",
+          "cwe": [
+            "CWE-94"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102425",
+          "description": "Joomla Extension - balbooa.com - Unauthenticated RCE via field shortcode injection in Balbooa Forms < 2.4.3.4 - Balbooa Forms supports administrator-defined ..."
+        },
+        {
+          "id": "CVE-2026-103056",
+          "cvss_score": 9.4,
+          "severity": "CRITICAL",
+          "published": "2026-09-30",
+          "cwe": [
+            "CWE-78"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103056",
+          "description": "AiSOC versions 7.2.0 before 12.0.0 contain a command injection vulnerability in the actions service that builds CrowdStrike Real Time Response command strings ..."
+        },
+        {
+          "id": "CVE-2026-100254",
+          "cvss_score": 8.8,
+          "severity": "HIGH",
+          "published": "2026-09-30",
+          "cwe": [
+            "CWE-78"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100254",
+          "description": "In JetBrains TeamCity before 2026.2, 2026.1.4, 2025.11.8 authenticated users could execute commands on Windows servers via CRLF injection in Pipeline Git ..."
+        },
+        {
+          "id": "CVE-2026-41613",
+          "cvss_score": 8.8,
+          "severity": "HIGH",
+          "published": "2026-05-12",
+          "cwe": [
+            "CWE-78"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41613",
+          "description": "Session fixation in Visual Studio Code allows an unauthorized attacker to elevate privileges over a network."
+        },
+        {
+          "id": "CVE-2026-57586",
+          "cvss_score": 8.6,
+          "severity": "HIGH",
+          "published": "2026-09-15",
+          "cwe": [
+            "CWE-78"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57586",
+          "description": "CodeRAG is a lightweight semantic code search and distillation utility for AI coding agents. Prior to 1.3.1, the default agent-coderag sync flow in ..."
+        }
+      ]
+    },
+    "A07": {
+      "total": 17,
+      "shown": 5,
+      "cves": [
+        {
+          "id": "CVE-2026-18527",
+          "cvss_score": 9.9,
+          "severity": "CRITICAL",
+          "published": "2026-08-28",
+          "cwe": [
+            "CWE-384"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18527",
+          "description": "IBM Administration Runtime Expert for i 1R1M0 IBM Application Runtime Expert (ARE) for i could allow a remote attacker to gain elevated privileges, caused by ..."
+        },
+        {
+          "id": "CVE-2026-101077",
+          "cvss_score": 9.3,
+          "severity": "CRITICAL",
+          "published": "2026-09-28",
+          "cwe": [
+            "CWE-287"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101077",
+          "description": "A flaw has been found in Netcore NR289-GE 1.4.5102. This impacts the function process_request of the component boa_temp Handler. This manipulation causes ..."
+        },
+        {
+          "id": "CVE-2026-62862",
+          "cvss_score": 9.1,
+          "severity": "CRITICAL",
+          "published": "2026-08-25",
+          "cwe": [
+            "CWE-307"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62862",
+          "description": "Typebot is an open-source chatbot builder. In self-hosted versions up to and including 3.17.1, the default passwordless email magic-link authentication is ..."
+        },
+        {
+          "id": "CVE-2026-77614",
+          "cvss_score": 8.8,
+          "severity": "HIGH",
+          "published": "2026-09-17",
+          "cwe": [
+            "CWE-384"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77614",
+          "description": "Opencast is a free, open-source platform to support the management of educational audio and video content. Prior to versions 19.7 and 20.2, the default ..."
+        },
+        {
+          "id": "CVE-2026-41613",
+          "cvss_score": 8.8,
+          "severity": "HIGH",
+          "published": "2026-05-12",
+          "cwe": [
+            "CWE-384"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41613",
+          "description": "Session fixation in Visual Studio Code allows an unauthorized attacker to elevate privileges over a network."
+        }
+      ]
+    },
+    "A05": {
+      "total": 5,
+      "shown": 5,
+      "cves": [
+        {
+          "id": "CVE-2026-12666",
+          "cvss_score": 8.1,
+          "severity": "HIGH",
+          "published": "2026-09-15",
+          "cwe": [
+            "CWE-611"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12666",
+          "description": "IBM MQ 9.1.0.0 through 9.1.0.37 LTS, 9.2.0.0 through 9.2.0.43 LTS, 9.3.0.0 through 9.3.0.41 LTS, 9.3.0.0 through 9.3.5.1 CD, 9.4.0.0 through 9.4.0.25 LTS, ..."
+        },
+        {
+          "id": "CVE-2026-12667",
+          "cvss_score": 7.1,
+          "severity": "HIGH",
+          "published": "2026-09-15",
+          "cwe": [
+            "CWE-611"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12667",
+          "description": "IBM MQ 9.1.0.0 through 9.1.0.37 LTS, 9.2.0.0 through 9.2.0.43 LTS, 9.3.0.0 through 9.3.0.41 LTS, 9.3.0.0 through 9.3.5.1 CD, 9.4.0.0 through 9.4.0.25 LTS, ..."
+        },
+        {
+          "id": "CVE-2026-12752",
+          "cvss_score": 7.1,
+          "severity": "HIGH",
+          "published": "2026-09-15",
+          "cwe": [
+            "CWE-611"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12752",
+          "description": "IBM Business Automation Workflow containers and traditional is vulnerable to an XML external entity injection (XXE) attack when processing XML data. A remote ..."
+        },
+        {
+          "id": "CVE-2026-76427",
+          "cvss_score": 4.9,
+          "severity": "MEDIUM",
+          "published": "2026-09-16",
+          "cwe": [
+            "CWE-611"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76427",
+          "description": "A vulnerability in the offline profiler feed service of Cisco ISE could allow an authenticated, remote attacker to read arbitrary files that are stored on an ..."
+        },
+        {
+          "id": "CVE-2026-76446",
+          "cvss_score": 4.9,
+          "severity": "MEDIUM",
+          "published": "2026-09-16",
+          "cwe": [
+            "CWE-611"
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76446",
+          "description": "A vulnerability in an API of Cisco ISE and Cisco ISE-PIC could allow an authenticated, remote attacker to read specific&nbsp;files on the underlying operating ..."
+        }
+      ]
+    }
+  },
+  "rule_path": "[A05-C1] -> [A03-R2] -> [A03-R4] -> [A05-R4] -> [A05-R6] -> [A07-R3]",
+  "rules_fired": [
+    "A05-C1",
+    "A03-R2",
+    "A03-R4",
+    "A05-R4",
+    "A05-R6",
+    "A07-R3",
+    "CHAIN-TECH",
+    "CHAIN-TECH",
+    "CHAIN-TECH",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "CHAIN-TACTIC",
+    "MIT-OWASP",
+    "MIT-OWASP",
+    "MIT-OWASP",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "MIT-MITRE",
+    "SEV-AGG"
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "level": 1,
+      "rule_id": "A05-C1",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "stack trace exposed",
+        "verbose error"
+      ],
+      "concluded": [
+        "Vulnerability A05"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The combined rule fired because 'stack trace exposed' and 'verbose error' were observed. Security Misconfiguration (A05) is confirmed."
+    },
+    {
+      "step": 2,
+      "level": 1,
+      "rule_id": "A03-R2",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "no parameterized"
+      ],
+      "concluded": [
+        "Vulnerability A03"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The rule fired because 'no parameterized' was observed. Injection (A03) is confirmed."
+    },
+    {
+      "step": 3,
+      "level": 1,
+      "rule_id": "A03-R4",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "unsanitised input"
+      ],
+      "concluded": [
+        "Vulnerability A03"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The rule fired because 'unsanitised input' was observed. Injection (A03) is confirmed."
+    },
+    {
+      "step": 4,
+      "level": 1,
+      "rule_id": "A05-R4",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "stack trace exposed"
+      ],
+      "concluded": [
+        "Vulnerability A05"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The rule fired because 'stack trace exposed' was observed. Security Misconfiguration (A05) is confirmed."
+    },
+    {
+      "step": 5,
+      "level": 1,
+      "rule_id": "A05-R6",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "verbose error"
+      ],
+      "concluded": [
+        "Vulnerability A05"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The rule fired because 'verbose error' was observed. Security Misconfiguration (A05) is confirmed."
+    },
+    {
+      "step": 6,
+      "level": 1,
+      "rule_id": "A07-R3",
+      "rule_type": "DETECTION",
+      "conditions": [
+        "no rate limiting"
+      ],
+      "concluded": [
+        "Vulnerability A07"
+      ],
+      "via": "REQUIRES",
+      "explanation": "The rule fired because 'no rate limiting' was observed. Identification and Authentication Failures (A07) is confirmed."
+    },
+    {
+      "step": 7,
+      "level": 2,
+      "rule_id": "CHAIN-TECH",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A03"
+      ],
+      "concluded": [
+        "Technique T1059",
+        "Technique T1189",
+        "Technique T1190"
+      ],
+      "via": "EXPLOITS",
+      "explanation": "A03 can be exploited by 3 MITRE technique(s): T1059, T1189, T1190."
+    },
+    {
+      "step": 8,
+      "level": 2,
+      "rule_id": "CHAIN-TECH",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A05"
+      ],
+      "concluded": [
+        "Technique T1046",
+        "Technique T1078.001",
+        "Technique T1133",
+        "Technique T1530",
+        "Technique T1595"
+      ],
+      "via": "EXPLOITS",
+      "explanation": "A05 can be exploited by 5 MITRE technique(s): T1046, T1078.001, T1133, T1530, T1595."
+    },
+    {
+      "step": 9,
+      "level": 2,
+      "rule_id": "CHAIN-TECH",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A07"
+      ],
+      "concluded": [
+        "Technique T1078",
+        "Technique T1110",
+        "Technique T1110.004",
+        "Technique T1539",
+        "Technique T1550",
+        "Technique T1556"
+      ],
+      "via": "EXPLOITS",
+      "explanation": "A07 can be exploited by 6 MITRE technique(s): T1078, T1110, T1110.004, T1539, T1550, T1556."
+    },
+    {
+      "step": 10,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1046"
+      ],
+      "concluded": [
+        "Tactic discovery"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1046 supports the tactic(s): discovery."
+    },
+    {
+      "step": 11,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1059"
+      ],
+      "concluded": [
+        "Tactic execution"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1059 supports the tactic(s): execution."
+    },
+    {
+      "step": 12,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1078"
+      ],
+      "concluded": [
+        "Tactic initial-access",
+        "Tactic persistence",
+        "Tactic privilege-escalation",
+        "Tactic stealth"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1078 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth."
+    },
+    {
+      "step": 13,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1078.001"
+      ],
+      "concluded": [
+        "Tactic initial-access",
+        "Tactic persistence",
+        "Tactic privilege-escalation",
+        "Tactic stealth"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1078.001 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth."
+    },
+    {
+      "step": 14,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1110"
+      ],
+      "concluded": [
+        "Tactic credential-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1110 supports the tactic(s): credential-access."
+    },
+    {
+      "step": 15,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1110.004"
+      ],
+      "concluded": [
+        "Tactic credential-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1110.004 supports the tactic(s): credential-access."
+    },
+    {
+      "step": 16,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1133"
+      ],
+      "concluded": [
+        "Tactic initial-access",
+        "Tactic persistence"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1133 supports the tactic(s): initial-access, persistence."
+    },
+    {
+      "step": 17,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1189"
+      ],
+      "concluded": [
+        "Tactic initial-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1189 supports the tactic(s): initial-access."
+    },
+    {
+      "step": 18,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1190"
+      ],
+      "concluded": [
+        "Tactic initial-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1190 supports the tactic(s): initial-access."
+    },
+    {
+      "step": 19,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1530"
+      ],
+      "concluded": [
+        "Tactic collection"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1530 supports the tactic(s): collection."
+    },
+    {
+      "step": 20,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1539"
+      ],
+      "concluded": [
+        "Tactic credential-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1539 supports the tactic(s): credential-access."
+    },
+    {
+      "step": 21,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1550"
+      ],
+      "concluded": [
+        "Tactic lateral-movement"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1550 supports the tactic(s): lateral-movement."
+    },
+    {
+      "step": 22,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1556"
+      ],
+      "concluded": [
+        "Tactic persistence",
+        "Tactic defense-impairment",
+        "Tactic credential-access"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1556 supports the tactic(s): persistence, defense-impairment, credential-access."
+    },
+    {
+      "step": 23,
+      "level": 3,
+      "rule_id": "CHAIN-TACTIC",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1595"
+      ],
+      "concluded": [
+        "Tactic reconnaissance"
+      ],
+      "via": "PART_OF_TACTIC",
+      "explanation": "T1595 supports the tactic(s): reconnaissance."
+    },
+    {
+      "step": 24,
+      "level": 4,
+      "rule_id": "MIT-OWASP",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A03"
+      ],
+      "concluded": [
+        "3 OWASP mitigations"
+      ],
+      "via": "MITIGATED_BY",
+      "explanation": "3 OWASP mitigation(s) retrieved for A03."
+    },
+    {
+      "step": 25,
+      "level": 4,
+      "rule_id": "MIT-OWASP",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A05"
+      ],
+      "concluded": [
+        "3 OWASP mitigations"
+      ],
+      "via": "MITIGATED_BY",
+      "explanation": "3 OWASP mitigation(s) retrieved for A05."
+    },
+    {
+      "step": 26,
+      "level": 4,
+      "rule_id": "MIT-OWASP",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Vulnerability A07"
+      ],
+      "concluded": [
+        "3 OWASP mitigations"
+      ],
+      "via": "MITIGATED_BY",
+      "explanation": "3 OWASP mitigation(s) retrieved for A07."
+    },
+    {
+      "step": 27,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1046"
+      ],
+      "concluded": [
+        "M1030",
+        "M1031",
+        "M1042"
+      ],
+      "via": "MITIGATES",
+      "explanation": "3 MITRE mitigation(s) retrieved for T1046."
+    },
+    {
+      "step": 28,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1059"
+      ],
+      "concluded": [
+        "M1021",
+        "M1026",
+        "M1033",
+        "M1038",
+        "M1040",
+        "M1042",
+        "M1045",
+        "M1047",
+        "M1049"
+      ],
+      "via": "MITIGATES",
+      "explanation": "9 MITRE mitigation(s) retrieved for T1059."
+    },
+    {
+      "step": 29,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1078"
+      ],
+      "concluded": [
+        "M1013",
+        "M1015",
+        "M1017",
+        "M1018",
+        "M1026",
+        "M1027",
+        "M1032",
+        "M1036"
+      ],
+      "via": "MITIGATES",
+      "explanation": "8 MITRE mitigation(s) retrieved for T1078."
+    },
+    {
+      "step": 30,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1078.001"
+      ],
+      "concluded": [
+        "M1027",
+        "M1032"
+      ],
+      "via": "MITIGATES",
+      "explanation": "2 MITRE mitigation(s) retrieved for T1078.001."
+    },
+    {
+      "step": 31,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1110"
+      ],
+      "concluded": [
+        "M1018",
+        "M1027",
+        "M1032",
+        "M1036"
+      ],
+      "via": "MITIGATES",
+      "explanation": "4 MITRE mitigation(s) retrieved for T1110."
+    },
+    {
+      "step": 32,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1110.004"
+      ],
+      "concluded": [
+        "M1018",
+        "M1027",
+        "M1032",
+        "M1036"
+      ],
+      "via": "MITIGATES",
+      "explanation": "4 MITRE mitigation(s) retrieved for T1110.004."
+    },
+    {
+      "step": 33,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1133"
+      ],
+      "concluded": [
+        "M1021",
+        "M1030",
+        "M1032",
+        "M1035",
+        "M1042"
+      ],
+      "via": "MITIGATES",
+      "explanation": "5 MITRE mitigation(s) retrieved for T1133."
+    },
+    {
+      "step": 34,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1189"
+      ],
+      "concluded": [
+        "M1017",
+        "M1021",
+        "M1048",
+        "M1050",
+        "M1051"
+      ],
+      "via": "MITIGATES",
+      "explanation": "5 MITRE mitigation(s) retrieved for T1189."
+    },
+    {
+      "step": 35,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1190"
+      ],
+      "concluded": [
+        "M1016",
+        "M1026",
+        "M1030",
+        "M1035",
+        "M1037",
+        "M1048",
+        "M1050",
+        "M1051"
+      ],
+      "via": "MITIGATES",
+      "explanation": "8 MITRE mitigation(s) retrieved for T1190."
+    },
+    {
+      "step": 36,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1530"
+      ],
+      "concluded": [
+        "M1018",
+        "M1022",
+        "M1032",
+        "M1037",
+        "M1041",
+        "M1047"
+      ],
+      "via": "MITIGATES",
+      "explanation": "6 MITRE mitigation(s) retrieved for T1530."
+    },
+    {
+      "step": 37,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1539"
+      ],
+      "concluded": [
+        "M1017",
+        "M1021",
+        "M1032",
+        "M1047",
+        "M1051",
+        "M1054"
+      ],
+      "via": "MITIGATES",
+      "explanation": "6 MITRE mitigation(s) retrieved for T1539."
+    },
+    {
+      "step": 38,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1550"
+      ],
+      "concluded": [
+        "M1013",
+        "M1015",
+        "M1018",
+        "M1026",
+        "M1027",
+        "M1036",
+        "M1047"
+      ],
+      "via": "MITIGATES",
+      "explanation": "7 MITRE mitigation(s) retrieved for T1550."
+    },
+    {
+      "step": 39,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1556"
+      ],
+      "concluded": [
+        "M1018",
+        "M1022",
+        "M1024",
+        "M1025",
+        "M1026",
+        "M1027",
+        "M1028",
+        "M1032",
+        "M1047"
+      ],
+      "via": "MITIGATES",
+      "explanation": "9 MITRE mitigation(s) retrieved for T1556."
+    },
+    {
+      "step": 40,
+      "level": 4,
+      "rule_id": "MIT-MITRE",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "Technique T1595"
+      ],
+      "concluded": [
+        "M1056"
+      ],
+      "via": "MITIGATES",
+      "explanation": "1 MITRE mitigation(s) retrieved for T1595."
+    },
+    {
+      "step": 41,
+      "level": 4,
+      "rule_id": "SEV-AGG",
+      "rule_type": "CHAINING",
+      "conditions": [
+        "A03=8.5 (confidence MEDIUM)",
+        "A05=7.0 (confidence HIGH)",
+        "A07=7.5 (confidence MEDIUM)"
+      ],
+      "concluded": [
+        "Severity HIGH (8.5)"
+      ],
+      "via": "OWASPCategory.cvss_range",
+      "explanation": "Scores A03=8.5 (midpoint of 7.0-10.0), A05=7.0 (midpoint of 5.0-9.0), A07=7.5 (midpoint of 6.0-9.0). The composite score is the highest score, 8.5, which is HIGH on the CVSS v3.1 scale."
+    }
+  ],
+  "explanation": "Level 1: Detection\n    1. [A05-C1] The combined rule fired because 'stack trace exposed' and 'verbose error' were observed. Security Misconfiguration (A05) is confirmed.\n    2. [A03-R2] The rule fired because 'no parameterized' was observed. Injection (A03) is confirmed.\n    3. [A03-R4] The rule fired because 'unsanitised input' was observed. Injection (A03) is confirmed.\n    4. [A05-R4] The rule fired because 'stack trace exposed' was observed. Security Misconfiguration (A05) is confirmed.\n    5. [A05-R6] The rule fired because 'verbose error' was observed. Security Misconfiguration (A05) is confirmed.\n    6. [A07-R3] The rule fired because 'no rate limiting' was observed. Identification and Authentication Failures (A07) is confirmed.\n\nLevel 2: Technique chaining\n    7. [CHAIN-TECH] A03 can be exploited by 3 MITRE technique(s): T1059, T1189, T1190.\n    8. [CHAIN-TECH] A05 can be exploited by 5 MITRE technique(s): T1046, T1078.001, T1133, T1530, T1595.\n    9. [CHAIN-TECH] A07 can be exploited by 6 MITRE technique(s): T1078, T1110, T1110.004, T1539, T1550, T1556.\n\nLevel 3: Tactic chaining\n   10. [CHAIN-TACTIC] T1046 supports the tactic(s): discovery.\n   11. [CHAIN-TACTIC] T1059 supports the tactic(s): execution.\n   12. [CHAIN-TACTIC] T1078 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth.\n   13. [CHAIN-TACTIC] T1078.001 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth.\n   14. [CHAIN-TACTIC] T1110 supports the tactic(s): credential-access.\n   15. [CHAIN-TACTIC] T1110.004 supports the tactic(s): credential-access.\n   16. [CHAIN-TACTIC] T1133 supports the tactic(s): initial-access, persistence.\n   17. [CHAIN-TACTIC] T1189 supports the tactic(s): initial-access.\n   18. [CHAIN-TACTIC] T1190 supports the tactic(s): initial-access.\n   19. [CHAIN-TACTIC] T1530 supports the tactic(s): collection.\n   20. [CHAIN-TACTIC] T1539 supports the tactic(s): credential-access.\n   21. [CHAIN-TACTIC] T1550 supports the tactic(s): lateral-movement.\n   22. [CHAIN-TACTIC] T1556 supports the tactic(s): persistence, defense-impairment, credential-access.\n   23. [CHAIN-TACTIC] T1595 supports the tactic(s): reconnaissance.\n\nLevel 4: Mitigation and severity\n   24. [MIT-OWASP] 3 OWASP mitigation(s) retrieved for A03.\n   25. [MIT-OWASP] 3 OWASP mitigation(s) retrieved for A05.\n   26. [MIT-OWASP] 3 OWASP mitigation(s) retrieved for A07.\n   27. [MIT-MITRE] 3 MITRE mitigation(s) retrieved for T1046.\n   28. [MIT-MITRE] 9 MITRE mitigation(s) retrieved for T1059.\n   29. [MIT-MITRE] 8 MITRE mitigation(s) retrieved for T1078.\n   30. [MIT-MITRE] 2 MITRE mitigation(s) retrieved for T1078.001.\n   31. [MIT-MITRE] 4 MITRE mitigation(s) retrieved for T1110.\n   32. [MIT-MITRE] 4 MITRE mitigation(s) retrieved for T1110.004.\n   33. [MIT-MITRE] 5 MITRE mitigation(s) retrieved for T1133.\n   34. [MIT-MITRE] 5 MITRE mitigation(s) retrieved for T1189.\n   35. [MIT-MITRE] 8 MITRE mitigation(s) retrieved for T1190.\n   36. [MIT-MITRE] 6 MITRE mitigation(s) retrieved for T1530.\n   37. [MIT-MITRE] 6 MITRE mitigation(s) retrieved for T1539.\n   38. [MIT-MITRE] 7 MITRE mitigation(s) retrieved for T1550.\n   39. [MIT-MITRE] 9 MITRE mitigation(s) retrieved for T1556.\n   40. [MIT-MITRE] 1 MITRE mitigation(s) retrieved for T1595.\n   41. [SEV-AGG] Scores A03=8.5 (midpoint of 7.0-10.0), A05=7.0 (midpoint of 5.0-9.0), A07=7.5 (midpoint of 6.0-9.0). The composite score is the highest score, 8.5, which is HIGH on the CVSS v3.1 scale.",
+  "kb_fingerprint": "14d02d6863e40a65cc0ce8b82a98f21da5f6938087d4fd89630fa0578b01d686",
+  "result_hash": "61339e496c90afae39acc65b81c7530139ecc39481ab5ce5c1b2ac9a004ad54f",
+  "schema_version": "1.0"
+}

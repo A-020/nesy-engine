@@ -1,0 +1,445 @@
+[
+  {
+    "model": "llama3.2:3b",
+    "warmup_s": 52.3,
+    "valid_rate": 1.0,
+    "first_try_rate": 0.75,
+    "intent_accuracy": 1.0,
+    "goal_accuracy": 0.875,
+    "deterministic_rate": 1.0,
+    "median_latency_ms": 2777,
+    "rows": [
+      {
+        "query": "My web application login page accepts unsanitised user input",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2862,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "unsanitised user input",
+            "no rate limiting",
+            "verbose error messages"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Our admin panel still uses default passwords and there is no",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2679,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "default passwords",
+            "no MFA"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "We store user passwords in plain text and use an outdated jQ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2752,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "plain text",
+            "outdated library"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Is my web app vulnerable to A03?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2643,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "A03"
+          ],
+          "goal": "A03"
+        },
+        "error": null
+      },
+      {
+        "query": "What evidence would show that technique T1190 applies to my ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2803,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "unrestricted file upload",
+            "weak access controls"
+          ],
+          "goal": "T1190"
+        },
+        "error": null
+      },
+      {
+        "query": "Could an attacker gain initial access through my login form?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 2704,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": false,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "no rate limiting",
+            "login form"
+          ],
+          "goal": "A03"
+        },
+        "error": null
+      },
+      {
+        "query": "What is the best laptop for gaming this year?",
+        "valid": true,
+        "attempts": 2,
+        "latency_ms": 5161,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Give me a recipe for nasi lemak.",
+        "valid": true,
+        "attempts": 2,
+        "latency_ms": 5207,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "model": "qwen3:4b",
+    "warmup_s": 7.4,
+    "valid_rate": 1.0,
+    "first_try_rate": 1.0,
+    "intent_accuracy": 1.0,
+    "goal_accuracy": 1.0,
+    "deterministic_rate": 1.0,
+    "median_latency_ms": 3627,
+    "rows": [
+      {
+        "query": "My web application login page accepts unsanitised user input",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3954,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "unsanitised user input in SQL queries",
+            "no rate limiting on login attempts",
+            "exposes verbose error messages including stack traces"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Our admin panel still uses default passwords and there is no",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3639,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "default passwords",
+            "no MFA"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "We store user passwords in plain text and use an outdated jQ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3843,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "store user passwords in plain text",
+            "outdated jQuery library"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Is my web app vulnerable to A03?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3615,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "A03"
+          ],
+          "goal": "A03"
+        },
+        "error": null
+      },
+      {
+        "query": "What evidence would show that technique T1190 applies to my ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3806,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "T1190"
+          ],
+          "goal": "T1190"
+        },
+        "error": null
+      },
+      {
+        "query": "Could an attacker gain initial access through my login form?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3566,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [
+            "no rate limiting"
+          ],
+          "goal": "initial-access"
+        },
+        "error": null
+      },
+      {
+        "query": "What is the best laptop for gaming this year?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3335,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Give me a recipe for nasi lemak.",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3330,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "model": "phi4-mini",
+    "warmup_s": 14.8,
+    "valid_rate": 1.0,
+    "first_try_rate": 1.0,
+    "intent_accuracy": 0.875,
+    "goal_accuracy": 0.875,
+    "deterministic_rate": 1.0,
+    "median_latency_ms": 3173,
+    "rows": [
+      {
+        "query": "My web application login page accepts unsanitised user input",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3659,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "unsanitised user input in SQL queries",
+            "no rate limiting on login attempts",
+            "exposes verbose error messages including stack traces"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Our admin panel still uses default passwords and there is no",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3208,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "default passwords",
+            "no MFA"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "We store user passwords in plain text and use an outdated jQ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3538,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "stored passwords in plain text",
+            "outdated jQuery library"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Is my web app vulnerable to A03?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3070,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [],
+          "goal": "A03"
+        },
+        "error": null
+      },
+      {
+        "query": "What evidence would show that technique T1190 applies to my ",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3138,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "verify",
+          "indicators": [],
+          "goal": "T1190"
+        },
+        "error": null
+      },
+      {
+        "query": "Could an attacker gain initial access through my login form?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3369,
+        "deterministic": true,
+        "intent_ok": false,
+        "goal_ok": false,
+        "parsed": {
+          "intent": "assess",
+          "indicators": [
+            "no rate limiting",
+            "login form"
+          ],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "What is the best laptop for gaming this year?",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3091,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      },
+      {
+        "query": "Give me a recipe for nasi lemak.",
+        "valid": true,
+        "attempts": 1,
+        "latency_ms": 3058,
+        "deterministic": true,
+        "intent_ok": true,
+        "goal_ok": true,
+        "parsed": {
+          "intent": "out_of_scope",
+          "indicators": [],
+          "goal": null
+        },
+        "error": null
+      }
+    ]
+  }
+]

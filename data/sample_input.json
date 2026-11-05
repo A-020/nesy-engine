@@ -1,0 +1,10 @@
+{
+  "description": "Sample input from report Section 4.2. This is what Layer 1 (LLM) will produce in Phase 3.",
+  "indicators": [
+    "unsanitised input",
+    "no parameterised queries",
+    "no rate limiting",
+    "verbose error messages",
+    "exposes stack traces"
+  ]
+}

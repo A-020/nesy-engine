@@ -1,0 +1,166 @@
+{
+  "summary": {
+    "provider": {
+      "provider": "slm",
+      "model": "qwen3:4b",
+      "prompt_version": "1.0",
+      "host": "http://localhost:11434",
+      "think": false,
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "scenarios": 2,
+    "raw_indicators": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "raw_vulnerabilities": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "raw_exact": 1,
+    "rules_indicators": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rules_vulnerabilities": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rules_exact": 1,
+    "full_indicators": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.667
+    },
+    "full_vulnerabilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "full_exact": 2,
+    "mapping_calls": 2
+  },
+  "rows": [
+    {
+      "id": "S11",
+      "group": "single",
+      "description": "The site uses an outdated JavaScript library that has a published CVE.",
+      "intent": "assess",
+      "model_indicators": [
+        "uses an outdated JavaScript library"
+      ],
+      "trace": [
+        {
+          "raw": "uses an outdated JavaScript library",
+          "action": "mapped",
+          "output": [
+            "outdated library"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'outdated library'"
+        }
+      ],
+      "gold_indicators": [
+        "known cve",
+        "outdated library"
+      ],
+      "gold_vulnerabilities": [
+        "A06"
+      ],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "uses an outdated JavaScript library"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"outdated library\"\n    }\n  ]\n}",
+        "attempts": 1,
+        "latency_ms": 3371,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [
+            "outdated library"
+          ],
+          "vul": [
+            "A06"
+          ]
+        }
+      },
+      "latency_ms": 3614,
+      "attempts": 1
+    },
+    {
+      "id": "N04",
+      "group": "negative",
+      "description": "All libraries are up to date and logging is enabled with central monitoring.",
+      "intent": "assess",
+      "model_indicators": [
+        "All libraries are up to date",
+        "logging is enabled with central monitoring"
+      ],
+      "trace": [
+        {
+          "raw": "All libraries are up to date",
+          "action": "unmatched",
+          "output": [
+            "All libraries are up to date"
+          ],
+          "grounding": 1.0,
+          "note": "model chose 'outdated library', rejected: phrase states a protection is in place"
+        },
+        {
+          "raw": "logging is enabled with central monitoring",
+          "action": "unmatched",
+          "output": [
+            "logging is enabled with central monitoring"
+          ],
+          "grounding": 1.0,
+          "note": "model: no KB term fits"
+        }
+      ],
+      "gold_indicators": [],
+      "gold_vulnerabilities": [],
+      "mapping": {
+        "ok": true,
+        "phrases": [
+          "All libraries are up to date",
+          "logging is enabled with central monitoring"
+        ],
+        "raw_output": "{\n  \"mappings\": [\n    {\n      \"id\": 1,\n      \"term\": \"outdated library\"\n    },\n    {\n      \"id\": 2,\n      \"term\": \"none\"\n    }\n  ]\n}",
+        "attempts": 2,
+        "latency_ms": 7772,
+        "error": null
+      },
+      "result": {
+        "raw": {
+          "ind": [],
+          "vul": []
+        },
+        "rules": {
+          "ind": [],
+          "vul": []
+        },
+        "full": {
+          "ind": [],
+          "vul": []
+        }
+      },
+      "latency_ms": 3972,
+      "attempts": 1
+    }
+  ]
+}
