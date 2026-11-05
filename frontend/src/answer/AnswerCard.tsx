@@ -10,7 +10,7 @@
  * so a mitigation, rule or CVE is never read out of model wording.
  */
 import { Info, TriangleAlert } from 'lucide-react'
-import { useId } from 'react'
+import { Suspense, lazy, useId } from 'react'
 
 import type { AnswerView } from '@/api'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -24,6 +24,9 @@ import { ContextChips, Parameters } from './Parameters'
 import { Sources } from './Sources'
 import { Summary } from './Summary'
 import { Verdict } from './Verdict'
+
+// Task 4.17: the graph and D3 load only when the tab is opened (a separate file).
+const AttackGraph = lazy(() => import('@/graph/AttackGraph'))
 
 export function AnswerCard({ view, animate = false, onRevealed }: {
   view: AnswerView
@@ -87,12 +90,20 @@ export function AnswerCard({ view, animate = false, onRevealed }: {
             {view.intent === 'assess' && <TabsTrigger value="findings">Findings ({view.findings.length})</TabsTrigger>}
             {view.verdict && <TabsTrigger value="verdict">Verdict</TabsTrigger>}
             {view.lookup && <TabsTrigger value="topic">Topic</TabsTrigger>}
+            {view.graph && <TabsTrigger value="graph">Attack graph</TabsTrigger>}
             {view.parameters && <TabsTrigger value="parameters">Parameters</TabsTrigger>}
             {view.audit && <TabsTrigger value="audit">Audit trail</TabsTrigger>}
           </TabsList>
           {view.intent === 'assess' && <TabsContent value="findings" className="pt-2"><Findings view={view} /></TabsContent>}
           {view.verdict && <TabsContent value="verdict" className="pt-2"><Verdict verdict={view.verdict} /></TabsContent>}
           {view.lookup && <TabsContent value="topic" className="pt-2"><Lookup lookup={view.lookup} /></TabsContent>}
+          {view.graph && (
+            <TabsContent value="graph" className="pt-2">
+              <Suspense fallback={<p role="status" className="text-muted-foreground text-sm">Loading the graph...</p>}>
+                <AttackGraph graph={view.graph} />
+              </Suspense>
+            </TabsContent>
+          )}
           {view.parameters && <TabsContent value="parameters" className="pt-2"><Parameters parameters={view.parameters} /></TabsContent>}
           {view.audit && <TabsContent value="audit" className="pt-2"><Audit audit={view.audit} answer={view.answer} /></TabsContent>}
         </Tabs>
