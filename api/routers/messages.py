@@ -9,8 +9,9 @@ The reply is a Server-Sent Events (SSE) stream. Each event is one line
     stage     {"stage": "parse" | "reason" | "lookup" | "explain", "label": "..."}
     done      {"message": <saved assistant message>, "response": <full AskResponse>,
                "context_indicators": [...],   the chat's follow-up context after this answer
-               "sources": [...]}              source cards with official links (Task 4.7)
-    error     {"detail": "..."}            (the assistant message is still saved)
+               "sources": [...],              source cards with official links (Task 4.7)
+               "quota": {...} | null}         Gemini quota after this answer (Task 4.8)
+    error     {"detail": "...", "code": "answer_failed"}   (the assistant message is still saved)
 
 A comment line (": ping") is sent every PING_S seconds while the model works,
 so proxies and browsers do not close a quiet connection.
@@ -46,6 +47,7 @@ from api.deps import get_current_user, get_service, settings_dep
 from api.models import Conversation, Message, Run, User, utcnow
 from api.routers.conversations import DEFAULT_TITLE, get_owned_conversation
 from api.schemas import MessageOut, SendMessage
+from api.quota import llm_quota
 from api.sources import build_sources
 from api.stages import run_with_stages
 
@@ -100,7 +102,7 @@ def answer_and_save(db: Database, service, *, conversation_id: str, user_id: str
                     request_id: Optional[str], text: str, mode: Optional[str],
                     context: List[str], on_stage) -> Dict[str, Any]:
     """Runs in a worker thread. Returns {"message", "response", "context_indicators",
-    "sources"} or raises."""
+    "sources", "quota"} or raises."""
     try:
         result = run_with_stages(lambda: service.ask(text, mode=mode, context=context), on_stage)
         response = to_json(result)
@@ -138,7 +140,15 @@ def answer_and_save(db: Database, service, *, conversation_id: str, user_id: str
         s.commit()                                   # the run is kept either way (evaluation)
     # Sources are derived from the response, so the stored run stays unchanged.
     return {"message": out, "response": response, "context_indicators": chat_context,
-            "sources": build_sources(response)}
+            "sources": build_sources(response), "quota": _quota(service)}
+
+
+def _quota(service):
+    try:
+        return llm_quota(service)
+    except Exception:                               # noqa: BLE001  never fail an answer for this
+        log.exception("Reading the Gemini quota failed")
+        return None
 
 
 # ---------------------------------------------------------------- the route
@@ -203,11 +213,12 @@ async def send_message(conversation_id: str, body: SendMessage, request: Request
                 while not events.empty():                 # stages that arrived just before the end
                     yield events.get_nowait()
                 if future.exception() is not None:
-                    yield sse("error", {"detail": ERROR_TEXT})
+                    yield sse("error", {"detail": ERROR_TEXT, "code": "answer_failed"})
                     return
                 result = future.result()
                 if result["response"] is None:
-                    yield sse("error", {"detail": ERROR_TEXT, "message": result["message"]})
+                    yield sse("error", {"detail": ERROR_TEXT, "code": "answer_failed",
+                                        "message": result["message"]})
                 else:
                     yield sse("done", result)
                 return

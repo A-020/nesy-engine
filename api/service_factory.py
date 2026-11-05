@@ -69,7 +69,9 @@ def build_service(settings: Settings) -> Tuple[Optional[Any], Optional[str]]:
     try:
         from language.service import NeSyService
         service = NeSyService.from_neo4j()
+        from api.quota import guard_service
         from api.stages import instrument
+        guard_service(service)                    # Gemini locks (Task 4.8), before stages
         instrument(service)                       # live progress stages (Task 4.5)
         log.info("NeSyService ready")
         return service, None

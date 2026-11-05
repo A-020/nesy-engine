@@ -13,6 +13,7 @@ What happens at startup (lifespan):
        If it fails, the error is stored in app.state.service_error instead.
 What happens on every request:
     - A request ID is attached (X-Request-ID header) and logged with the time taken.
+    - Errors use one body format: {detail, code, request_id} (Task 4.8, api/errors.py).
 """
 import logging
 import time
@@ -24,7 +25,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import Settings, get_settings
 from api.db import Database
-from api.routers import auth, conversations, health, messages
+from api import errors
+from api.routers import auth, conversations, health, messages, models
 from api.security import LoginThrottle
 from api.service_factory import build_service
 
@@ -52,7 +54,7 @@ def create_app(settings: Settings = None) -> FastAPI:
 
     app = FastAPI(
         title=settings.app_name,
-        version="0.4.5",
+        version="0.4.8",
         lifespan=lifespan,
         # Hide the API docs page in production.
         docs_url=None if settings.is_production else "/docs",
@@ -84,6 +86,8 @@ def create_app(settings: Settings = None) -> FastAPI:
     app.include_router(auth.router, prefix=settings.api_prefix)
     app.include_router(conversations.router, prefix=settings.api_prefix)
     app.include_router(messages.router, prefix=settings.api_prefix)
+    app.include_router(models.router, prefix=settings.api_prefix)
+    errors.install(app)                      # Task 4.8: one error format
 
     @app.get("/", include_in_schema=False)
     def root():
