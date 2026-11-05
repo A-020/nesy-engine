@@ -1,30 +1,58 @@
 /**
- * Task 4.13: an open chat (/chat/:id). For now it shows the title and the
- * number of messages; the chat view with live stages is Task 4.14.
+ * Task 4.14: an open chat (/chat/:id): the conversation, the live stages of
+ * the answer being made, the follow-up context and the message box.
  * Another user's chat answers 404 (Task 4.4), so it reads "not found".
  */
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { api, isApiError, queryKeys } from '@/api'
+import { Composer } from '@/chat/Composer'
+import { ContextBar } from '@/chat/ContextBar'
+import { MessageList } from '@/chat/MessageList'
+import {
+  clearError, getLive, isBusy, sendMessage, settleDetached, stopListening, takeUnsent, timing,
+  useLive,
+} from '@/chat/session'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { usePageTitle } from '@/shell/page-title'
 
 export function ChatPage() {
   const id = useParams().id ?? ''
+  // A fresh view per chat: its message box and state start empty for each chat.
+  return <ChatView key={id} id={id} />
+}
+
+function ChatView({ id }: { id: string }) {
+  const qc = useQueryClient()
+  const live = useLive(id)
   const chat = useQuery({
     queryKey: queryKeys.conversations.detail(id),
     queryFn: ({ signal }) => api.conversations.get(id, signal),
+    // After Stop, the server still answers and saves it: look again until it is there.
+    refetchInterval: live.phase === 'detached' ? timing.pollMs : false,
   })
   const notFound = chat.isError && isApiError(chat.error) && chat.error.code === 'not_found'
   usePageTitle(chat.data?.title ?? (notFound ? 'Chat not found' : ''))
 
+  // A message the server refused (or that was stopped before it was saved) goes back in the box.
+  // Read, not take: StrictMode runs this twice in development. The next send replaces it.
+  const [text, setText] = useState(() => getLive(id).unsent ?? '')
+  const box = useRef<HTMLTextAreaElement>(null)
+
+  const last = chat.data?.messages.at(-1)
+  useEffect(() => {
+    if (live.phase === 'detached' && last?.role === 'assistant') settleDetached(id)
+  }, [id, live.phase, last?.role])
+
   if (chat.isPending) {
     return (
       <div aria-busy className="mx-auto w-full max-w-3xl space-y-4 p-6">
-        <Skeleton className="h-6 w-1/2" />
-        <Skeleton className="h-24 w-full" />
+        <Skeleton className="ml-auto h-10 w-2/3" />
+        <Skeleton className="h-40 w-full" />
       </div>
     )
   }
@@ -45,13 +73,48 @@ export function ChatPage() {
       </section>
     )
   }
-  const n = chat.data.messages.length
+
+  function send(message: string) {
+    clearError(id)
+    setText('')
+    void sendMessage(qc, id, message).then(() => {
+      const unsent = takeUnsent(id)
+      if (unsent) setText(unsent)
+    })
+  }
+
+  const busy = isBusy(live)
   return (
-    <section className="mx-auto w-full max-w-3xl space-y-2 p-6">
-      <h2 className="text-xl font-semibold">{chat.data.title}</h2>
-      <p className="text-muted-foreground text-sm">
-        {n} message{n === 1 ? '' : 's'}. The chat view arrives in Task 4.14.
-      </p>
-    </section>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div data-scroll className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-3xl p-4 sm:p-6">
+          {chat.data.messages.length === 0 && !live.pending && (
+            <p className="text-muted-foreground text-sm">No messages yet. Ask your first question below.</p>
+          )}
+          <MessageList chatId={id} messages={chat.data.messages} live={live} />
+        </div>
+      </div>
+
+      <div className="bg-background/95 border-t">
+        <div className="mx-auto w-full max-w-3xl space-y-2 p-3 sm:px-6">
+          {live.phase === 'detached' && (
+            <Alert>
+              <AlertDescription>
+                {live.error ? `${live.error} ` : 'Stopped waiting. '}
+                The server is still answering; the answer will appear here when it is saved.
+              </AlertDescription>
+            </Alert>
+          )}
+          {live.phase === 'error' && live.error && (
+            <Alert variant="destructive" role="alert">
+              <AlertDescription>{live.error}</AlertDescription>
+            </Alert>
+          )}
+          <ContextBar chatId={id} indicators={chat.data.context_indicators} />
+          <Composer ref={box} autoFocus value={text} onChange={setText} onSend={send} busy={busy}
+                    onStop={() => stopListening(id)} />
+        </div>
+      </div>
+    </div>
   )
 }

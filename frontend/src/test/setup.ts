@@ -3,8 +3,11 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
+import { resetSessions } from '@/chat/session'
+
 afterEach(() => {
   cleanup()
+  resetSessions()
   vi.unstubAllGlobals()
   if (typeof localStorage !== 'undefined') localStorage.clear()
   if (typeof document !== 'undefined') document.documentElement.className = ''
