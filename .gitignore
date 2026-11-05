@@ -14,6 +14,7 @@ data/nesy_app.db-wal
 data/llm_usage.json
 data/llm_cache/
 data/explain_cache/
+data/exports/
 
 # Editor
 .idea/

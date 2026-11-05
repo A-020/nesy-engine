@@ -26,7 +26,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.config import Settings, get_settings
 from api.db import Database
 from api import errors
-from api.routers import auth, conversations, health, messages, models
+from api.routers import admin, auth, conversations, health, messages, models
 from api.security import LoginThrottle
 from api.service_factory import build_service
 
@@ -54,7 +54,7 @@ def create_app(settings: Settings = None) -> FastAPI:
 
     app = FastAPI(
         title=settings.app_name,
-        version="0.4.8",
+        version="0.4.9",
         lifespan=lifespan,
         # Hide the API docs page in production.
         docs_url=None if settings.is_production else "/docs",
@@ -87,6 +87,7 @@ def create_app(settings: Settings = None) -> FastAPI:
     app.include_router(conversations.router, prefix=settings.api_prefix)
     app.include_router(messages.router, prefix=settings.api_prefix)
     app.include_router(models.router, prefix=settings.api_prefix)
+    app.include_router(admin.router, prefix=settings.api_prefix)
     errors.install(app)                      # Task 4.8: one error format
 
     @app.get("/", include_in_schema=False)
