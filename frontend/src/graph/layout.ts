@@ -20,7 +20,7 @@ import { linkHorizontal } from 'd3-shape'
 import type { Graph, GraphEdge, GraphNode } from '@/api'
 
 export const NODE_W = 172
-export const NODE_H = 44
+export const NODE_H = 56 // room for three lines: the ID and a name wrapped over two lines
 export const COL_GAP = 64
 export const ROW_GAP = 14
 export const PAD = 20
@@ -150,6 +150,42 @@ export function forceLayout(graph: Graph, ticks = FORCE_TICKS): Layout {
   const width = PAD * 2 + Math.max(...nodes.map((n) => n.x)) - PAD + NODE_W
   const height = PAD * 2 + Math.max(...nodes.map((n) => n.y)) - PAD + NODE_H
   return { nodes, edges: placeEdges(graph, nodes, true), columns: [], width, height }
+}
+
+export const LINE_CHARS = 28
+export const MAX_NAME_LINES = 2
+
+/** Greedy word wrap; a word longer than a line is split. Lines beyond `maxLines` are cut. */
+export function wrap(text: string, max = LINE_CHARS, maxLines = MAX_NAME_LINES): string[] {
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    let w = word
+    while (w.length > max) {
+      if (line) { lines.push(line); line = '' }
+      lines.push(w.slice(0, max))
+      w = w.slice(max)
+    }
+    if (!line) line = w
+    else if (line.length + 1 + w.length <= max) line += ` ${w}`
+    else { lines.push(line); line = w }
+  }
+  if (line) lines.push(line)
+  if (lines.length <= maxLines) return lines
+  const kept = lines.slice(0, maxLines)
+  kept[maxLines - 1] = `${kept[maxLines - 1]!.slice(0, max - 1)}…`
+  return kept
+}
+
+/**
+ * Task 4.19: the text drawn in a node box. The ID (when the node has a name), then the name
+ * wrapped over at most two lines. Joined with spaces, the lines are the start of the node's
+ * accessible name, so what is seen is what a screen reader or voice control hears (WCAG 2.5.3).
+ */
+export function nodeLines(n: GraphNode): { text: string; strong: boolean }[] {
+  const named = !!n.label && n.label !== n.ref
+  const name = wrap(named ? n.label : n.ref).map((text) => ({ text, strong: !named }))
+  return named ? [{ text: n.ref, strong: true }, ...name] : name
 }
 
 /** The nodes joined to `id` by an edge, and the edges themselves. */

@@ -94,7 +94,8 @@ export function Users() {
       )}
 
       {users.data && (
-        <div className="overflow-x-auto rounded-lg border">
+        <div tabIndex={0} role="region" aria-label="User accounts, scrolls sideways on small screens"
+             className="focus-visible:ring-ring/50 overflow-x-auto rounded-lg border outline-none focus-visible:ring-2">
           <table className="w-full min-w-[44rem] text-left text-sm">
             <caption className="sr-only">User accounts</caption>
             <thead className="bg-muted/40 text-muted-foreground text-xs">

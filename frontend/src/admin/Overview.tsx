@@ -64,7 +64,7 @@ function Health() {
               {c.ok ? <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-600" />
                     : <CircleX aria-hidden className="text-destructive mt-0.5 size-4 shrink-0" />}
               <div className="min-w-0">
-                <p className="font-medium capitalize">{name} <span className="sr-only">{c.ok ? 'working' : 'failed'}</span>
+                <p className="font-medium"><span className="capitalize">{name}</span> <span className="sr-only">{c.ok ? 'working' : 'failed'}</span>
                   {c.latency_ms !== null && <span className="text-muted-foreground font-normal"> {c.latency_ms} ms</span>}
                 </p>
                 {c.detail && <p className="text-muted-foreground break-words text-xs">{c.detail}</p>}
@@ -97,7 +97,9 @@ function ModelsStatus() {
               <span className="font-medium">{m.mode === 'llm' ? 'Gemini' : 'Local (Ollama)'}</span>{' '}
               <span className="text-muted-foreground">
                 {m.mode === 'llm'
-                  ? `${m.model ?? 'not configured'}${m.available ? `, ${quotaText(data) ?? 'available'}` : `, ${m.detail ?? 'unavailable'}`}`
+                  ? (m.model
+                      ? `${m.model}, ${m.available ? (quotaText(data) ?? 'available') : (m.detail ?? 'unavailable')}`
+                      : (m.detail ?? 'not configured'))
                   : `${data.local_models.map((l) => l.name + (l.default ? ' (default)' : '')).join(', ') || 'none pulled'}${m.available ? '' : `, ${m.detail ?? 'unavailable'}`}`}
               </span>
             </li>

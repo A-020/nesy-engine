@@ -38,7 +38,7 @@ describe('guards', () => {
     fake.down = false
     fake.signedIn = true
     await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
-    expect(await screen.findByRole('button', { name: 'Account menu for Student' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: "Student student@example.com, account menu" })).toBeInTheDocument()
   })
 })
 
@@ -169,7 +169,7 @@ describe('sign out', () => {
     fake.signedIn = true
     const { router, client, user: u } = renderAt('/chat/abc')
     client.setQueryData(['conversations', 'list', {}], { items: ['secret chat'] })
-    await u.click(await screen.findByRole('button', { name: 'Account menu for Student' }))
+    await u.click(await screen.findByRole('button', { name: "Student student@example.com, account menu" }))
     await u.click(await screen.findByRole('menuitem', { name: 'Sign out' }))
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
     expect(here(router)).toBe('/login')
@@ -179,7 +179,7 @@ describe('sign out', () => {
   it('an expired session on any request returns to login', async () => {
     fake.signedIn = true
     const { router, client } = renderAt('/chat/abc')
-    await screen.findByRole('button', { name: 'Account menu for Student' })
+    await screen.findByRole('button', { name: "Student student@example.com, account menu" })
     fake.signedIn = false
     await client.fetchQuery({ queryKey: ['conversations', 'list', {}], queryFn: async () => {
       const { api } = await import('@/api')

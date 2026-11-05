@@ -25,13 +25,15 @@ function PageTitleSlot() {
 }
 
 export function AppShell() {
+  // Task 4.19: exactly one screen tall, so the conversation scrolls inside and the message box
+  // stays at the bottom (the shadcn wrapper alone is only min-h-svh, so the whole page grew).
   return (
-    <SidebarProvider defaultOpen={savedOpen()}>
+    <SidebarProvider defaultOpen={savedOpen()} className="h-svh overflow-hidden">
       <a href="#main" className="bg-background sr-only z-50 rounded-md px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to content
       </a>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-h-0 overflow-hidden">
         <header className="bg-background/95 sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b px-3">
           <SidebarTrigger aria-label="Toggle sidebar (Ctrl+B)" />
           <Separator orientation="vertical" className="mr-1 h-4!" />

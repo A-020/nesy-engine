@@ -24,7 +24,16 @@ backend on another port, set `NESY_API`, for example
 npm run check        # type check (tsc -b) and tests (vitest)
 npm run lint         # oxlint
 npm run build        # production build in dist/
+npm run e2e          # browser tests in real Chromium (Playwright)
 ```
+
+`npm run e2e` starts its own servers on ports 8011 and 5174 (a running setup on 8000 and
+5173 is not touched): the offline demo backend (`scripts/demo_server.py`: the real API and
+NeSyService on the test knowledge base, a keyword stand-in for the model, a fresh temporary
+database; no Neo4j, Ollama or Gemini) and Vite. It runs axe (WCAG 2.1 A and AA) on every page
+and state, checks that no page scrolls sideways, tests keyboard-only use and reduced motion,
+on desktop and phone sizes in light and dark. Screenshots: `test-results/screens/`.
+First time only: `npx playwright install chromium`.
 
 ## The API client (`src/api/`)
 

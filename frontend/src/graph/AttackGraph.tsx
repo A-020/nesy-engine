@@ -20,7 +20,7 @@ import { safeHref } from '@/answer/format'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { describeEdge, describeNode, nodeName } from './describe'
-import { NODE_H, NODE_W, PAD, forceLayout, layeredLayout, neighbours } from './layout'
+import { NODE_H, NODE_W, PAD, forceLayout, layeredLayout, neighbours, nodeLines } from './layout'
 import type { PlacedNode } from './layout'
 
 const COLUMN_NAME: Record<string, string> = {
@@ -38,9 +38,7 @@ const KIND_CLASS: Record<NodeKind, string> = {
 /** Statuses drawn dashed and faded: something that did not happen. */
 const WEAK = new Set<NodeStatus>(['unused', 'missing', 'unsatisfied', 'not_proven'])
 
-function short(text: string, max = 24): string {
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text
-}
+const LINE_H = 13
 
 function NodeBox({ n, dim, lit, selected, onEnter, onLeave, onSelect }: {
   n: PlacedNode
@@ -52,7 +50,8 @@ function NodeBox({ n, dim, lit, selected, onEnter, onLeave, onSelect }: {
   onSelect: () => void
 }) {
   const weak = n.status ? WEAK.has(n.status) : false
-  const two = n.label && n.label !== n.ref
+  const lines = nodeLines(n)
+  const top = (NODE_H - lines.length * LINE_H) / 2 + 10
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -85,12 +84,14 @@ function NodeBox({ n, dim, lit, selected, onEnter, onLeave, onSelect }: {
         className={cn(KIND_CLASS[n.kind], weak && 'opacity-70',
           lit && 'stroke-yellow-500', selected && 'stroke-foreground')}
       />
-      <text x={10} y={two ? 18 : NODE_H / 2 + 4} className="fill-foreground text-[11px] font-semibold">
-        {short(two ? n.ref : n.label, 26)}
+      {/* One text element, lines separated by real spaces: the visible text ("A03 Injection") is
+          the start of the accessible name (WCAG 2.5.3, Label in Name). */}
+      <text x={10} className="fill-foreground text-[11px]">
+        {lines.flatMap((l, i) => [
+          i > 0 ? ' ' : null,
+          <tspan key={i} x={10} y={top + i * LINE_H} className={l.strong ? 'font-semibold' : undefined}>{l.text}</tspan>,
+        ])}
       </text>
-      {two && (
-        <text x={10} y={33} className="fill-muted-foreground text-[10px]">{short(n.label, 28)}</text>
-      )}
     </g>
   )
 }
@@ -129,6 +130,7 @@ export function AttackGraph({ graph }: { graph: Graph }) {
         </div>
         <p className="text-muted-foreground text-xs">
           {graph.nodes.length} nodes, {graph.edges.length} links, all from the engine result.
+          <span className="sm:hidden"> Scroll sideways to see the whole graph.</span>
           Dashed: did not happen (missing, not satisfied, not proven, not used).
         </p>
       </div>

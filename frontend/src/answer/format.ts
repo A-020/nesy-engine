@@ -13,13 +13,18 @@ export const INTENT_LABEL: Record<Intent, string> = {
   out_of_scope: 'Out of scope',
 }
 
-/** Colours follow the severity order; the word is always shown too (never colour alone). */
+/**
+ * Colours follow the severity order; the word is always shown too (never colour alone).
+ * Task 4.19: every pair clears WCAG AA 4.5:1 for small text, computed from Tailwind 4's
+ * values: white on red-700 6.42, white on orange-700 5.23, black on amber-400 12.23,
+ * white on sky-700 5.85. (orange-600 with white was 3.59 and failed in the browser audit.)
+ */
 export const LEVEL_CLASS: Record<Level, string> = {
-  CRITICAL: 'bg-red-600 text-white dark:bg-red-500',
-  HIGH: 'bg-orange-600 text-white dark:bg-orange-500 dark:text-black',
+  CRITICAL: 'bg-red-700 text-white',
+  HIGH: 'bg-orange-700 text-white',
   MEDIUM: 'bg-amber-400 text-black',
-  LOW: 'bg-sky-600 text-white dark:bg-sky-500 dark:text-black',
-  NONE: 'bg-muted text-muted-foreground',
+  LOW: 'bg-sky-700 text-white',
+  NONE: 'bg-muted text-foreground',
 }
 
 export function levelLabel(level: Level): string {

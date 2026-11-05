@@ -34,7 +34,7 @@ export function ChatItem({ chat, active, onAction }: {
           <span className="truncate">{chat.title}</span>
         </NavLink>
       </SidebarMenuButton>
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <SidebarMenuAction showOnHover aria-label={`Options for ${chat.title}`}>
             <MoreHorizontal />

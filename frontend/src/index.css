@@ -62,7 +62,8 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    /* Task 4.19: 0.556 measured 4.34:1 on --accent (0.97), below WCAG AA 4.5:1; 0.53 gives 4.84:1 */
+    --muted-foreground: oklch(0.53 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
@@ -131,4 +132,16 @@
   html {
     @apply font-sans;
     }
+}
+/* Task 4.19: users who ask the system for reduced motion get no animations or transitions
+   (spinners, menu and dialog animations). The typing effect is skipped in code (use-reveal.ts). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

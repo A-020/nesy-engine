@@ -85,7 +85,7 @@ export function MessageList({ chatId, messages, live }: {
 
   const busy = live.phase === 'sending' || live.phase === 'streaming'
   return (
-    <div ref={box} className="space-y-6" aria-label="Conversation">
+    <div ref={box} className="space-y-6">
       {messages.map((m) => (
         <div key={m.id}>
           {m.role === 'user'

@@ -51,7 +51,7 @@ export function AppSidebar() {
   const searching = list.q.length > 0
 
   return (
-    <Sidebar collapsible="offcanvas" aria-label="Chat history">
+    <Sidebar collapsible="offcanvas">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -90,7 +90,7 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent role="navigation" aria-label="Chat history">
         <p className="sr-only" aria-live="polite">
           {searching && !list.isFetching ? `${list.total} chat${list.total === 1 ? '' : 's'} found` : ''}
         </p>

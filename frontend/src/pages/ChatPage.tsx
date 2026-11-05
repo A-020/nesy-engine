@@ -92,7 +92,10 @@ function ChatView({ id }: { id: string }) {
   const busy = isBusy(live)
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div data-scroll className="min-h-0 flex-1 overflow-y-auto">
+      {/* Task 4.19: a labelled, focusable region, so keyboard users can scroll it even when the
+          answers contain nothing focusable (WCAG 2.1.1). */}
+      <div data-scroll tabIndex={0} role="region" aria-label="Conversation"
+           className="focus-visible:ring-ring/50 min-h-0 flex-1 overflow-y-auto outline-none focus-visible:ring-2 focus-visible:ring-inset">
         <div className="mx-auto w-full max-w-3xl p-4 sm:p-6">
           {chat.data.messages.length === 0 && !live.pending && (
             <p className="text-muted-foreground text-sm">No messages yet. Ask your first question below.</p>

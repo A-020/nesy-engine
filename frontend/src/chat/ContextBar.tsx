@@ -18,9 +18,11 @@ export function ContextBar({ chatId, indicators }: { chatId: string; indicators:
   })
   if (!indicators.length) return null
   return (
-    <div className="text-muted-foreground flex flex-wrap items-center gap-1 text-xs">
-      <span className="font-medium">Follow-up questions also use:</span>
-      {indicators.map((i) => <span key={i} className="bg-muted rounded-full border px-2 py-0.5">{i}</span>)}
+    // Task 4.19: one line that scrolls sideways on small screens (the bottom bar stays short);
+    // wraps from the sm breakpoint up. The Clear button keeps the area keyboard-reachable.
+    <div className="text-muted-foreground flex items-center gap-1 overflow-x-auto text-xs whitespace-nowrap sm:flex-wrap sm:whitespace-normal">
+      <span className="shrink-0 font-medium">Follow-up questions also use:</span>
+      {indicators.map((i) => <span key={i} className="bg-muted text-foreground shrink-0 rounded-full border px-2 py-0.5">{i}</span>)}
       <Button variant="ghost" size="sm" className="h-6 px-2 text-xs" disabled={clear.isPending}
               onClick={() => clear.mutate()}>
         Clear

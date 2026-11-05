@@ -166,7 +166,7 @@ describe('export', () => {
 describe('the account menu', () => {
   it('leads admins to the admin page', async () => {
     const { router, user: u } = renderApp('/')
-    await u.click(await screen.findByRole('button', { name: 'Account menu for Student' }))
+    await u.click(await screen.findByRole('button', { name: "Student student@example.com, account menu" }))
     await u.click(await screen.findByRole('menuitem', { name: 'Admin page' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin'))
   })

@@ -198,7 +198,7 @@ describe('chat options', () => {
 
 describe('account menu', () => {
   async function openMenu(u: ReturnType<typeof renderApp>['user']) {
-    await u.click(await screen.findByRole('button', { name: 'Account menu for Student' }))
+    await u.click(await screen.findByRole('button', { name: "Student student@example.com, account menu" }))
   }
 
   it('switches the theme and remembers it', async () => {
@@ -215,7 +215,7 @@ describe('account menu', () => {
   it('a saved theme is used on the next visit', async () => {
     localStorage.setItem('nesy-theme', 'dark')
     renderApp('/')
-    await screen.findByRole('button', { name: 'Account menu for Student' })
+    await screen.findByRole('button', { name: "Student student@example.com, account menu" })
     expect(document.documentElement).toHaveClass('dark')
   })
 

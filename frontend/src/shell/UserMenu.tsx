@@ -32,15 +32,18 @@ export function UserMenu() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" aria-label={`Account menu for ${me.display_name}`}>
+            {/* The visible name and email ARE the accessible name (WCAG 2.5.3, Label in Name),
+                so voice control users can say what they see; "account menu" is added for context. */}
+            <SidebarMenuButton size="lg">
               <span aria-hidden className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold">
                 {initials(me.display_name)}
               </span>
               <span className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{me.display_name}</span>
+                <span className="truncate font-medium">{me.display_name}</span>{' '}
                 <span className="text-muted-foreground truncate text-xs">{me.email}</span>
+                <span className="sr-only">, account menu</span>
               </span>
               <ChevronsUpDown className="ml-auto" aria-hidden />
             </SidebarMenuButton>

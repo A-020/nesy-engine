@@ -55,7 +55,7 @@ export function NewChatPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 p-6">
+      <section className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center gap-6 overflow-y-auto p-6">
         <div className="space-y-2">
           <h2 className="text-2xl font-semibold">
             {me ? `Hello, ${me.display_name.split(' ')[0]}.` : 'Hello.'} What would you like to check?
@@ -70,7 +70,7 @@ export function NewChatPage() {
             <li key={e.kind}>
               <button type="button" onClick={() => pickExample(e.text)}
                       className="bg-card hover:bg-accent focus-visible:ring-ring/50 h-full w-full rounded-lg border p-4 text-left text-sm outline-none focus-visible:ring-[3px]">
-                <span className="text-muted-foreground mb-1 block text-xs font-medium tracking-wide uppercase">{e.kind}</span>
+                <span className="text-muted-foreground mb-1 block text-xs font-medium tracking-wide uppercase">{e.kind}<span className="sr-only">: </span></span>
                 <span>{e.text}</span>
                 <span className="sr-only"> (put this example in the message box)</span>
               </button>

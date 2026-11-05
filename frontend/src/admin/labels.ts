@@ -21,7 +21,7 @@ export const STATUS_LABEL: Record<string, string> = {
 }
 
 export const SOURCE_LABEL: Record<string, string> = {
-  model: 'Model wording (checked)', fallback: 'Engine sentences', engine: 'Engine sentences',
+  model: 'Model, checked', fallback: 'Engine sentences', engine: 'Engine sentences',
 }
 
 export const labelOf = (map: Record<string, string>) => (key: string) => map[key] ?? key

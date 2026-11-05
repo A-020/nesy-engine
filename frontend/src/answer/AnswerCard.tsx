@@ -86,7 +86,7 @@ export function AnswerCard({ view, animate = false, onRevealed }: {
         <Sources sources={view.sources} anchor={anchor} />
 
         <Tabs defaultValue={first}>
-          <TabsList aria-label="Answer details">
+          <TabsList aria-label="Answer details" className="max-w-full justify-start overflow-x-auto">
             {view.intent === 'assess' && <TabsTrigger value="findings">Findings ({view.findings.length})</TabsTrigger>}
             {view.verdict && <TabsTrigger value="verdict">Verdict</TabsTrigger>}
             {view.lookup && <TabsTrigger value="topic">Topic</TabsTrigger>}

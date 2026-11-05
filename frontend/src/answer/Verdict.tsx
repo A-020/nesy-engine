@@ -20,7 +20,7 @@ export function Verdict({ verdict }: { verdict: VerdictT }) {
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge className={cn('border-transparent', verdict.proven ? 'bg-red-600 text-white' : 'bg-secondary text-secondary-foreground')}>
+        <Badge className={cn('border-transparent', verdict.proven ? 'bg-red-700 text-white' : 'bg-secondary text-secondary-foreground')}>
           {verdict.proven ? 'Proven' : 'Not proven'}
         </Badge>
         <span className="font-semibold">{verdict.name ? `${verdict.goal} ${verdict.name}` : verdict.goal}</span>

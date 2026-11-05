@@ -55,7 +55,7 @@ export function ModelPicker() {
   const where = choice?.mode === 'llm' ? 'cloud' : 'local'
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" aria-label={`Model: ${name}${choice ? ` (${where})` : ''}${problem ? `. ${problem}` : ''}`}
                 className="max-w-64">

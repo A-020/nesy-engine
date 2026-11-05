@@ -40,8 +40,10 @@ export function Summary({ sentences, sources, anchor, animate, onRevealed }: {
           if (n === 0) return null
           const full = n === s.text.length
           const lit = s.rules.some((r) => active.includes(r))
-          const markers = full ? sourceNumbers(sources, i + 1) : []
-          const interactive = full && s.rules.length > 0
+          // Task 4.19: while typing, this paragraph is aria-hidden (screen readers get the full text
+          // above), so nothing in it may be focusable: no links or focusable sentences until done.
+          const markers = reveal.done ? sourceNumbers(sources, i + 1) : []
+          const interactive = reveal.done && s.rules.length > 0
           return (
             <span key={i}>
               <span
