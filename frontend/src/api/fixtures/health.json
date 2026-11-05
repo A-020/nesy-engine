@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "environment": "test",
+  "checks": {
+    "service": {
+      "ok": true,
+      "detail": null,
+      "latency_ms": null
+    },
+    "database": {
+      "ok": true,
+      "detail": null,
+      "latency_ms": 0
+    }
+  },
+  "versions": {
+    "schema": "1.1",
+    "parser_prompts": "1.3",
+    "cite_prompt": "cite-1.3",
+    "describe_prompt": "describe-1.0",
+    "checker": "check-1.5"
+  }
+}

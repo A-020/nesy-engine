@@ -1,0 +1,22 @@
+{
+  "default": "slm",
+  "backend": "neo4j",
+  "models": [
+    {
+      "mode": "slm",
+      "label": "Local model (SLM)",
+      "model": "echo-fixture",
+      "available": true,
+      "detail": null,
+      "quota": null
+    },
+    {
+      "mode": "llm",
+      "label": "Gemini (LLM)",
+      "model": null,
+      "available": false,
+      "detail": "not configured",
+      "quota": null
+    }
+  ]
+}

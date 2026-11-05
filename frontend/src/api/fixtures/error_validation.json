@@ -1,0 +1,19 @@
+{
+  "detail": "email: Enter a valid email address",
+  "code": "validation_error",
+  "request_id": "f6df7d7b193a",
+  "errors": [
+    {
+      "field": "email",
+      "message": "Enter a valid email address"
+    },
+    {
+      "field": "password",
+      "message": "String should have at least 8 characters"
+    },
+    {
+      "field": "display_name",
+      "message": "String should have at least 1 character"
+    }
+  ]
+}
