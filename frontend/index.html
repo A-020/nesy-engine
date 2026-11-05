@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NeSy Security Assistant</title>
+    <!-- Task 4.13: apply the saved theme before the app loads (no white flash in dark mode).
+         Same rule as src/theme/theme.ts. A Content Security Policy (Task 4.20) needs this
+         script's hash. -->
+    <script>
+      try {
+        var t = localStorage.getItem('nesy-theme')
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

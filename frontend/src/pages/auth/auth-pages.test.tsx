@@ -1,88 +1,19 @@
 // @vitest-environment jsdom
 /**
  * Task 4.12: the login and register pages, the guards and sign-out, rendered
- * with the real routes, query client and API client. fetch() is a small fake
- * backend that behaves like FastAPI (cookie session, errors as {detail, code}).
+ * with the real routes, providers, query client and API client against the
+ * fake backend (src/test/fake-backend.ts).
  */
-import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { RouterProvider, createMemoryRouter } from 'react-router'
+import { beforeEach, describe, expect, it } from 'vitest'
 
-import { createQueryClient } from '@/api'
-import user from '@/api/fixtures/user.json'
-import { routes } from '@/App'
+import { apiError as err, installFakeBackend, json } from '@/test/fake-backend'
+import type { FakeBackend } from '@/test/fake-backend'
+import { here, renderApp as renderAt } from '@/test/render-app'
 
-// ------------------------------------------------------------------ a fake backend
-
-interface Fake {
-  signedIn: boolean
-  down: boolean
-  calls: { method: string; path: string; body?: Record<string, string> }[]
-  login: (body: Record<string, string>) => Response | undefined
-  register: (body: Record<string, string>) => Response | undefined
-}
-
-let fake: Fake
-
-const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } })
-const err = (status: number, code: string, detail: string, extra: object = {}) =>
-  json({ detail, code, request_id: 'rid-1', ...extra }, status)
-
-beforeEach(() => {
-  fake = { signedIn: false, down: false, calls: [], login: () => undefined, register: () => undefined }
-  vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = new URL(String(input), 'http://app.test')
-    const method = init?.method ?? 'GET'
-    const body = init?.body ? JSON.parse(String(init.body)) : undefined
-    fake.calls.push({ method, path: url.pathname, body })
-    if (fake.down) throw new TypeError('Failed to fetch')
-    // Like FastAPI: every route outside /api/auth needs the session cookie.
-    if (!fake.signedIn && !url.pathname.startsWith('/api/auth/')) {
-      return err(401, 'not_signed_in', 'Please sign in')
-    }
-    switch (`${method} ${url.pathname}`) {
-      case 'GET /api/auth/me':
-        return fake.signedIn ? json(user) : err(401, 'not_signed_in', 'Please sign in')
-      case 'POST /api/auth/login': {
-        const r = fake.login(body)
-        if (r) return r
-        fake.signedIn = true
-        return json(user)
-      }
-      case 'POST /api/auth/register': {
-        const r = fake.register(body)
-        if (r) return r
-        fake.signedIn = true
-        return json(user, 201)
-      }
-      case 'POST /api/auth/logout':
-        fake.signedIn = false
-        return new Response(null, { status: 204 })
-      default:
-        return err(404, 'not_found', 'Not found')
-    }
-  }))
-})
-
-afterEach(() => vi.unstubAllGlobals())
-
-function renderAt(path: string) {
-  const client = createQueryClient()
-  client.setDefaultOptions({ queries: { ...client.getDefaultOptions().queries, retryDelay: 0 } })
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(
-    <QueryClientProvider client={client}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  )
-  return { router, client, user: userEvent.setup() }
-}
-
-const here = (router: { state: { location: { pathname: string; search: string } } }) =>
-  router.state.location.pathname + router.state.location.search
+let fake: FakeBackend
+beforeEach(() => { fake = installFakeBackend() })
 
 // ------------------------------------------------------------------ guards
 
@@ -107,7 +38,7 @@ describe('guards', () => {
     fake.down = false
     fake.signedIn = true
     await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
-    expect(await screen.findByRole('heading', { name: /Welcome, Student/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Account menu for Student' })).toBeInTheDocument()
   })
 })
 
@@ -201,7 +132,7 @@ describe('register page', () => {
     const { router, user: u } = renderAt('/register')
     await fill(u)
     await waitFor(() => expect(here(router)).toBe('/'))
-    expect(await screen.findByRole('heading', { name: /Welcome, Student/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Hello, Student/ })).toBeInTheDocument()
     expect(fake.calls.find((c) => c.path === '/api/auth/register')?.body).toEqual({
       display_name: 'Student', email: 'student@example.com', password: 'secure123' })
   })
@@ -238,7 +169,8 @@ describe('sign out', () => {
     fake.signedIn = true
     const { router, client, user: u } = renderAt('/chat/abc')
     client.setQueryData(['conversations', 'list', {}], { items: ['secret chat'] })
-    await u.click(await screen.findByRole('button', { name: 'Sign out' }))
+    await u.click(await screen.findByRole('button', { name: 'Account menu for Student' }))
+    await u.click(await screen.findByRole('menuitem', { name: 'Sign out' }))
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
     expect(here(router)).toBe('/login')
     expect(client.getQueryData(['conversations', 'list', {}])).toBeUndefined()
@@ -247,7 +179,7 @@ describe('sign out', () => {
   it('an expired session on any request returns to login', async () => {
     fake.signedIn = true
     const { router, client } = renderAt('/chat/abc')
-    await screen.findByRole('heading', { name: /Welcome/ })
+    await screen.findByRole('button', { name: 'Account menu for Student' })
     fake.signedIn = false
     await client.fetchQuery({ queryKey: ['conversations', 'list', {}], queryFn: async () => {
       const { api } = await import('@/api')
