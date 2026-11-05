@@ -40,6 +40,8 @@ def by_id(cards):
     ("CVE-2021-44228", "cve", "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"),
     ("M1050", "mitigation", "https://attack.mitre.org/mitigations/M1050/"),
     ("initial-access", "tactic", "https://attack.mitre.org/tactics/TA0001/"),
+    ("stealth", "tactic", "https://attack.mitre.org/tactics/TA0005/"),
+    ("defense-impairment", "tactic", "https://attack.mitre.org/tactics/TA0112/"),
 ])
 def test_official_urls(ident, kind, url):
     found = classify(ident)
@@ -175,12 +177,12 @@ def test_sentence_citing_an_unknown_fact_is_ignored(assess_facts):
 
 # ---------------------------------------------------------------- the API
 
-def test_done_event_carries_sources(client_for):
+def test_done_event_view_carries_sources(client_for):
     from tests.test_api_messages import events_of, new_chat, send
     client = client_for()                                    # SERVICE_BACKEND=mock
     done = events_of(send(client, new_chat(client)))[-1]
     assert done[0] == "done"
-    cards = by_id(done[1]["sources"])
+    cards = by_id(done[1]["message"]["view"]["sources"])
     assert cards["A07"]["cited"] and cards["A07"]["sentences"] == [1]
     assert cards["A07"]["url"] == ("https://owasp.org/Top10/"
                                    "A07_2021-Identification_and_Authentication_Failures/")
@@ -196,3 +198,10 @@ def test_stored_run_is_unchanged_by_sources(client_for):
     run_id = client.get(f"/api/conversations/{chat_id}").json()["messages"][-1]["run_id"]
     with client.app.state.db.session() as s:
         assert "sources" not in s.get(Run, run_id).response
+
+
+def test_every_kill_chain_tactic_in_the_engine_has_a_link():
+    """The KB uses the engine's KILL_CHAIN slugs. Each must map to an official tactic page."""
+    from api.sources import TACTICS
+    from engine.forward_engine import KILL_CHAIN
+    assert set(KILL_CHAIN) <= set(TACTICS)

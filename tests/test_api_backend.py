@@ -98,7 +98,7 @@ def test_full_user_journey_with_the_mock_service(client_for):
     assert chat["title"] == "New chat"
     events = events_of(send(c, chat["id"], "My login page has no rate limiting", mode="slm"))
     done = dict(events)["done"]
-    assert done["sources"] and done["context_indicators"] == ["no rate limiting"]
+    assert done["message"]["view"]["sources"] and done["context_indicators"] == ["no rate limiting"]
 
     page = c.get("/api/conversations", params={"q": "rate limiting"}).json()
     assert page["total"] == 1 and page["items"][0]["id"] == chat["id"]

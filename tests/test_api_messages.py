@@ -211,7 +211,8 @@ def test_stream_has_message_stages_and_done(client_for):
     done = events[-1][1]
     assert done["message"]["role"] == "assistant"
     assert done["message"]["content"] == "Your login page is missing rate limiting."
-    assert done["response"]["engine"]["result_hash"] == "h1"
+    view = done["message"]["view"]                       # the full response is not sent
+    assert "response" not in done and view["audit"]["result_hash"] == "h1"
 
 
 def test_messages_and_run_are_saved(client_for):
@@ -348,7 +349,7 @@ def test_follow_up_carries_earlier_indicators(client_for):
     assert first["context_indicators"] == ["unsanitised input"]
     second = events_of(send(client, chat_id, "Also there is no rate limiting"))[-1][1]
     assert svc.contexts == [[], ["unsanitised input"]]          # passed to ask()
-    assert second["response"]["context"]["added"] == ["no rate limiting"]
+    assert second["message"]["view"]["context"]["added"] == ["no rate limiting"]
     assert second["context_indicators"] == ["no rate limiting", "unsanitised input"]
     assert chat_context(client, chat_id) == ["no rate limiting", "unsanitised input"]
 

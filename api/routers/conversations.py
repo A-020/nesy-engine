@@ -20,6 +20,7 @@ from sqlalchemy import exists, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.orm.attributes import flag_modified
 
+from api.answer_view import build_view
 from api.db import get_db
 from api.deps import get_current_user
 from api.models import Conversation, Message, User, utcnow
@@ -43,7 +44,7 @@ def get_owned_conversation(conversation_id: str, user: User, db: Session,
     stmt = select(Conversation).where(Conversation.id == conversation_id,
                                       Conversation.user_id == user.id)
     if with_messages:
-        stmt = stmt.options(selectinload(Conversation.messages))
+        stmt = stmt.options(selectinload(Conversation.messages).selectinload(Message.run))
     chat = db.scalar(stmt)
     if chat is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Chat not found")
@@ -87,10 +88,21 @@ def create_conversation(body: Optional[ConversationCreate] = None,
     return chat
 
 
+def with_views(chat: Conversation) -> ConversationDetail:
+    """The chat with each assistant answer's view, rebuilt from its stored run."""
+    detail = ConversationDetail.model_validate(chat)
+    runs = {m.id: m.run for m in chat.messages}
+    for msg in detail.messages:
+        run = runs.get(msg.id)
+        if msg.role == "assistant" and run is not None:
+            msg.view = build_view(run.response, run.id)
+    return detail
+
+
 @router.get("/{conversation_id}", response_model=ConversationDetail)
 def get_conversation(conversation_id: str, user: User = Depends(get_current_user),
-                     db: Session = Depends(get_db)) -> Conversation:
-    return get_owned_conversation(conversation_id, user, db, with_messages=True)
+                     db: Session = Depends(get_db)) -> ConversationDetail:
+    return with_views(get_owned_conversation(conversation_id, user, db, with_messages=True))
 
 
 @router.patch("/{conversation_id}", response_model=ConversationOut)
@@ -122,10 +134,10 @@ def delete_conversation(conversation_id: str, user: User = Depends(get_current_u
 
 @router.delete("/{conversation_id}/context", response_model=ConversationDetail)
 def clear_context(conversation_id: str, user: User = Depends(get_current_user),
-                  db: Session = Depends(get_db)) -> Conversation:
+                  db: Session = Depends(get_db)) -> ConversationDetail:
     """Task 4.6: forget the indicators from earlier messages. The messages stay."""
     chat = get_owned_conversation(conversation_id, user, db, with_messages=True)
     chat.context_indicators = []
     flag_modified(chat, "updated_at")             # not counted as activity
     db.commit()
-    return chat
+    return with_views(chat)

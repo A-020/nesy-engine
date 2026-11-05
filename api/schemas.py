@@ -5,7 +5,7 @@ field such as password_hash can never be sent to the browser by mistake.
 """
 import re
 from datetime import datetime
-from typing import List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -132,6 +132,9 @@ class MessageOut(BaseModel):
     status: Optional[str] = None
     run_id: Optional[str] = None
     created_at: datetime
+    # Assistant answers: the compact answer view (api/answer_view.py). None for user
+    # messages and failed answers. Filled by the routes, not read from the database.
+    view: Optional[Dict[str, Any]] = None
 
 
 class ConversationDetail(ConversationOut):

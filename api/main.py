@@ -22,6 +22,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from api.config import Settings, get_settings
 from api.db import Database
@@ -54,7 +55,7 @@ def create_app(settings: Settings = None) -> FastAPI:
 
     app = FastAPI(
         title=settings.app_name,
-        version="0.4.9",
+        version="0.4.10",
         lifespan=lifespan,
         # Hide the API docs page in production.
         docs_url=None if settings.is_production else "/docs",
@@ -69,6 +70,10 @@ def create_app(settings: Settings = None) -> FastAPI:
         allow_headers=["*"],
         expose_headers=["X-Request-ID"],
     )
+
+    # Compresses JSON answers (a reopened chat holds one answer view per reply).
+    # Starlette never compresses text/event-stream, so SSE stages are not delayed.
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
 
     @app.middleware("http")
     async def request_id(request: Request, call_next):

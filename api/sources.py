@@ -45,6 +45,9 @@ OWASP_2021_PAGES = {
 }
 
 # MITRE ATT&CK Enterprise tactics: KB slug -> (tactic ID, official name).
+# Checked against https://attack.mitre.org/tactics/enterprise/ on 2026-11-06 (15 tactics).
+# TA0005 is now "Stealth" and TA0112 "Defense Impairment" replaced most of the old
+# "Defense Evasion"; that old slug is kept so older data still links to TA0005.
 TACTICS = {
     "reconnaissance": ("TA0043", "Reconnaissance"),
     "resource-development": ("TA0042", "Resource Development"),
@@ -52,6 +55,8 @@ TACTICS = {
     "execution": ("TA0002", "Execution"),
     "persistence": ("TA0003", "Persistence"),
     "privilege-escalation": ("TA0004", "Privilege Escalation"),
+    "stealth": ("TA0005", "Stealth"),
+    "defense-impairment": ("TA0112", "Defense Impairment"),
     "defense-evasion": ("TA0005", "Defense Evasion"),
     "credential-access": ("TA0006", "Credential Access"),
     "discovery": ("TA0007", "Discovery"),
