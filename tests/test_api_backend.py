@@ -46,6 +46,8 @@ TESTED_ROUTES = {
     ("POST", "/api/conversations/{conversation_id}/messages"),
     ("GET", "/api/models"),
     ("GET", "/api/admin/runs/export"),
+    ("GET", "/api/admin/stats"), ("GET", "/api/admin/users"),           # Task 4.18
+    ("PATCH", "/api/admin/users/{user_id}"),
 }
 
 

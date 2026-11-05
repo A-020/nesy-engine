@@ -138,6 +138,15 @@ def generate() -> Dict[str, str]:
                         files["stream_assess.sse"] = r.text
                 put("conversation_page.json", c.get("/api/conversations").json())
                 put("conversation_detail.json", c.get(f"/api/conversations/{chat['id']}").json())
+
+                # Task 4.18: a second, normal user, then the admin views as the first user (admin).
+                c.post("/api/auth/logout")
+                c.post("/api/auth/register", json={"email": "analyst@example.com",
+                                                   "password": "secure123", "display_name": "Analyst"})
+                c.post("/api/auth/logout")
+                c.post("/api/auth/login", json={"email": "student@example.com", "password": "secure123"})
+                put("admin_stats.json", c.get("/api/admin/stats").json())
+                put("admin_users.json", c.get("/api/admin/users").json())
     finally:
         ollama_models.fetch_chat_models = original_fetch
         ollama_models.clear_cache()

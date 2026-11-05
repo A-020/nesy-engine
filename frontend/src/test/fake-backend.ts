@@ -14,10 +14,13 @@
  */
 import { vi } from 'vitest'
 
+import statsFixture from '@/api/fixtures/admin_stats.json'
+import usersFixture from '@/api/fixtures/admin_users.json'
 import detailFixture from '@/api/fixtures/conversation_detail.json'
+import healthFixture from '@/api/fixtures/health.json'
 import modelsFixture from '@/api/fixtures/models.json'
 import user from '@/api/fixtures/user.json'
-import type { Message, Models } from '@/api'
+import type { AdminUser, Health, Message, Models, Stats } from '@/api'
 
 export interface FakeChat {
   id: string
@@ -47,6 +50,10 @@ export interface FakeBackend {
   hold?: Promise<void>
   /** GET /api/models (Task 4.16). Defaults to the real backend fixture. */
   models: Models
+  /** Task 4.18: GET /api/health, GET /api/admin/stats, the accounts. Real fixtures by default. */
+  health: Health
+  stats: Stats
+  accounts: AdminUser[]
 }
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -136,6 +143,9 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
   const fake: FakeBackend = {
     user, signedIn: false, down: false, chats: [], calls: [],
     models: structuredClone(modelsFixture) as Models,
+    health: structuredClone(healthFixture) as Health,
+    stats: structuredClone(statsFixture) as Stats,
+    accounts: structuredClone(usersFixture.items) as AdminUser[],
     login: () => undefined, register: () => undefined, fail: () => undefined, ...init,
   }
 
@@ -149,6 +159,30 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
     const failed = fake.fail(method, path)
     if (failed) return failed
     if (!fake.signedIn && !path.startsWith('/api/auth/')) return apiError(401, 'not_signed_in', 'Please sign in')
+
+    // Task 4.18: admin routes, with the server's rules (api/routers/admin.py).
+    if (path.startsWith('/api/admin/')) {
+      if (fake.user.role !== 'admin') return apiError(403, 'forbidden', 'Admin access only')
+      if (method === 'GET' && path === '/api/admin/stats') return json(fake.stats)
+      if (method === 'GET' && path === '/api/admin/users') {
+        const q = (url.searchParams.get('q') ?? '').toLowerCase()
+        const limit = Number(url.searchParams.get('limit') ?? 50)
+        const all = fake.accounts.filter((a) => !q || `${a.email} ${a.display_name}`.toLowerCase().includes(q))
+        return json({ items: all.slice(0, limit), total: all.length, limit, offset: 0 })
+      }
+      const target = /^\/api\/admin\/users\/([^/]+)$/.exec(path)?.[1]
+      if (method === 'PATCH' && target) {
+        const account = fake.accounts.find((a) => a.id === decodeURIComponent(target))
+        if (!account) return apiError(404, 'not_found', 'User not found')
+        if (account.id === fake.user.id) {
+          return apiError(403, 'forbidden', 'You cannot change your own account here. Ask another administrator.')
+        }
+        if (body?.role === 'admin' || body?.role === 'user') account.role = body.role
+        if (typeof body?.is_active === 'boolean') account.is_active = body.is_active
+        return json(account)
+      }
+    }
+    if (method === 'GET' && path === '/api/health') return json(fake.health)
 
     const m = /^\/api\/conversations\/([^/]+)(\/(messages|context))?$/.exec(path)
     const chatId = m?.[1]

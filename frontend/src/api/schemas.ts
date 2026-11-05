@@ -425,6 +425,40 @@ export const Models = z.object({
 })
 export type Models = z.infer<typeof Models>
 
+// ------------------------------------------------------------------ admin (Task 4.18)
+
+const Counts = z.record(z.string(), num)
+
+export const Stats = z.object({
+  runs: num,
+  by_mode: Counts,
+  by_intent: Counts,
+  by_status: Counts,
+  by_model: Counts,
+  by_source: Counts, // who wrote the wording: model, fallback (engine sentences)
+  latency_ms: z.object({ mean: num.nullable(), median: num.nullable(), p90: num.nullable() }),
+  checker: z.object({
+    answers: num,
+    mean_acceptance_rate: num.nullable(),
+    mean_final_coverage: num.nullable(),
+    repaired_answers: num,
+  }),
+  users: z.object({ total: num, active: num, admins: num }),
+  chats: num,
+})
+export type Stats = z.infer<typeof Stats>
+
+export const AdminUser = User.extend({ is_active: z.boolean(), chats: num, runs: num })
+export type AdminUser = z.infer<typeof AdminUser>
+
+export const AdminUserPage = z.object({ items: z.array(AdminUser), total: num, limit: num, offset: num })
+export type AdminUserPage = z.infer<typeof AdminUserPage>
+
+export interface AdminUserUpdateBody {
+  role?: 'admin' | 'user'
+  is_active?: boolean
+}
+
 // ------------------------------------------------------------------ health (Task 4.1)
 
 export const Check = z.object({ ok: z.boolean(), detail: nstr, latency_ms: num.nullable() })

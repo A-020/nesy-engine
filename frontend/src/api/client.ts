@@ -12,11 +12,11 @@
 import { ApiError, BAD_RESPONSE_TEXT } from './errors'
 import { buildUrl, errorFrom, parseOrThrow, request, requestEmpty, send } from './http'
 import {
-  Conversation, ConversationDetail, ConversationPage, DoneEvent, ErrorEvent, Health,
-  MessageEvent, Models, StageEvent, User,
+  AdminUser, AdminUserPage, Conversation, ConversationDetail, ConversationPage, DoneEvent, ErrorEvent,
+  Health, MessageEvent, Models, StageEvent, Stats, User,
 } from './schemas'
 import type {
-  ConversationUpdateBody, ExportParams, ListParams, LoginBody, Mode, RegisterBody,
+  AdminUserUpdateBody, ConversationUpdateBody, ExportParams, ListParams, LoginBody, Mode, RegisterBody,
 } from './schemas'
 import { readEvents } from './sse'
 
@@ -125,6 +125,12 @@ export const api = {
   admin: {
     /** A link for <a href download>: the browser sends the cookie and saves the file. */
     exportRunsUrl: (params: ExportParams) => buildUrl('/admin/runs/export', { ...params }),
+    stats: (params: { since?: string; until?: string } = {}, signal?: AbortSignal) =>
+      request('GET', '/admin/stats', Stats, { query: { ...params }, signal }),
+    users: (params: ListParams = {}, signal?: AbortSignal) =>
+      request('GET', '/admin/users', AdminUserPage, { query: { ...params }, signal }),
+    updateUser: (id: string, body: AdminUserUpdateBody) =>
+      request('PATCH', `/admin/users/${encodeURIComponent(id)}`, AdminUser, { body }),
   },
 } as const
 

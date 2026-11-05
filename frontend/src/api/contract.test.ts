@@ -9,6 +9,8 @@
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 
+import adminStats from './fixtures/admin_stats.json'
+import adminUsers from './fixtures/admin_users.json'
 import conversation from './fixtures/conversation.json'
 import detail from './fixtures/conversation_detail.json'
 import page from './fixtures/conversation_page.json'
@@ -20,8 +22,8 @@ import models from './fixtures/models.json'
 import stream from './fixtures/stream_assess.sse?raw'
 import user from './fixtures/user.json'
 import {
-  AnswerView, Conversation, ConversationDetail, ConversationPage, DoneEvent, ErrorBody, Health,
-  MessageEvent, Models, StageEvent, User, VIEW_VERSION,
+  AdminUserPage, AnswerView, Conversation, ConversationDetail, ConversationPage, DoneEvent, ErrorBody, Health,
+  MessageEvent, Models, StageEvent, Stats, User, VIEW_VERSION,
 } from './schemas'
 import { splitEvents } from './sse'
 
@@ -42,6 +44,8 @@ describe('every fixture matches its schema exactly', () => {
     ['401 error', ErrorBody, notSignedIn],
     ['404 error', ErrorBody, notFound],
     ['422 error', ErrorBody, validation],
+    ['admin stats', Stats, adminStats],
+    ['admin users', AdminUserPage, adminUsers],
   ] as const)('%s', (_name, schema, fixture) => exact(schema, fixture))
 })
 

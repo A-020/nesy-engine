@@ -3,7 +3,8 @@
  *   /login, /register   guests only (Task 4.12)
  *   /status             backend status, public (Task 4.11)
  *   /                   new chat, inside the app shell (Task 4.13)
- *   /chat/:id           an open chat (Task 4.13; chat view in 4.14)
+ *   /chat/:id           an open chat (Tasks 4.13 and 4.14)
+ *   /admin              the admin page (Task 4.18); admins only
  */
 import { createBrowserRouter } from 'react-router'
 import type { RouteObject } from 'react-router'
@@ -28,6 +29,8 @@ export const routes: RouteObject[] = [
       children: [
         { index: true, element: <NewChatPage /> },
         { path: 'chat/:id', element: <ChatPage /> },
+        // Only admins open it, so its code is loaded on first visit (a separate file).
+        { path: 'admin', lazy: async () => ({ Component: (await import('@/admin/AdminPage')).AdminPage }) },
         { path: '*', element: <NotFoundPage /> },
       ],
     }],

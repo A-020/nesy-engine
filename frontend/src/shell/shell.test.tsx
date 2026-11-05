@@ -219,18 +219,17 @@ describe('account menu', () => {
     expect(document.documentElement).toHaveClass('dark')
   })
 
-  it('an admin can download the run export; a user cannot see it', async () => {
+  it('an admin has a link to the admin page; a user does not', async () => {
     const { user: u, unmount } = renderApp('/')
     await openMenu(u)
-    expect(await screen.findByRole('menuitem', { name: 'Export runs (CSV)' }))
-      .toHaveAttribute('href', '/api/admin/runs/export?format=csv')
+    expect(await screen.findByRole('menuitem', { name: 'Admin page' })).toHaveAttribute('href', '/admin')
     unmount()
 
     fake.user = { ...fake.user, role: 'user' }
     const second = renderApp('/')
     await openMenu(second.user)
     await screen.findByRole('menuitem', { name: 'Sign out' })
-    expect(screen.queryByRole('menuitem', { name: 'Export runs (CSV)' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: 'Admin page' })).not.toBeInTheDocument()
   })
 
   it('the sidebar state is kept in localStorage, not a cookie', async () => {

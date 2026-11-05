@@ -1,8 +1,7 @@
 /** Task 4.13: the account menu at the bottom of the sidebar: theme, export (admin), sign out. */
-import { ChevronsUpDown, Download, LogOut, Monitor, Moon, Sun } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { ChevronsUpDown, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
 
-import { api } from '@/api'
 import { useLogout, useMe } from '@/auth/hooks'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
@@ -66,9 +65,7 @@ export function UserMenu() {
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <a href={api.admin.exportRunsUrl({ format: 'csv' })} download>
-                    <Download aria-hidden /> Export runs (CSV)
-                  </a>
+                  <Link to="/admin"><ShieldCheck aria-hidden /> Admin page</Link>
                 </DropdownMenuItem>
               </>
             )}
