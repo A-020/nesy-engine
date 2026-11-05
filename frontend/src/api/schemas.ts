@@ -407,10 +407,21 @@ export const ModelInfo = z.object({
 })
 export type ModelInfo = z.infer<typeof ModelInfo>
 
+// Task 4.16: a local model the user can choose (pulled in Ollama, able to generate text).
+export const LocalModel = z.object({
+  name: str,
+  family: nstr,
+  parameter_size: nstr,
+  default: z.boolean(), // the server's default local model (SLM_MODEL)
+})
+export type LocalModel = z.infer<typeof LocalModel>
+
 export const Models = z.object({
   default: Mode,
   backend: z.enum(['neo4j', 'mock']),
-  models: z.array(ModelInfo),
+  models: z.array(ModelInfo), // per mode: slm (Ollama status) and llm (Gemini, with quota)
+  default_local: nstr,
+  local_models: z.array(LocalModel),
 })
 export type Models = z.infer<typeof Models>
 

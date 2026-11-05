@@ -32,6 +32,15 @@ def get_service(request: Request):
     return service
 
 
+def get_pool(request: Request, service=Depends(get_service)):
+    """Task 4.16: services by local model. 503 (from get_service) if nothing started."""
+    pool = getattr(request.app.state, "service_pool", None)
+    if pool is None or pool.base is not service:
+        from api.model_pool import ServicePool
+        pool = request.app.state.service_pool = ServicePool(service)
+    return pool
+
+
 # ---------------------------------------------------------------- Task 4.3
 
 _NOT_SIGNED_IN = HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in",

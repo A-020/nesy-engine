@@ -12,6 +12,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 # A simple, practical check. The real proof of an email is a confirmation
 # message, which is out of scope for this project.
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Ollama model names: "qwen3:4b", "llama3.2:3b", "hf.co/org/model:Q4_K_M".
+_MODEL_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$")
 
 
 def _clean_email(v: str) -> str:
@@ -158,6 +160,16 @@ class SendMessage(BaseModel):
     content: str = Field(min_length=1)
     # None = the router's default (ROUTER_MODE in .env). The system never switches by itself.
     mode: Optional[Literal["slm", "llm"]] = None
+    # Task 4.16: which local model answers (a model pulled in Ollama). Only for mode "slm".
+    # None = the server's default local model (SLM_MODEL).
+    model: Optional[str] = Field(default=None, min_length=1, max_length=100)
+
+    @field_validator("model")
+    @classmethod
+    def _model(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and not _MODEL_NAME.match(v):
+            raise ValueError("Use a model name as Ollama shows it, for example qwen3:4b")
+        return v
 
     @field_validator("content")
     @classmethod

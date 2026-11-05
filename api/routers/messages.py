@@ -44,7 +44,9 @@ from sqlalchemy.orm import Session
 
 from api.config import Settings
 from api.db import Database, get_db
-from api.deps import get_current_user, get_service, settings_dep
+from api.deps import get_current_user, get_pool, get_service, settings_dep
+from api.model_pool import local_models
+from api.ollama_models import OllamaUnavailable
 from api.models import Conversation, Message, Run, User, utcnow
 from api.routers.conversations import DEFAULT_TITLE, get_owned_conversation
 from api.schemas import MessageOut, SendMessage
@@ -153,6 +155,34 @@ def _quota(service):
         return None
 
 
+# ---------------------------------------------------------------- choosing the model (4.16)
+
+def choose_service(body: SendMessage, pool, s: Settings):
+    """The service for the chosen local model, or an HTTP error BEFORE anything is saved.
+
+    No model: the default service, exactly as before. A model only applies to the local
+    model (mode slm): Gemini always uses the model set on the server (LLM_MODEL).
+    The system never picks another model by itself.
+    """
+    if body.model is None:
+        return pool.base
+    mode = body.mode or getattr(getattr(pool.base, "router", None), "default_mode", "slm")
+    if mode != "slm":
+        raise HTTPException(422, "A model can only be chosen for a local model. "
+                                 "Gemini uses the model set on the server.")
+    try:
+        allowed = {str(m["name"]): m for m in local_models(pool, s)}
+    except OllamaUnavailable:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                            "Ollama is not reachable, so a local model cannot answer. "
+                            "Start Ollama, or choose Gemini.")
+    if body.model not in allowed:
+        listed = ", ".join(allowed) or "none"
+        raise HTTPException(422, f"'{body.model}' is not a local model that can answer. "
+                                 f"Pulled models: {listed}.")
+    return pool.get(body.model, thinking=bool(allowed[body.model].get("thinking")))
+
+
 # ---------------------------------------------------------------- the route
 
 @router.post("/{conversation_id}/messages")
@@ -160,10 +190,12 @@ async def send_message(conversation_id: str, body: SendMessage, request: Request
                        user: User = Depends(get_current_user),
                        db: Session = Depends(get_db),
                        s: Settings = Depends(settings_dep),
-                       service=Depends(get_service)) -> StreamingResponse:
+                       service=Depends(get_service),
+                       pool=Depends(get_pool)) -> StreamingResponse:
     if len(body.content) > s.max_message_chars:
         raise HTTPException(422,
                             f"Message is too long (limit {s.max_message_chars} characters)")
+    service = choose_service(body, pool, s)
 
     # Everything that can fail with a normal HTTP error happens BEFORE the stream starts.
     chat = get_owned_conversation(conversation_id, user, db)

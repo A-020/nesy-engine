@@ -29,6 +29,7 @@ from api.db import Database
 from api import errors
 from api.routers import admin, auth, conversations, health, messages, models
 from api.security import LoginThrottle
+from api.model_pool import ServicePool
 from api.service_factory import build_service
 
 logging.basicConfig(level=logging.INFO,
@@ -46,6 +47,8 @@ def create_app(settings: Settings = None) -> FastAPI:
         app.state.db.create_tables()
         app.state.login_throttle = LoginThrottle()
         app.state.service, app.state.service_error = build_service(settings)
+        # Task 4.16: one service per chosen local model, built on first use.
+        app.state.service_pool = ServicePool(app.state.service) if app.state.service else None
         yield
         app.state.db.dispose()
         # Close the Neo4j driver if the service exposes one.

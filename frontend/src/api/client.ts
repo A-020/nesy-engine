@@ -25,6 +25,8 @@ import { readEvents } from './sse'
 export interface SendBody {
   content: string
   mode?: Mode // undefined = the server default (ROUTER_MODE). Never switched automatically.
+  /** Task 4.16: which local model answers (mode slm only); undefined = the server default. */
+  model?: string
 }
 
 export interface SendHandlers {

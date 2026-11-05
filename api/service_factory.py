@@ -21,7 +21,11 @@ class MockService:
 
     It returns a response with the same top-level shape as AskResponse, and
     reports the same progress stages as the real service (Task 4.5).
+    `model` is the local model it pretends to be (Task 4.16 model menu).
     """
+
+    def __init__(self, model: str = "mock-slm"):
+        self.model = model
 
     def ask(self, text: str, mode: Optional[str] = None, context=None):
         from types import SimpleNamespace
@@ -49,7 +53,10 @@ class MockService:
                      "text": "A07 attack path: credential-access (T1110)",
                      "rules": [], "values": {"ids": ["A07"], "techniques": ["T1110"]}}],
                 "metrics": {}},
-            "route": [], "timings_ms": {"total": 0}, "versions": {"mock": "1"},
+            "route": [{"stage": stage, "mode": mode or "slm", "used": mode or "slm",
+                       "model": self.model if (mode or "slm") == "slm" else "mock-llm",
+                       "cached": False, "message": None} for stage in ("parse", "format")],
+            "timings_ms": {"total": 0}, "versions": {"mock": "1"},
             "context": {"carried": sorted(set(context or [])),
                         "added": sorted({"no rate limiting"} - set(context or [])),
                         "combined": sorted(set(context or []) | {"no rate limiting"})},

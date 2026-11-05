@@ -1,18 +1,25 @@
-"""Task 4.8: model status and Gemini quota for the model menu (Task 4.16).
+"""Tasks 4.8 and 4.16: what the model menu shows.
 
     GET /api/models   (signed in)
 
-    {"default": "slm", "backend": "neo4j", "models": [
-        {"mode": "slm", "label": "Local model (SLM)", "model": "qwen3:4b",
+    {"default": "slm", "backend": "neo4j",
+     "models": [
+        {"mode": "slm", "label": "Local model (SLM)", "model": "llama3.2:3b",
          "available": true, "detail": null, "quota": null},
-        {"mode": "llm", "label": "Gemini (LLM)", "model": "...",
+        {"mode": "llm", "label": "Gemini (LLM)", "model": "gemini-2.5-flash-lite",
          "available": true, "detail": null,
-         "quota": {"used": 3, "remaining": 17, "limit": 20, "resets_at": "..."}}]}
+         "quota": {"used": 3, "remaining": 17, "limit": 20, "resets_at": "..."}}],
+     "default_local": "llama3.2:3b",
+     "local_models": [{"name": "qwen3:4b", "family": "qwen3", "parameter_size": "4.0B",
+                       "default": false}, ...]}
 
-The quota comes from GeminiProvider.remaining_requests(), the single counter.
-"available" uses the router's own check, so a model shown as available will
-not be refused for quota when the user sends the next message. The user still
-picks the model: this endpoint never chooses one.
+The menu offers Gemini (the model set on the server) and every local model
+pulled in Ollama that can generate text (Task 4.16). The user picks one per
+message; the system never chooses one by itself.
+
+`models[mode=slm].available` is true when Ollama answers and at least one
+local model can be chosen. The Gemini quota comes from
+GeminiProvider.remaining_requests(), the single counter (Task 4.8).
 """
 from typing import Any, Dict, List, Optional
 
@@ -20,10 +27,11 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from api.config import Settings
-from api.deps import get_current_user, get_service, settings_dep
+from api.deps import get_current_user, get_pool, settings_dep
+from api.model_pool import local_models
 from api.models import User
+from api.ollama_models import OllamaUnavailable
 from api.quota import model_status
-from api.routers.health import check_ollama, run_checks
 
 router = APIRouter(tags=["models"])
 
@@ -44,15 +52,40 @@ class ModelInfo(BaseModel):
     quota: Optional[Quota] = None
 
 
+class LocalModel(BaseModel):
+    name: str
+    family: Optional[str] = None
+    parameter_size: Optional[str] = None
+    default: bool = False
+
+
 class ModelsResponse(BaseModel):
     default: str
     backend: str
     models: List[ModelInfo]
+    default_local: Optional[str] = None
+    local_models: List[LocalModel] = []
 
 
 @router.get("/models", response_model=ModelsResponse)
 def list_models(user: User = Depends(get_current_user), s: Settings = Depends(settings_dep),
-                service=Depends(get_service)) -> Dict[str, Any]:
-    def ollama():
-        return run_checks({"ollama": lambda: check_ollama(s)})["ollama"]     # hard time limit
-    return model_status(service, ollama_check=ollama)
+                pool=Depends(get_pool)) -> Dict[str, Any]:
+    status = model_status(pool.base)
+    default = pool.default_model
+    try:
+        local, reachable = local_models(pool, s), True
+    except OllamaUnavailable:
+        local, reachable = [], False
+
+    for entry in status["models"]:
+        if entry["mode"] == "slm" and entry["available"]:
+            if not reachable:
+                entry["available"], entry["detail"] = False, "Ollama is not reachable"
+            elif not local:
+                entry["available"], entry["detail"] = False, "No local model is pulled in Ollama"
+            elif default not in {m["name"] for m in local}:
+                entry["detail"] = f"The default {default} is not pulled; choose another local model"
+
+    status["default_local"] = default
+    status["local_models"] = [{**m, "default": m["name"] == default} for m in local]
+    return status

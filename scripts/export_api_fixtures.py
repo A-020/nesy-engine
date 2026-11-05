@@ -91,18 +91,21 @@ def generate() -> Dict[str, str]:
     """Runs the scripted session and returns {file name: content}."""
     from fastapi.testclient import TestClient
 
-    import api.routers.models as models_router
+    import api.ollama_models as ollama_models
     from api.config import Settings
     from api.main import create_app
     from api.quota import guard_service
-    from api.routers.health import Check
     from api.stages import instrument
 
     service = build_service([q[1] for q in QUESTIONS])
     guard_service(service)
     instrument(service)
-    original_check = models_router.check_ollama
-    models_router.check_ollama = lambda s: Check(ok=True, detail="echo-fixture")
+    # Ollama's model list, offline: the echo model and one more local model to choose.
+    original_fetch = ollama_models.fetch_chat_models
+    ollama_models.fetch_chat_models = lambda url: [
+        {"name": "echo-fixture", "family": "echo", "parameter_size": "1B"},
+        {"name": "echo-fixture-large", "family": "echo", "parameter_size": "4B"}]
+    ollama_models.clear_cache()
     files: Dict[str, str] = {}
 
     def put(name, data):
@@ -136,7 +139,8 @@ def generate() -> Dict[str, str]:
                 put("conversation_page.json", c.get("/api/conversations").json())
                 put("conversation_detail.json", c.get(f"/api/conversations/{chat['id']}").json())
     finally:
-        models_router.check_ollama = original_check
+        ollama_models.fetch_chat_models = original_fetch
+        ollama_models.clear_cache()
     return files
 
 

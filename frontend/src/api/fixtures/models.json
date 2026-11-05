@@ -18,5 +18,20 @@
       "detail": "not configured",
       "quota": null
     }
+  ],
+  "default_local": "echo-fixture",
+  "local_models": [
+    {
+      "name": "echo-fixture",
+      "family": "echo",
+      "parameter_size": "1B",
+      "default": true
+    },
+    {
+      "name": "echo-fixture-large",
+      "family": "echo",
+      "parameter_size": "4B",
+      "default": false
+    }
   ]
 }

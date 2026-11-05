@@ -159,8 +159,10 @@ def test_shutdown_closes_the_neo4j_driver(tmp_path, monkeypatch):
 def test_models_endpoint_with_a_real_router(tmp_path, monkeypatch):
     svc = SimpleNamespace(router=fake_router(), versions=lambda: {})
     monkeypatch.setattr(main, "build_service", lambda s: (svc, None))
-    import api.routers.models as models_router
-    monkeypatch.setattr(models_router, "check_ollama", lambda s: Check(ok=True, detail="qwen3:4b"))
+    import api.ollama_models as ollama_models
+    monkeypatch.setattr(ollama_models, "fetch_chat_models",
+                        lambda url: [{"name": "qwen3:4b", "family": "qwen3", "parameter_size": "4.0B"}])
+    ollama_models.clear_cache()
     with TestClient(main.create_app(settings(tmp_path))) as c:
         c.post("/api/auth/register", json={"email": "a@example.com", "password": "secure123",
                                             "display_name": "A"})
