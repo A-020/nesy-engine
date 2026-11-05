@@ -8,7 +8,8 @@ The reply is a Server-Sent Events (SSE) stream. Each event is one line
     message   the saved user message (the chat bubble appears at once)
     stage     {"stage": "parse" | "reason" | "lookup" | "explain", "label": "..."}
     done      {"message": <saved assistant message>, "response": <full AskResponse>,
-               "context_indicators": [...]}   the chat's follow-up context after this answer
+               "context_indicators": [...],   the chat's follow-up context after this answer
+               "sources": [...]}              source cards with official links (Task 4.7)
     error     {"detail": "..."}            (the assistant message is still saved)
 
 A comment line (": ping") is sent every PING_S seconds while the model works,
@@ -45,6 +46,7 @@ from api.deps import get_current_user, get_service, settings_dep
 from api.models import Conversation, Message, Run, User, utcnow
 from api.routers.conversations import DEFAULT_TITLE, get_owned_conversation
 from api.schemas import MessageOut, SendMessage
+from api.sources import build_sources
 from api.stages import run_with_stages
 
 router = APIRouter(prefix="/conversations", tags=["messages"])
@@ -97,7 +99,8 @@ def new_context(old: List[str], response: Optional[Dict[str, Any]]) -> Optional[
 def answer_and_save(db: Database, service, *, conversation_id: str, user_id: str,
                     request_id: Optional[str], text: str, mode: Optional[str],
                     context: List[str], on_stage) -> Dict[str, Any]:
-    """Runs in a worker thread. Returns {"message", "response", "context_indicators"} or raises."""
+    """Runs in a worker thread. Returns {"message", "response", "context_indicators",
+    "sources"} or raises."""
     try:
         result = run_with_stages(lambda: service.ask(text, mode=mode, context=context), on_stage)
         response = to_json(result)
@@ -133,7 +136,9 @@ def answer_and_save(db: Database, service, *, conversation_id: str, user_id: str
             s.flush()
             out = MessageOut.model_validate(msg).model_dump(mode="json")
         s.commit()                                   # the run is kept either way (evaluation)
-    return {"message": out, "response": response, "context_indicators": chat_context}
+    # Sources are derived from the response, so the stored run stays unchanged.
+    return {"message": out, "response": response, "context_indicators": chat_context,
+            "sources": build_sources(response)}
 
 
 # ---------------------------------------------------------------- the route

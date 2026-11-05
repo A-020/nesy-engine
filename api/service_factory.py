@@ -39,7 +39,16 @@ class MockService:
                 "rule_path": ["A07-R2"]}},
             "explanation": {"source": "engine", "text": "Mock answer.", "sentences": [
                 {"text": "Mock answer.", "facts": ["F1"], "source": "engine"}],
-                "facts": [], "metrics": {}},
+                # Same shape as language.facts.Fact, so the sources builder (Task 4.7) has
+                # one cited fact (F1) and one fact the answer does not cite (F2).
+                "facts": [
+                    {"id": "F1", "kind": "detected", "finding": "A07",
+                     "text": "A07 Identification and Authentication Failures was detected by rule A07-R2",
+                     "rules": ["A07-R2"], "values": {"ids": ["A07"], "rule_ids": ["A07-R2"]}},
+                    {"id": "F2", "kind": "attack_path", "finding": "A07",
+                     "text": "A07 attack path: credential-access (T1110)",
+                     "rules": [], "values": {"ids": ["A07"], "techniques": ["T1110"]}}],
+                "metrics": {}},
             "route": [], "timings_ms": {"total": 0}, "versions": {"mock": "1"},
             "context": {"carried": sorted(set(context or [])),
                         "added": sorted({"no rate limiting"} - set(context or [])),
