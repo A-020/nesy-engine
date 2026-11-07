@@ -22,3 +22,6 @@ data/exports/
 # Frontend (Phase 4, Stage B)
 node_modules/
 frontend/dist/
+# Test coverage data (pytest-cov)
+.coverage
+htmlcov/
