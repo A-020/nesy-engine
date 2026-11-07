@@ -409,6 +409,7 @@ export const ModelInfo = z.object({
   available: z.boolean(),
   detail: nstr,
   quota: Quota.nullable(),
+  evaluated: z.boolean(), // Task 4.19d: measured in Phase 3 (EVALUATED_MODELS)
 })
 export type ModelInfo = z.infer<typeof ModelInfo>
 
@@ -418,6 +419,7 @@ export const LocalModel = z.object({
   family: nstr,
   parameter_size: nstr,
   default: z.boolean(), // the server's default local model (SLM_MODEL)
+  evaluated: z.boolean(), // Task 4.19d: measured in Phase 3 (EVALUATED_MODELS)
 })
 export type LocalModel = z.infer<typeof LocalModel>
 

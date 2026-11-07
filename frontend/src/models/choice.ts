@@ -10,6 +10,11 @@
  *   - a saved choice that can no longer answer (the model was removed, or
  *     Ollama or the Gemini quota is out) is NOT replaced: sending waits
  *     until the user chooses again, and the reason is shown.
+ *
+ * Task 4.19d: only the models measured in Phase 3 (qwen3:4b and Gemini) are "evaluated".
+ * A first visit picks an evaluated model; the menu hides the others unless the user turns
+ * on "Show models not evaluated". A saved choice is still never replaced: an earlier
+ * choice of a model that was not evaluated is kept and labelled so.
  */
 import type { Models, Mode } from '@/api'
 
@@ -57,13 +62,29 @@ export function problemOf(choice: Choice, models: Models): string | undefined {
   return slm && !slm.available ? `The local models cannot answer now (${slm.detail ?? 'unavailable'}).` : undefined
 }
 
-/** The server's default, for a first visit (no saved choice). */
+/** Was this model measured in Phase 3? (The server's EVALUATED_MODELS, Task 4.19d.) */
+export function isEvaluated(c: Choice, models: Models): boolean {
+  if (c.mode === 'llm') return entry(models, 'llm')?.evaluated ?? false
+  return models.local_models.some((m) => m.name === c.model && m.evaluated)
+}
+
+/**
+ * For a first visit (no saved choice): the server's default mode, with an EVALUATED model.
+ * Task 4.19d: the server's default local model is used only if it was evaluated; otherwise the
+ * first evaluated local model. Only when no model at all was evaluated (a development setup)
+ * is the server's default used as before.
+ */
 export function defaultChoice(models: Models): Choice | null {
   const local = models.local_models
+  const llm = entry(models, 'llm')
+  const evaluatedLocal = local.find((m) => m.default && m.evaluated) ?? local.find((m) => m.evaluated)
+  if (models.default === 'llm' && llm?.evaluated) return { mode: 'llm' }
+  if (evaluatedLocal) return { mode: 'slm', model: evaluatedLocal.name }
+  if (llm?.evaluated) return { mode: 'llm' }
   const localDefault = local.find((m) => m.default) ?? local[0]
-  if (models.default === 'llm' && entry(models, 'llm')) return { mode: 'llm' }
+  if (models.default === 'llm' && llm) return { mode: 'llm' }
   if (localDefault) return { mode: 'slm', model: localDefault.name }
-  return entry(models, 'llm') ? { mode: 'llm' } : null
+  return llm ? { mode: 'llm' } : null
 }
 
 export function resolveChoice(saved: Choice | null, models: Models | undefined): Resolved {

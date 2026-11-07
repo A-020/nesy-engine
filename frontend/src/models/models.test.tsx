@@ -16,13 +16,14 @@ import { decode, defaultChoice, encode, quotaText, resolveChoice, sendFields } f
 const MODELS: Models = {
   default: 'slm', backend: 'neo4j', default_local: 'llama3.2:3b',
   models: [
-    { mode: 'slm', label: 'Local model (SLM)', model: 'llama3.2:3b', available: true, detail: null, quota: null },
+    { mode: 'slm', label: 'Local model (SLM)', model: 'llama3.2:3b', available: true, detail: null, quota: null,
+      evaluated: false },
     { mode: 'llm', label: 'Gemini (LLM)', model: 'gemini-2.5-flash-lite', available: true, detail: null,
-      quota: { used: 3, remaining: 17, limit: 20, resets_at: '2026-11-07T00:00:00-08:00' } },
+      quota: { used: 3, remaining: 17, limit: 20, resets_at: '2026-11-07T00:00:00-08:00' }, evaluated: true },
   ],
   local_models: [
-    { name: 'llama3.2:3b', family: 'llama', parameter_size: '3.2B', default: true },
-    { name: 'qwen3:4b', family: 'qwen3', parameter_size: '4.0B', default: false },
+    { name: 'llama3.2:3b', family: 'llama', parameter_size: '3.2B', default: true, evaluated: false },
+    { name: 'qwen3:4b', family: 'qwen3', parameter_size: '4.0B', default: false, evaluated: true },
   ],
 }
 const clone = (): Models => structuredClone(MODELS)
@@ -36,13 +37,22 @@ describe('choice rules', () => {
     expect([decode(null), decode('slm:'), decode('gpt')]).toEqual([null, null, null])
   })
 
-  it('the first visit uses the server default', () => {
-    expect(defaultChoice(clone())).toEqual({ mode: 'slm', model: 'llama3.2:3b' })
+  it('the first visit uses the server default mode, with an evaluated model (Task 4.19d)', () => {
+    // The server default llama3.2:3b was not evaluated, so the evaluated qwen3:4b is used.
+    expect(defaultChoice(clone())).toEqual({ mode: 'slm', model: 'qwen3:4b' })
     expect(defaultChoice({ ...clone(), default: 'llm' })).toEqual({ mode: 'llm' })
-    const noDefault = clone()
-    noDefault.local_models = noDefault.local_models.map((m) => ({ ...m, default: false }))
-    expect(defaultChoice(noDefault)).toEqual({ mode: 'slm', model: 'llama3.2:3b' }) // first listed
-    expect(defaultChoice({ ...clone(), local_models: [] })).toEqual({ mode: 'llm' })
+    const evaluatedDefault = clone()
+    evaluatedDefault.local_models[1]!.default = true
+    evaluatedDefault.local_models[0]!.default = false
+    expect(defaultChoice(evaluatedDefault)).toEqual({ mode: 'slm', model: 'qwen3:4b' })
+    // no evaluated local model: Gemini (evaluated) rather than an unevaluated local model
+    expect(defaultChoice({ ...clone(), local_models: [clone().local_models[0]!] })).toEqual({ mode: 'llm' })
+    // nothing evaluated at all (a development setup): the server default, as before
+    const none = clone()
+    none.models[1]!.evaluated = false
+    none.local_models = none.local_models.map((m) => ({ ...m, evaluated: false }))
+    expect(defaultChoice(none)).toEqual({ mode: 'slm', model: 'llama3.2:3b' })
+    expect(defaultChoice({ ...none, local_models: [] })).toEqual({ mode: 'llm' })
   })
 
   it('a saved model that disappeared is NOT replaced by another', () => {
@@ -91,21 +101,60 @@ async function choose(u: ReturnType<typeof renderApp>['user'], current: RegExp, 
 }
 
 describe('the model menu', () => {
-  it('lists Gemini with its quota and each local model with its size', async () => {
+  it('lists only the evaluated models: Gemini with its quota and qwen3:4b with its size', async () => {
     const { user: u } = renderApp('/chat/c1')
-    await u.click(await trigger(/^Model: llama3\.2:3b \(local\)/))
+    await u.click(await trigger(/^Model: qwen3:4b \(local\)$/))              // first visit: evaluated
     const menu = await screen.findByRole('menu')
     const gemini = within(menu).getByRole('menuitemradio', { name: /Gemini \(gemini-2\.5-flash-lite\)/ })
     expect(gemini).toHaveTextContent(/17 of 20 left today, resets/)
-    expect(within(menu).getByRole('menuitemradio', { name: /llama3\.2:3b/ })).toHaveTextContent('3.2B, server default')
-    expect(within(menu).getByRole('menuitemradio', { name: /llama3\.2:3b/ })).toHaveAttribute('aria-checked', 'true')
     expect(within(menu).getByRole('menuitemradio', { name: /qwen3:4b/ })).toHaveTextContent('4.0B')
+    expect(within(menu).getByRole('menuitemradio', { name: /qwen3:4b/ })).toHaveAttribute('aria-checked', 'true')
+    expect(within(menu).queryByRole('menuitemradio', { name: /llama3\.2:3b/ })).not.toBeInTheDocument()
+    expect(menu).toHaveTextContent('The Phase 3 results were measured with qwen3:4b and Gemini only.')
     expect(menu).toHaveTextContent('Every finding comes from the knowledge base and its rules.')
+  })
+
+  it('the setting shows the other models, labelled "not evaluated", and is remembered', async () => {
+    const { user: u, unmount } = renderApp('/chat/c1')
+    await u.click(await trigger(/^Model: qwen3:4b/))
+    const toggle = await screen.findByRole('menuitemcheckbox', { name: 'Show models not evaluated (1)' })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    await u.click(toggle)
+    const llama = await screen.findByRole('menuitemradio', { name: /llama3\.2:3b/ })
+    expect(llama).toHaveTextContent('not evaluated, 3.2B, server default')
+    expect(screen.getByRole('menuitemcheckbox', { name: /Show models not evaluated/ })).toHaveAttribute('aria-checked', 'true')
+    expect(localStorage.getItem('nesy-show-unevaluated')).toBe('true')
+    unmount()
+    const again = renderApp('/chat/c1')
+    await again.user.click(await trigger(/^Model: qwen3:4b/))
+    expect(await screen.findByRole('menuitemradio', { name: /llama3\.2:3b/ })).toBeInTheDocument()
+  })
+
+  it('a model that was not evaluated can still be chosen; the button says so', async () => {
+    localStorage.setItem('nesy-show-unevaluated', 'true')
+    const { user: u } = renderApp('/chat/c1')
+    await choose(u, /^Model: qwen3:4b/, /llama3\.2:3b/)
+    expect(await trigger(/^Model: llama3\.2:3b \(local, not evaluated\)$/)).toBeInTheDocument()
+    expect(localStorage.getItem('nesy-model')).toBe('slm:llama3.2:3b')
+    await u.type(screen.getByRole('textbox', { name: 'Message' }), 'Inputs are unsanitised{Enter}')
+    await waitFor(() => expect(sends()).toHaveLength(1))
+    expect(sends()[0]!.body).toEqual({ content: 'Inputs are unsanitised', mode: 'slm', model: 'llama3.2:3b' })
+  })
+
+  it('an earlier choice of a model not evaluated is kept (never switched), and labelled', async () => {
+    localStorage.setItem('nesy-model', 'slm:llama3.2:3b')
+    const { user: u } = renderApp('/chat/c1')
+    expect(await trigger(/^Model: llama3\.2:3b \(local, not evaluated\)$/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled()   // empty box only
+    await u.type(screen.getByRole('textbox', { name: 'Message' }), 'hello{Enter}')
+    await waitFor(() => expect(sends()).toHaveLength(1))
+    expect(sends()[0]!.body).toEqual({ content: 'hello', mode: 'slm', model: 'llama3.2:3b' })
   })
 
   it('a chosen local model is remembered and sent with the message', async () => {
     const { user: u } = renderApp('/chat/c1')
-    await choose(u, /^Model: llama3\.2:3b/, /qwen3:4b/)
+    await choose(u, /^Model: qwen3:4b/, /Gemini/)
+    await choose(u, /^Model: Gemini/, /qwen3:4b/)
     expect(await trigger(/^Model: qwen3:4b \(local\)/)).toBeInTheDocument()
     expect(localStorage.getItem('nesy-model')).toBe('slm:qwen3:4b')
     await u.type(screen.getByRole('textbox', { name: 'Message' }), 'Inputs are unsanitised{Enter}')
@@ -115,7 +164,7 @@ describe('the model menu', () => {
 
   it('Gemini sends mode llm and no model name', async () => {
     const { user: u } = renderApp('/chat/c1')
-    await choose(u, /^Model: llama3\.2:3b/, /Gemini/)
+    await choose(u, /^Model: qwen3:4b/, /Gemini/)
     expect(await trigger(/^Model: Gemini \(cloud\)/)).toBeInTheDocument()
     await u.type(screen.getByRole('textbox', { name: 'Message' }), 'hello{Enter}')
     await waitFor(() => expect(sends()).toHaveLength(1))
@@ -131,7 +180,7 @@ describe('the model menu', () => {
   it('a removed model is not swapped for another: sending waits for a choice', async () => {
     localStorage.setItem('nesy-model', 'slm:phi4-mini:latest')
     const { user: u } = renderApp('/chat/c1')
-    expect(await trigger(/^Model: phi4-mini:latest \(local\)\. phi4-mini:latest is not available/)).toBeInTheDocument()
+    expect(await trigger(/^Model: phi4-mini:latest \(local, not evaluated\)\. phi4-mini:latest is not available/)).toBeInTheDocument()
     expect(screen.getByRole('status', { name: '' })).toHaveTextContent('Use the model menu at the top right.')
     const box = screen.getByRole('textbox', { name: 'Message' })
     await u.type(box, 'hello')
@@ -146,11 +195,21 @@ describe('the model menu', () => {
     Object.assign(fake.models.models[1]!, { available: false, detail: 'daily quota used up' })
     Object.assign(fake.models.models[0]!, { available: false, detail: 'Ollama is not reachable' })
     const { user: u } = renderApp('/chat/c1')
-    await u.click(await trigger(/^Model: llama3\.2:3b/))
+    await u.click(await trigger(/^Model: qwen3:4b/))
     const gemini = await screen.findByRole('menuitemradio', { name: /Gemini/ })
     expect(gemini).toHaveAttribute('aria-disabled', 'true')
     expect(gemini).toHaveTextContent('Gemini cannot answer now (daily quota used up).')
     expect(screen.getByRole('menuitemradio', { name: /qwen3:4b/ })).toHaveAttribute('aria-disabled', 'true')
+  })
+
+  it('a Gemini that is not evaluated is hidden too, and labelled when shown', async () => {
+    Object.assign(fake.models.models[1]!, { model: 'gemini-3-pro', evaluated: false })
+    const { user: u } = renderApp('/chat/c1')
+    await u.click(await trigger(/^Model: qwen3:4b/))
+    expect(screen.queryByRole('menuitemradio', { name: /Gemini/ })).not.toBeInTheDocument()
+    await u.click(await screen.findByRole('menuitemcheckbox', { name: 'Show models not evaluated (2)' }))
+    expect(await screen.findByRole('menuitemradio', { name: /Gemini \(gemini-3-pro\)/ }))
+      .toHaveTextContent(/not evaluated, 17 of 20 left today/)
   })
 
   it('says when no local model is pulled', async () => {
@@ -163,7 +222,7 @@ describe('the model menu', () => {
 
   it('the quota is fetched again after an answer', async () => {
     const { user: u } = renderApp('/chat/c1')
-    await trigger(/^Model: llama3\.2:3b/)
+    await trigger(/^Model: qwen3:4b/)
     const before = fake.calls.filter((c) => c.path === '/api/models').length
     await u.type(screen.getByRole('textbox', { name: 'Message' }), 'hello{Enter}')
     await screen.findByRole('article', { name: 'Assessment' })

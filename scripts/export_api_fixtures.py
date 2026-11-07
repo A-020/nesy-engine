@@ -115,7 +115,9 @@ def generate() -> Dict[str, str]:
         with tempfile.TemporaryDirectory() as tmp:
             settings = Settings(_env_file=None, environment="test", service_backend="mock",
                                 database_url=f"sqlite:///{Path(tmp) / 'fixtures.db'}",
-                                jwt_secret="fixture-secret-" + "x" * 24)
+                                jwt_secret="fixture-secret-" + "x" * 24,
+                                # Task 4.19d: one evaluated local model and one not evaluated
+                                evaluated_models="echo-fixture")
             app = create_app(settings)
             with TestClient(app) as c:
                 app.state.service = service                  # the real service, offline

@@ -14,7 +14,11 @@
                        "default": false}, ...]}
 
 The menu offers Gemini (the model set on the server) and every local model
-pulled in Ollama that can generate text (Task 4.16). The user picks one per
+pulled in Ollama that can generate text (Task 4.16).
+
+Task 4.19d: every model has `evaluated` (its name is in EVALUATED_MODELS, by default the
+Phase 3 models qwen3:4b and gemini-2.5-flash-lite). The menu shows evaluated models by
+default; the others stay available behind a setting, labelled "not evaluated". The user picks one per
 message; the system never chooses one by itself.
 
 `models[mode=slm].available` is true when Ollama answers and at least one
@@ -50,6 +54,7 @@ class ModelInfo(BaseModel):
     available: bool
     detail: Optional[str] = None
     quota: Optional[Quota] = None
+    evaluated: bool = False          # Task 4.19d: measured in Phase 3
 
 
 class LocalModel(BaseModel):
@@ -57,6 +62,7 @@ class LocalModel(BaseModel):
     family: Optional[str] = None
     parameter_size: Optional[str] = None
     default: bool = False
+    evaluated: bool = False          # Task 4.19d: measured in Phase 3
 
 
 class ModelsResponse(BaseModel):
@@ -86,6 +92,10 @@ def list_models(user: User = Depends(get_current_user), s: Settings = Depends(se
             elif default not in {m["name"] for m in local}:
                 entry["detail"] = f"The default {default} is not pulled; choose another local model"
 
+    evaluated = s.evaluated()
+    for entry in status["models"]:
+        entry["evaluated"] = entry.get("model") in evaluated
     status["default_local"] = default
-    status["local_models"] = [{**m, "default": m["name"] == default} for m in local]
+    status["local_models"] = [{**m, "default": m["name"] == default, "evaluated": m["name"] in evaluated}
+                              for m in local]
     return status

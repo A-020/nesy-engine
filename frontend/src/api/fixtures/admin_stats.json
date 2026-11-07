@@ -21,8 +21,8 @@
   },
   "by_feedback": {},
   "latency_ms": {
-    "mean": 3.6667,
-    "median": 2.0,
+    "mean": 4.3333,
+    "median": 3.0,
     "p90": 8.0
   },
   "checker": {

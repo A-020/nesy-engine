@@ -240,6 +240,36 @@ def test_the_menu_lists_local_models_and_gemini(tmp_path, monkeypatch):
     assert llm["quota"]["limit"] == 20
 
 
+def test_models_are_marked_evaluated_or_not(tmp_path, monkeypatch):
+    """Task 4.19d: by default only the Phase 3 models (qwen3:4b, gemini-2.5-flash-lite) are
+    evaluated. The others are listed too (they stay available), marked not evaluated."""
+    monkeypatch.delenv("EVALUATED_MODELS", raising=False)
+    fake_ollama(monkeypatch)
+    client = app_with(tmp_path, monkeypatch, real_like_service(tmp_path))
+    try:
+        body = client.get("/api/models").json()
+    finally:
+        client.__exit__(None, None, None)
+    assert {m["name"]: m["evaluated"] for m in body["local_models"]} == {
+        "llama3.2:3b": False, "old-model:1b": False, "qwen3:4b": True}
+    slm, llm = body["models"]
+    assert slm["evaluated"] is False                         # the server default llama3.2:3b
+    assert llm["evaluated"] == (llm["model"] == "gemini-2.5-flash-lite")
+
+
+def test_the_evaluated_list_is_a_setting(tmp_path, monkeypatch):
+    monkeypatch.setenv("EVALUATED_MODELS", " llama3.2:3b , qwen3:4b ")
+    fake_ollama(monkeypatch)
+    client = app_with(tmp_path, monkeypatch, real_like_service(tmp_path))
+    try:
+        body = client.get("/api/models").json()
+    finally:
+        client.__exit__(None, None, None)
+    assert {m["name"]: m["evaluated"] for m in body["local_models"]} == {
+        "llama3.2:3b": True, "old-model:1b": False, "qwen3:4b": True}
+    assert body["models"][1]["evaluated"] is False           # Gemini is no longer in the list
+
+
 @pytest.mark.parametrize("down, tags, detail", [
     (True, None, "Ollama is not reachable"),
     (False, {"models": []}, "No local model is pulled in Ollama"),

@@ -126,7 +126,10 @@ def build_app(db_path: Optional[str] = None):
     settings = Settings(_env_file=None, environment="development", service_backend="mock",
                         database_url=f"sqlite:///{path.as_posix()}",
                         jwt_secret="demo-only-secret-" + "x" * 24,
-                        cors_origins="http://127.0.0.1:5174")
+                        cors_origins="http://127.0.0.1:5174",
+                        # Task 4.19d: the demo's stand-in counts as evaluated, so the browser
+                        # tests see the default menu. NOT a Phase 3 model.
+                        evaluated_models="demo-keywords")
     app = create_app(settings)
     service = build_demo_service()
     original = app.router.lifespan_context

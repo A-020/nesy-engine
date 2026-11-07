@@ -8,7 +8,8 @@
       "model": "echo-fixture",
       "available": true,
       "detail": null,
-      "quota": null
+      "quota": null,
+      "evaluated": true
     },
     {
       "mode": "llm",
@@ -16,7 +17,8 @@
       "model": null,
       "available": false,
       "detail": "not configured",
-      "quota": null
+      "quota": null,
+      "evaluated": false
     }
   ],
   "default_local": "echo-fixture",
@@ -25,13 +27,15 @@
       "name": "echo-fixture",
       "family": "echo",
       "parameter_size": "1B",
-      "default": true
+      "default": true,
+      "evaluated": true
     },
     {
       "name": "echo-fixture-large",
       "family": "echo",
       "parameter_size": "4B",
-      "default": false
+      "default": false,
+      "evaluated": false
     }
   ]
 }
