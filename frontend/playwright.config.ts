@@ -8,6 +8,8 @@
  *         knowledge base, a keyword stand-in for the model, a fresh temp
  *         database (scripts/demo_server.py). No Neo4j, Ollama or Gemini.
  *   5174  Vite, proxying /api to 8011
+ *   5175  the BUILT app (vite build, then vite preview, same proxy): Task 4.20 checks its
+ *         Content Security Policy (e2e/csp.spec.ts)
  *
  * Projects: desktop and phone, each in light and dark (the app's "System"
  * theme follows the browser's colour scheme).
@@ -17,6 +19,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 const API_PORT = 8011
 const WEB_PORT = 5174
+export const BUILT_PORT = 5175
 const root = path.resolve(import.meta.dirname, '..')
 const python = process.platform === 'win32'
   ? path.join(root, '.venv', 'Scripts', 'python.exe')
@@ -55,6 +58,13 @@ export default defineConfig({
       env: { NESY_API: `http://127.0.0.1:${API_PORT}` },
       reuseExistingServer: false,
       timeout: 120_000,
+    },
+    {
+      command: `npx vite build && npx vite preview --host 127.0.0.1 --port ${BUILT_PORT} --strictPort`,
+      url: `http://127.0.0.1:${BUILT_PORT}`,
+      env: { NESY_API: `http://127.0.0.1:${API_PORT}` },
+      reuseExistingServer: false,
+      timeout: 180_000,
     },
   ],
 })

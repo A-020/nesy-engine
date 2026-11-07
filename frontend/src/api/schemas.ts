@@ -19,6 +19,11 @@
  */
 import { z } from 'zod'
 
+// Task 4.20: no eval. Zod's fast path probes `new Function("")`; under the app's Content Security
+// Policy (no 'unsafe-eval', frontend/csp.ts) the browser reports that probe as a violation, even
+// though zod catches it. jitless skips the probe and the fast path (found by e2e/csp.spec.ts).
+z.config({ jitless: true })
+
 const str = z.string()
 const nstr = z.string().nullable()
 const strs = z.array(z.string())
