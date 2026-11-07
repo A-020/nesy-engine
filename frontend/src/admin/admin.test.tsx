@@ -34,7 +34,7 @@ describe('overview', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Admin' })).toBeInTheDocument()
     const system = (await screen.findByRole('heading', { name: 'System' })).closest('section')!
     expect(await within(system).findByText('database')).toBeInTheDocument()
-    expect(system).toHaveTextContent('all parts working')
+    expect(system).toHaveTextContent('All parts working')
     const tiles = await screen.findByLabelText('Headline numbers')
     expect(tiles).toHaveTextContent('Runs4')
     expect(tiles).toHaveTextContent('Users2active of 2, 1 admin')

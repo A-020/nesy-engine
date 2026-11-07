@@ -28,12 +28,15 @@ export function AdminPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6">
+        {/* Task 4.19b: a plain heading and underlined tabs instead of a boxed tab bar. The page's
+            h1 is the hidden header title, so this visible name is decoration for sighted users. */}
+        <p aria-hidden className="mb-2 text-2xl font-semibold tracking-tight">Admin</p>
         <Tabs defaultValue="overview">
-          <TabsList aria-label="Admin sections">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="users">Users</TabsTrigger>
-            <TabsTrigger value="export">Export</TabsTrigger>
+          <TabsList aria-label="Admin sections" variant="line" className="h-10! w-full justify-start border-b">
+            <TabsTrigger value="overview" className="flex-none px-3">Overview</TabsTrigger>
+            <TabsTrigger value="users" className="flex-none px-3">Users</TabsTrigger>
+            <TabsTrigger value="export" className="flex-none px-3">Export</TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="pt-4"><Overview /></TabsContent>
           <TabsContent value="users" className="pt-4"><Users /></TabsContent>

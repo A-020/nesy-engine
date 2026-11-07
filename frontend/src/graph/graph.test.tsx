@@ -157,6 +157,66 @@ describe('the graph view', () => {
     expect(node('vuln:A03').getAttribute('transform')).toBe(before)
   })
 
+  // Task 4.19b: the canvas (zoom, fit, full screen, lanes, legend, relation names)
+  it('zoom buttons change the scale; fit brings it back', async () => {
+    const u = renderGraph(graphOf('assess'))
+    const viewport = () => document.querySelector('[data-viewport]')!.getAttribute('transform')
+    const controls = screen.getByRole('group', { name: 'Graph view controls' })
+    expect(controls).toHaveTextContent('100%')                 // jsdom has no size, so no fitting
+    await u.click(within(controls).getByRole('button', { name: 'Zoom in' }))
+    expect(controls).toHaveTextContent('125%')
+    expect(viewport()).toContain('scale(1.25)')
+    await u.click(within(controls).getByRole('button', { name: 'Zoom out' }))
+    await u.click(within(controls).getByRole('button', { name: 'Zoom out' }))
+    expect(controls).toHaveTextContent('80%')
+    for (let i = 0; i < 16; i += 1) await u.click(within(controls).getByRole('button', { name: 'Zoom out' }))
+    expect(controls).toHaveTextContent('15%')                  // never smaller than 15%
+  })
+
+  it('Ctrl and the wheel zoom; the plain wheel leaves the page scrolling', () => {
+    renderGraph(graphOf('assess'))
+    const canvas = document.querySelector('[data-viewport]')!.closest('div')!
+    const controls = screen.getByRole('group', { name: 'Graph view controls' })
+    fireEvent.wheel(canvas, { deltaY: -100 })
+    expect(controls).toHaveTextContent('100%')
+    fireEvent.wheel(canvas, { deltaY: -100, ctrlKey: true })
+    expect(controls).toHaveTextContent('115%')
+  })
+
+  it('each column is a lane with its name and count, and the legend names every kind', () => {
+    const g = graphOf('assess')
+    renderGraph(g)
+    const svg = screen.getByRole('group', { name: 'Attack graph, layered layout' })
+    const rules = g.nodes.filter((n) => n.kind === 'rule').length
+    expect(svg).toHaveTextContent(`Detection rules · ${rules}`)
+    const legend = screen.getByRole('list', { name: 'Legend' })
+    for (const name of ['Indicator', 'Detection rule', 'OWASP category', 'MITRE technique', 'MITRE tactic']) {
+      expect(legend).toHaveTextContent(name)
+    }
+  })
+
+  it('pointing at a node names the relation on each of its links, and only those', () => {
+    const g = graphOf('assess')
+    renderGraph(g)
+    expect(document.querySelectorAll('[data-edge-label]')).toHaveLength(0)
+    fireEvent.mouseEnter(node('rule:A03-R4'))
+    const labels = [...document.querySelectorAll('[data-edge-label]')].map((l) => l.textContent)
+    const linked = g.edges.filter((e) => e.source === 'rule:A03-R4' || e.target === 'rule:A03-R4')
+    expect(labels.sort()).toEqual(linked.map((e) => e.relation.replace(/_/g, ' ')).sort())
+  })
+
+  it('opens full screen with the same nodes, and closes with Escape', async () => {
+    const g = graphOf('assess')
+    const u = renderGraph(g)
+    await u.click(screen.getByRole('button', { name: 'Open full screen' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Attack graph' })
+    expect(dialog.querySelectorAll('[data-node]')).toHaveLength(g.nodes.length)
+    expect(document.querySelectorAll('[data-node]')).toHaveLength(g.nodes.length)   // not drawn twice
+    await u.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(document.querySelectorAll('[data-node]')).toHaveLength(g.nodes.length)
+  })
+
   it('a proof shows what is missing, dashed', () => {
     renderGraph(graphOf('verify'))
     const missing = screen.getByRole('button', { name: /^no parameterized, Indicator, missing/ })

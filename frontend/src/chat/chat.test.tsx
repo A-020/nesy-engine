@@ -19,8 +19,10 @@ beforeEach(() => {
 })
 
 const box = () => screen.getByRole('textbox', { name: 'Message' })
-/** The model list has arrived, so a message can be sent (Task 4.16). */
-const modelReady = () => screen.findByRole('button', { name: 'Model: echo-fixture (local)' })
+/** The model list has arrived, so a message can be sent (Task 4.16). Task 4.19b: up to 5 s, not the
+ *  default 1 s: the first render in a file is slow when every test file runs at once, which made
+ *  "the first message creates the chat" fail now and then (found by catching the actual error). */
+const modelReady = () => screen.findByRole('button', { name: 'Model: echo-fixture (local)' }, { timeout: 5000 })
 const sends = () => fake.calls.filter((c) => c.method === 'POST' && c.path.endsWith('/messages'))
 
 describe('a new chat', () => {
@@ -37,8 +39,8 @@ describe('a new chat', () => {
                                        model: 'echo-fixture' })
     // the sidebar shows the new chat under its new title
     expect(await screen.findByRole('link', { name: 'My login page has no rate limiting' })).toBeInTheDocument()
-    // Task 4.19a: about 1 s alone, but 4 to 5 s when every test file runs at once (measured
-    // before and after 4.19a), so the default 5 s limit failed now and then.
+    // Task 4.19b: about 1 s alone, 4 to 5 s when every test file runs at once (the first full app
+    // render in this file is slow under load). Caught errors were always this time limit.
   }, 15_000)
 
   it('an example question goes into the message box', async () => {

@@ -3,6 +3,9 @@
  * On small screens the sidebar becomes a drawer. Ctrl+B (Cmd+B) toggles it;
  * the choice is remembered in localStorage.
  *
+ * Task 4.19b: the open/close button lives in the sidebar; the header has one only on phones,
+ * where the sidebar is a drawer. The page title is read aloud but not shown.
+ *
  * Task 4.19a: header as in chatbot interfaces: the menu button and the model menu on the
  * left, the page title in the middle and the account avatar on the right. No border: the
  * header floats over the ambient background.
@@ -25,8 +28,9 @@ function savedOpen(): boolean {
 
 function PageTitleSlot() {
   const title = useCurrentTitle()
-  // Visible from medium screens; on a phone the model menu needs the room (still read aloud).
-  return <h1 className="text-muted-foreground max-md:sr-only min-w-0 flex-1 truncate text-center text-sm">{title}</h1>
+  // Task 4.19b: not shown (the user found it confusing above the chat); still the page's heading
+  // for screen readers, and the browser tab title.
+  return <h1 className="sr-only">{title}</h1>
 }
 
 export function AppShell() {
@@ -40,10 +44,10 @@ export function AppShell() {
       <AppSidebar />
       <SidebarInset className="ambient min-h-0 overflow-hidden">
         <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 px-3">
-          <SidebarTrigger aria-label="Toggle sidebar (Ctrl+B)" className="size-9 rounded-full" />
+          <SidebarTrigger aria-label="Open sidebar" className="size-9 rounded-full md:hidden" />
           <ModelPicker />
           <PageTitleSlot />
-          <div className="ml-auto md:ml-0"><HeaderAvatar /></div>
+          <div className="ml-auto"><HeaderAvatar /></div>
         </header>
         <div id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           <Outlet />

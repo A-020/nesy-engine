@@ -19,7 +19,7 @@ import { linkHorizontal } from 'd3-shape'
 
 import type { Graph, GraphEdge, GraphNode } from '@/api'
 
-export const NODE_W = 172
+export const NODE_W = 200 // Task 4.19b: room for the kind icon in the corner
 export const NODE_H = 56 // room for three lines: the ID and a name wrapped over two lines
 export const COL_GAP = 64
 export const ROW_GAP = 14

@@ -3,6 +3,10 @@
  * The server accepts at most 2000 characters (MAX_MESSAGE_CHARS); a counter
  * appears near the limit. While an answer is coming, the button becomes Stop.
  *
+ * Task 4.19b: one line that grows with the text (up to 10 lines), buttons inline, no visible
+ * helper text (the keyboard hint is kept for screen readers). The counter and voice messages
+ * appear only when they matter.
+ *
  * Task 4.19a: a floating, rounded dock (as in chatbot interfaces) with a gradient ring when
  * focused, and a microphone for voice input where the browser supports it (use-voice.ts).
  */
@@ -54,57 +58,53 @@ export const Composer = forwardRef<HTMLTextAreaElement, Props>(function Composer
     }
   }
 
+  const note = value.length >= WARN_AT
+    ? `${value.length} of ${MAX_CHARS} characters${tooLong ? ': please shorten your message' : ''}`
+    : voice.error ?? (voice.listening ? 'Listening... your browser may send the audio to its speech service.' : '')
+
   return (
-    <form onSubmit={submit}
-          className="bg-card relative rounded-[28px] border-[1.5px] shadow-lg shadow-black/5 transition-shadow focus-within:ring-brand focus-within:shadow-xl dark:shadow-black/30">
-      <label htmlFor="composer" className="sr-only">Message</label>
-      <Textarea
-        ref={ref}
-        id="composer"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={onKeyDown}
-        placeholder={placeholder}
-        disabled={disabled}
-        rows={2}
-        autoFocus={autoFocus}
-        aria-describedby="composer-help"
-        aria-invalid={tooLong || undefined}
-        className="max-h-60 min-h-14 resize-none border-0 bg-transparent! px-5 pt-4 shadow-none focus-visible:ring-0"
-      />
-      <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pl-5">
-        <p id="composer-help" aria-live="polite"
-           className={tooLong || voice.error ? 'text-destructive text-xs' : 'text-muted-foreground text-xs'}>
-          {value.length >= WARN_AT
-            ? `${value.length} of ${MAX_CHARS} characters${tooLong ? ': please shorten your message' : ''}`
-            : voice.error
-              ? voice.error
-              : voice.listening
-                ? 'Listening... your browser may send the audio to its speech service.'
-                : 'Enter to send, Shift+Enter for a new line'}
-        </p>
-        <div className="flex shrink-0 items-center gap-1">
-          {voice.supported && !busy && (
-            <Button type="button" size="icon" variant="ghost" disabled={disabled}
-                    aria-pressed={voice.listening}
-                    aria-label={voice.listening ? 'Stop voice input' : 'Voice input'}
-                    onClick={voice.listening ? voice.stop : voice.start}
-                    className={cn('rounded-full', voice.listening && 'thinking-glow text-primary')}>
-              <Mic aria-hidden className={cn(voice.listening && 'animate-pulse')} />
-            </Button>
-          )}
-          {busy ? (
-            <Button type="button" size="icon" variant="secondary" onClick={onStop}
-                    aria-label="Stop waiting for the answer" className="rounded-full">
-              <Square className="size-3.5 fill-current" aria-hidden />
-            </Button>
-          ) : (
-            <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="rounded-full">
-              <ArrowUp aria-hidden />
-            </Button>
-          )}
-        </div>
-      </div>
-    </form>
+    <div>
+      <form onSubmit={submit}
+            className="bg-card relative flex items-end gap-1 rounded-[26px] border-[1.5px] py-1.5 pr-1.5 pl-4 shadow-md shadow-black/5 transition-shadow focus-within:ring-brand dark:shadow-black/30">
+        <label htmlFor="composer" className="sr-only">Message</label>
+        <Textarea
+          ref={ref}
+          id="composer"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={placeholder}
+          disabled={disabled}
+          rows={1}
+          autoFocus={autoFocus}
+          aria-describedby="composer-help"
+          aria-invalid={tooLong || undefined}
+          className="field-sizing-content max-h-60 min-h-9 flex-1 resize-none border-0 bg-transparent! px-0 py-2 shadow-none focus-visible:ring-0"
+        />
+        {voice.supported && !busy && (
+          <Button type="button" size="icon" variant="ghost" disabled={disabled}
+                  aria-pressed={voice.listening}
+                  aria-label={voice.listening ? 'Stop voice input' : 'Voice input'}
+                  onClick={voice.listening ? voice.stop : voice.start}
+                  className={cn('shrink-0 rounded-full', voice.listening && 'thinking-glow text-primary')}>
+            <Mic aria-hidden className={cn(voice.listening && 'animate-pulse')} />
+          </Button>
+        )}
+        {busy ? (
+          <Button type="button" size="icon" variant="secondary" onClick={onStop}
+                  aria-label="Stop waiting for the answer" className="shrink-0 rounded-full">
+            <Square className="size-3.5 fill-current" aria-hidden />
+          </Button>
+        ) : (
+          <Button type="submit" size="icon" disabled={!canSend} aria-label="Send message" className="shrink-0 rounded-full">
+            <ArrowUp aria-hidden />
+          </Button>
+        )}
+      </form>
+      <p id="composer-help" aria-live="polite"
+         className={note ? cn('mt-1 px-4 text-xs', tooLong || voice.error ? 'text-destructive' : 'text-muted-foreground') : 'sr-only'}>
+        {note || 'Enter to send, Shift+Enter for a new line'}
+      </p>
+    </div>
   )
 })

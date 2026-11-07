@@ -234,7 +234,7 @@ describe('account menu', () => {
 
   it('the sidebar state is kept in localStorage, not a cookie', async () => {
     const { user: u } = renderApp('/')
-    await u.click(await screen.findByRole('button', { name: 'Toggle sidebar (Ctrl+B)' }))
+    await u.click(await screen.findByRole('button', { name: 'Close sidebar (Ctrl+B)' }))
     expect(localStorage.getItem('nesy-sidebar')).toBe('false')
     expect(document.cookie).toBe('')
   })

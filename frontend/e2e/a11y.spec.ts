@@ -47,8 +47,18 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   for (const [tab, name] of [['Attack graph', 'answer-graph'], ['Parameters', 'answer-parameters'],
                              ['Audit trail', 'answer-audit']] as const) {
     await card.getByRole('tab', { name: tab }).click()
-    if (tab === 'Attack graph') await expect(card.locator('[data-node]').first()).toBeVisible()
+    if (tab === 'Attack graph') {
+      await expect(card.locator('[data-node]').first()).toBeVisible()
+      await card.getByRole('group', { name: 'Graph view controls' }).scrollIntoViewIfNeeded()
+    }
     await audit(page, info, name)
+    if (tab === 'Attack graph') {                                 // Task 4.19b: full screen
+      await card.getByRole('button', { name: 'Open full screen' }).click()
+      await expect(page.getByRole('dialog', { name: 'Attack graph' }).locator('[data-node]').first()).toBeVisible()
+      await page.waitForTimeout(400)                             // the dialog fades in
+      await audit(page, info, 'answer-graph-full')
+      await page.keyboard.press('Escape')
+    }
   }
 
   // a verify answer in the same chat (follow-up context carried)
@@ -62,6 +72,15 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   await audit(page, info, 'model-menu')
   await page.keyboard.press('Escape')
 
+  // Task 4.19b: the closed sidebar is a rail of icons (desktop only; phones use a drawer)
+  if (!isMobile) {
+    await page.getByRole('button', { name: 'Close sidebar (Ctrl+B)' }).click()
+    await expect(page.getByRole('button', { name: 'Open sidebar (Ctrl+B)' })).toBeVisible()
+    await page.waitForTimeout(300)                               // the sidebar slides closed
+    await audit(page, info, 'sidebar-collapsed')
+    await page.getByRole('button', { name: 'Open sidebar (Ctrl+B)' }).click()
+  }
+
   // Task 4.19a: the account avatar in the header
   await page.getByRole('button', { name: /^Account menu for / }).click()
   await expect(page.getByRole('menuitem', { name: 'Sign out' })).toBeVisible()
@@ -70,7 +89,7 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
 
   // the sidebar: a drawer on phones
   if (isMobile) {
-    await page.getByRole('button', { name: 'Toggle sidebar (Ctrl+B)' }).click()
+    await page.getByRole('button', { name: 'Open sidebar' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await audit(page, info, 'drawer')
   }
@@ -88,7 +107,7 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
       if ((await page.getByRole('dialog').count()) > 0) await page.keyboard.press('Escape')
       await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 500 })
     }).toPass({ timeout: 10_000 })
-    await page.getByRole('button', { name: 'Toggle sidebar (Ctrl+B)' }).click()
+    await page.getByRole('button', { name: 'Open sidebar' }).click()
   }
   await page.getByRole('button', { name: /account menu$/ }).click()
   await expect(page.getByRole('menuitemradio', { name: 'Dark' })).toBeVisible()

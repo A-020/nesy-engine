@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     cookie_secure: bool = False                     # True when served over HTTPS
 
     # ---- External services (health checks) ----
-    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_uri: str = "bolt://127.0.0.1:7687"   # not localhost: IPv6 first on Windows (Task 4.19b)
     neo4j_user: str = "neo4j"
     neo4j_password: SecretStr = SecretStr("")
     neo4j_database: str = "neurosymbolic-db"
