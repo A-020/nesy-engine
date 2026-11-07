@@ -49,92 +49,104 @@
 }
 
 :root {
-    /* Task 4.19a: cybersecurity theme. Cool off-white surfaces, cyan as the main colour and a
-       cyan, teal, blue and indigo gradient for brand accents. Every text colour below was
-       checked at WCAG AA (4.5:1) on every surface it is used on. */
+    /* Navy, cream and coral theme (user request 2026-11-08, after a reference image):
+       navy about 60%, cream about 30%, coral about 10%. Light theme: cream surfaces, navy text,
+       a deep coral for actions. Every text colour was checked at WCAG AA (4.5:1) on every
+       surface it is used on (computed relative luminance). */
     --viz-1: #2a78d6;
-    --brand-1: #0891b2;
-    --brand-2: #0d9488;
-    --brand-3: #2563eb;
-    --brand-4: #4f46e5;
-    --glow-1: rgb(8 145 178 / 0.16);
-    --glow-2: rgb(37 99 235 / 0.10);
-    --glow-3: rgb(13 148 136 / 0.10);
-    --background: #f7f9fb;
-    --foreground: #0d1b24;
-    --card: #ffffff;
-    --card-foreground: #0d1b24;
-    --popover: #ffffff;
-    --popover-foreground: #0d1b24;
-    --primary: #0d6680;
-    --primary-foreground: #ffffff;
-    --secondary: #e9eff3;
-    --secondary-foreground: #0d1b24;
-    --muted: #eef3f6;
-    --muted-foreground: #4a5a66;
-    --accent: #e3ecf1;
-    --accent-foreground: #0d1b24;
+    --navy: #18203a;
+    --cream: #f6f1e7;
+    --coral: #a63a2a;
+    --brand-1: #a63a2a;
+    --brand-2: #c4503d;
+    --brand-3: #2a3a66;
+    --brand-4: #18203a;
+    --glow-1: rgb(232 96 79 / 0.14);
+    --glow-2: rgb(42 58 102 / 0.10);
+    --glow-3: rgb(232 96 79 / 0.07);
+    --rib-light: rgb(255 255 255 / 0.35);
+    --rib-dark: rgb(24 32 58 / 0.025);
+    --background: #f6f1e7;
+    --foreground: #18203a;
+    --card: #fcfaf5;
+    --card-foreground: #18203a;
+    --popover: #fcfaf5;
+    --popover-foreground: #18203a;
+    --primary: #a63a2a;
+    --primary-foreground: #fcfaf5;
+    --secondary: #ece5d8;
+    --secondary-foreground: #18203a;
+    --muted: #efe9de;
+    --muted-foreground: #4f5670;
+    --accent: #e7dfd0;
+    --accent-foreground: #18203a;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #dbe3e9;
-    --input: #cfd9e0;
-    --ring: #0891b2;
+    --border: #e2d9c8;
+    --input: #d6ccb9;
+    --ring: #c4503d;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.75rem;
-    --sidebar: #eef3f6;
-    --sidebar-foreground: #0d1b24;
-    --sidebar-primary: #0d6680;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #dde7ed;
-    --sidebar-accent-foreground: #0d1b24;
-    --sidebar-border: #dbe3e9;
-    --sidebar-ring: #0891b2;
+    --sidebar: #efe8db;
+    --sidebar-foreground: #18203a;
+    --sidebar-primary: #a63a2a;
+    --sidebar-primary-foreground: #fcfaf5;
+    --sidebar-accent: #e4dccb;
+    --sidebar-accent-foreground: #18203a;
+    --sidebar-border: #e2d9c8;
+    --sidebar-ring: #c4503d;
 }
 
 .dark {
-    /* deep blue charcoal (the cyber version of a #131314 dark theme), glowing cyan accents */
+    /* The reference look: deep navy surfaces, cream text, a coral glow and coral actions.
+       Coral #f6857a: 6.6:1 on the page, 4.7:1 on hover backgrounds; navy text on it 7:1. */
     --viz-1: #3987e5;
-    --brand-1: #22d3ee;
-    --brand-2: #2dd4bf;
-    --brand-3: #60a5fa;
-    --brand-4: #818cf8;
-    --glow-1: rgb(34 211 238 / 0.13);
-    --glow-2: rgb(96 165 250 / 0.09);
-    --glow-3: rgb(45 212 191 / 0.08);
-    --background: #0e1418;
-    --foreground: #e6edf1;
-    --card: #161e24;
-    --card-foreground: #e6edf1;
-    --popover: #19222a;
-    --popover-foreground: #e6edf1;
-    --primary: #22d3ee;
-    --primary-foreground: #06222b;
-    --secondary: #1e2a32;
-    --secondary-foreground: #e6edf1;
-    --muted: #1b252c;
-    --muted-foreground: #9aabb6;
-    --accent: #22303a;
-    --accent-foreground: #e6edf1;
+    --navy: #18203a;
+    --cream: #f4ede1;
+    --coral: #f6857a;
+    --brand-1: #f4ede1;
+    --brand-2: #f6d3bd;
+    --brand-3: #f6a08f;
+    --brand-4: #f6857a;
+    --glow-1: rgb(242 107 91 / 0.22);
+    --glow-2: rgb(140 160 220 / 0.13);
+    --glow-3: rgb(244 237 225 / 0.05);
+    --rib-light: rgb(255 255 255 / 0.022);
+    --rib-dark: rgb(0 0 0 / 0.07);
+    --background: #18203a;
+    --foreground: #f4ede1;
+    --card: #212b48;
+    --card-foreground: #f4ede1;
+    --popover: #242f4d;
+    --popover-foreground: #f4ede1;
+    --primary: #f6857a;
+    --primary-foreground: #141b31;
+    --secondary: #2a3554;
+    --secondary-foreground: #f4ede1;
+    --muted: #222c49;
+    --muted-foreground: #b9bfd0;
+    --accent: #2c3858;
+    --accent-foreground: #f4ede1;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: rgb(255 255 255 / 0.09);
-    --input: rgb(255 255 255 / 0.14);
-    --ring: #22d3ee;
+    --border: rgb(244 237 225 / 0.10);
+    --input: rgb(244 237 225 / 0.16);
+    --ring: #f6857a;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --sidebar: #11191e;
-    --sidebar-foreground: #e6edf1;
-    --sidebar-primary: #22d3ee;
-    --sidebar-primary-foreground: #06222b;
-    --sidebar-accent: #1f2b33;
-    --sidebar-accent-foreground: #e6edf1;
-    --sidebar-border: rgb(255 255 255 / 0.07);
-    --sidebar-ring: #22d3ee;
+    --sidebar: #141b31;
+    --sidebar-foreground: #f4ede1;
+    --sidebar-primary: #f6857a;
+    --sidebar-primary-foreground: #141b31;
+    --sidebar-accent: #222c49;
+    --sidebar-accent-foreground: #f4ede1;
+    --sidebar-border: rgb(244 237 225 / 0.08);
+    --sidebar-ring: #f6857a;
 }
 
 @layer base {
@@ -163,31 +175,33 @@
 
 /* ------------------------------------------------------------------ Task 4.19a visual language */
 
-/* Soft ambient glow behind the conversation (decoration only, never behind text contrast:
-   the glows are under 16% opacity, and text sits on cards or the plain background). */
+/* The page background: a soft coral glow and a cool blue haze behind frosted, vertically
+   ribbed glass, as in the reference image (decoration only: the glows stay under 23% opacity,
+   and every text colour keeps 4.5:1 over the strongest point of the glow). */
 .ambient {
   background-color: var(--background);
   background-image:
-    radial-gradient(60rem 28rem at 15% -10%, var(--glow-1), transparent 70%),
-    radial-gradient(50rem 26rem at 95% 0%, var(--glow-2), transparent 70%),
-    radial-gradient(40rem 30rem at 50% 110%, var(--glow-3), transparent 70%);
+    repeating-linear-gradient(90deg, var(--rib-light) 0 1px, transparent 1px 7px, var(--rib-dark) 7px 9px, transparent 9px 14px),
+    radial-gradient(38rem 30rem at 62% 38%, var(--glow-1), transparent 70%),
+    radial-gradient(44rem 34rem at 8% 20%, var(--glow-2), transparent 70%),
+    radial-gradient(50rem 26rem at 50% 110%, var(--glow-3), transparent 70%);
 }
 
 /* Gradient text for the greeting. The solid colour is the fallback and the contrast reference. */
 @utility text-brand {
   color: var(--primary);
-  background-image: linear-gradient(90deg, var(--brand-1), var(--brand-2) 35%, var(--brand-3) 70%, var(--brand-4));
+  background-image: linear-gradient(90deg, var(--brand-1), var(--brand-2) 40%, var(--brand-3) 70%, var(--brand-4));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* A thin gradient ring (the floating message box when focused, the brand mark, the avatar).
+/* A thin cream to coral ring (the floating message box when focused, the brand mark, the avatar).
    Pair it with a border width class (border, border-2). */
 @utility ring-brand {
   background:
     linear-gradient(var(--card), var(--card)) padding-box,
-    linear-gradient(120deg, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-4)) border-box;
+    linear-gradient(120deg, var(--brand-2), var(--brand-3), var(--brand-4)) border-box;
   border-color: transparent;
 }
 
@@ -196,7 +210,7 @@
 .thinking-orb {
   position: relative;
   border-radius: 9999px;
-  background: conic-gradient(from 0deg, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-4), var(--brand-1));
+  background: conic-gradient(from 0deg, var(--coral), var(--cream), var(--navy), var(--coral));
   animation: orb-spin 2.4s linear infinite;
 }
 .thinking-orb::after {
