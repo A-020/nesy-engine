@@ -28,12 +28,14 @@ GeminiProvider.remaining_requests(), the single counter (Task 4.8).
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 from pydantic import BaseModel
 
 from api.config import Settings
 from api.deps import get_current_user, get_pool, settings_dep
 from api.model_pool import local_models
-from api.models import User
+from api.db import get_db
+from api.models import User, may_use_gemini
 from api.ollama_models import OllamaUnavailable
 from api.quota import model_status
 
@@ -75,7 +77,7 @@ class ModelsResponse(BaseModel):
 
 @router.get("/models", response_model=ModelsResponse)
 def list_models(user: User = Depends(get_current_user), s: Settings = Depends(settings_dep),
-                pool=Depends(get_pool)) -> Dict[str, Any]:
+                pool=Depends(get_pool), db: Session = Depends(get_db)) -> Dict[str, Any]:
     status = model_status(pool.base)
     default = pool.default_model
     try:
@@ -92,6 +94,11 @@ def list_models(user: User = Depends(get_current_user), s: Settings = Depends(se
             elif default not in {m["name"] for m in local}:
                 entry["detail"] = f"The default {default} is not pulled; choose another local model"
 
+    # Task 4.20: Gemini only for admins and approved users; the menu shows why.
+    if not may_use_gemini(db, user):
+        for entry in status["models"]:
+            if entry["mode"] == "llm":
+                entry["available"], entry["detail"] = False, "Ask an administrator for Gemini access"
     evaluated = s.evaluated()
     for entry in status["models"]:
         entry["evaluated"] = entry.get("model") in evaluated

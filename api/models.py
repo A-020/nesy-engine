@@ -6,6 +6,8 @@
 users          one row per account (Task 4.3 adds login)
 conversations  one chat in the sidebar; owned by one user
 messages       one bubble in a chat: the user's text or the assistant's answer
+gemini_access  Task 4.20: users an admin approved for Gemini (admins always may use it)
+revoked_tokens Task 4.20: session token IDs ended by logout, until they expire
 feedback       Task 4.19a: the user's thumbs up or down on one answer, keyed by its run,
                so it is kept for evaluation when the chat is deleted
 runs           the full NeSyService response for one assistant answer:
@@ -167,3 +169,34 @@ class Feedback(Base):
     rating: Mapped[str] = mapped_column(String(4))                   # "up" | "down"
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+# ---------------------------------------------------------------- revoked tokens (Task 4.20)
+
+class RevokedToken(Base):
+    """A session token ended by logout. Kept until the token would have expired anyway, then
+    removed (at the next logout). A new table, so create_all() adds it without a migration."""
+    __tablename__ = "revoked_tokens"
+
+    jti: Mapped[str] = mapped_column(String(32), primary_key=True)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+    revoked_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+# ---------------------------------------------------------------- Gemini access (Task 4.20)
+
+class GeminiAccess(Base):
+    """A user an administrator approved for Gemini. Admins always have access; everyone can use
+    the local model. The Gemini quota (20 requests a day) is shared, so one user could use it up
+    for everyone (security review, Task 4.20). A new table, so create_all() adds it."""
+    __tablename__ = "gemini_access"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    granted_by: Mapped[Optional[str]] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    granted_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+def may_use_gemini(db, user: "User") -> bool:
+    """Admins, and users an admin approved (Task 4.20)."""
+    return user.role == "admin" or db.get(GeminiAccess, user.id) is not None

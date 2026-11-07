@@ -179,6 +179,13 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
         }
         if (body?.role === 'admin' || body?.role === 'user') account.role = body.role
         if (typeof body?.is_active === 'boolean') account.is_active = body.is_active
+        if (typeof body?.gemini === 'boolean') {                       // Task 4.20, the server's rules
+          if (!body.gemini && account.role === 'admin') {
+            return apiError(409, 'conflict', 'Administrators always have Gemini access.')
+          }
+          account.gemini = body.gemini
+        }
+        if (account.role === 'admin') account.gemini = true
         return json(account)
       }
     }

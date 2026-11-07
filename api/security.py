@@ -11,6 +11,11 @@ Session tokens
     from the database, so a disabled account or a role change takes effect
     at once.
 
+    Task 4.20: every token has a unique ID (jti). Logout records it in the
+    revoked_tokens table, so a copied cookie stops working when its owner signs
+    out (before 4.20 it kept working until it expired, up to 7 days). A token
+    without a jti (issued before 4.20) is no longer accepted.
+
 Login throttling
     After MAX_FAILURES wrong passwords for one email from one IP address
     within WINDOW_S seconds, further attempts are refused until the window
@@ -19,9 +24,10 @@ Login throttling
 """
 import threading
 import time
+import uuid
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
-from typing import Deque, Dict, Optional, Tuple
+from typing import Any, Deque, Dict, Optional, Tuple
 
 import jwt
 from argon2 import PasswordHasher
@@ -58,18 +64,25 @@ def needs_rehash(password_hash: str) -> bool:
 
 def create_token(user_id: str, secret: str, expire_minutes: int) -> str:
     now = datetime.now(timezone.utc)
-    claims = {"sub": user_id, "iat": now, "exp": now + timedelta(minutes=expire_minutes)}
+    claims = {"sub": user_id, "jti": uuid.uuid4().hex, "iat": now,
+              "exp": now + timedelta(minutes=expire_minutes)}
     return jwt.encode(claims, secret, algorithm=JWT_ALGORITHM)
+
+
+def read_claims(token: str, secret: str) -> Optional[Dict[str, Any]]:
+    """The token's claims (sub, jti, exp), or None if it is invalid, altered, expired or has no
+    jti (Task 4.20)."""
+    try:
+        return jwt.decode(token, secret, algorithms=[JWT_ALGORITHM],
+                          options={"require": ["sub", "exp", "jti"]})
+    except jwt.PyJWTError:
+        return None
 
 
 def read_token(token: str, secret: str) -> Optional[str]:
     """Returns the user ID, or None if the token is invalid, altered or expired."""
-    try:
-        claims = jwt.decode(token, secret, algorithms=[JWT_ALGORITHM],
-                            options={"require": ["sub", "exp"]})
-        return claims["sub"]
-    except jwt.PyJWTError:
-        return None
+    claims = read_claims(token, secret)
+    return claims["sub"] if claims else None
 
 
 # ---------------------------------------------------------------- throttling

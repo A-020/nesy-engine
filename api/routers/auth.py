@@ -2,7 +2,7 @@
 
     POST /api/auth/register   create an account and sign in       201
     POST /api/auth/login      sign in                              200
-    POST /api/auth/logout     sign out (clears the cookie)         204
+    POST /api/auth/logout     sign out (revokes the token, 4.20)   204
     GET  /api/auth/me         the signed-in user                   200 or 401
     PATCH /api/auth/me        change your display name (4.19c)     200, 401 or 422
 
@@ -12,17 +12,19 @@ becomes the admin, so no manual setup is needed for the admin page (4.18).
 Error messages are kept general on purpose. Login always says "Invalid email
 or password", so an attacker cannot learn which emails have accounts.
 """
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from api.config import Settings
 from api.db import get_db
 from api.deps import get_current_user, settings_dep
-from api.models import User, utcnow
+from api.models import RevokedToken, User, utcnow
 from api.schemas import LoginRequest, ProfileUpdate, RegisterRequest, UserOut
-from api.security import (COOKIE_NAME, create_token, hash_password, needs_rehash,
+from api.security import (COOKIE_NAME, create_token, hash_password, needs_rehash, read_claims,
                           verify_password)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -98,7 +100,19 @@ def login(body: LoginRequest, request: Request, response: Response,
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
-def logout(response: Response) -> Response:
+def logout(request: Request, response: Response, db: Session = Depends(get_db),
+           s: Settings = Depends(settings_dep)) -> Response:
+    """Task 4.20: the token is revoked (by its jti) until it expires, so a copy of the cookie
+    stops working too. Other devices keep their own sessions. Revocations of tokens that have
+    expired anyway are removed here, so the table stays small."""
+    token = request.cookies.get(COOKIE_NAME)
+    claims = read_claims(token, s.jwt_secret.get_secret_value()) if token else None
+    now = utcnow()
+    db.execute(delete(RevokedToken).where(RevokedToken.expires_at < now))
+    if claims and db.get(RevokedToken, claims["jti"]) is None:
+        db.add(RevokedToken(jti=claims["jti"],
+                            expires_at=datetime.fromtimestamp(claims["exp"], tz=timezone.utc)))
+    db.commit()
     response.delete_cookie(COOKIE_NAME, path="/")
     response.status_code = status.HTTP_204_NO_CONTENT
     return response

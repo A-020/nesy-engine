@@ -68,6 +68,13 @@ class Settings(BaseSettings):
 
     # ---- Limits ----
     max_message_chars: int = 2000
+    # Task 4.20: the largest request body accepted (a message is at most 2000 characters).
+    max_body_bytes: int = 64 * 1024
+
+    # ---- Hosts (Task 4.20) ----
+    # Host header values the server answers to (Starlette TrustedHostMiddleware). Comma-separated.
+    # "testserver" is the FastAPI test client. In production, set the real domain name.
+    allowed_hosts: str = "localhost,127.0.0.1,::1,testserver"
 
     def evaluated(self) -> set:
         return {m.strip() for m in self.evaluated_models.split(",") if m.strip()}
@@ -78,7 +85,16 @@ class Settings(BaseSettings):
         if (self.environment == "production"
                 and self.jwt_secret.get_secret_value() == DEFAULT_JWT_SECRET):
             raise ValueError("Set JWT_SECRET in .env before running in production")
+        if self.environment == "production" and not self.cookie_secure:
+            # Task 4.20: over plain HTTP the session cookie could be read on the network.
+            raise ValueError("Set COOKIE_SECURE=true in production (the site must use HTTPS)")
+        if self.environment == "production" and "*" in self.allowed_host_list:
+            raise ValueError("Set ALLOWED_HOSTS to the real domain name in production, not *")
         return self
+
+    @property
+    def allowed_host_list(self) -> List[str]:
+        return [h.strip() for h in self.allowed_hosts.split(",") if h.strip()]
 
     @property
     def cors_origin_list(self) -> List[str]:

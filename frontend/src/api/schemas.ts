@@ -456,7 +456,8 @@ export const Stats = z.object({
 })
 export type Stats = z.infer<typeof Stats>
 
-export const AdminUser = User.extend({ is_active: z.boolean(), chats: num, runs: num })
+// Task 4.20: gemini = may use Gemini (admins always; others when an admin approved them)
+export const AdminUser = User.extend({ is_active: z.boolean(), chats: num, runs: num, gemini: z.boolean() })
 export type AdminUser = z.infer<typeof AdminUser>
 
 export const AdminUserPage = z.object({ items: z.array(AdminUser), total: num, limit: num, offset: num })
@@ -465,6 +466,7 @@ export type AdminUserPage = z.infer<typeof AdminUserPage>
 export interface AdminUserUpdateBody {
   role?: 'admin' | 'user'
   is_active?: boolean
+  gemini?: boolean // Task 4.20: approve or withdraw Gemini access
 }
 
 // ------------------------------------------------------------------ health (Task 4.1)

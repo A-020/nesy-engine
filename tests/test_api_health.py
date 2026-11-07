@@ -123,7 +123,7 @@ def test_get_service_returns_503_when_service_failed(monkeypatch):
 
 
 def test_docs_hidden_in_production():
-    with make_client(environment="production", jwt_secret="x" * 32) as client:
+    with make_client(environment="production", jwt_secret="x" * 32, cookie_secure=True) as client:
         assert client.get("/docs").status_code == 404
     with make_client() as client:
         assert client.get("/docs").status_code == 200

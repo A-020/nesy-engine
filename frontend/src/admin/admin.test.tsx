@@ -124,6 +124,24 @@ describe('users', () => {
     expect(fake.calls.find((c) => c.method === 'PATCH')?.body).toEqual({ role: 'admin' })
   })
 
+  it('Gemini: admins always; a user is approved and withdrawn after a confirmation (Task 4.20)', async () => {
+    const { user: u } = await openUsers()
+    expect(row('student@example.com')).toHaveTextContent('Always')
+    await u.click(within(row('analyst@example.com')).getByRole('button', { name: 'Approve Gemini for Analyst' }))
+    const dialog = await screen.findByRole('alertdialog', { name: 'Approve Gemini for Analyst?' })
+    expect(dialog).toHaveTextContent('shared limit of 20 requests a day')
+    await u.click(within(dialog).getByRole('button', { name: 'Approve Gemini' }))
+    expect(await within(row('analyst@example.com')).findByRole('button', { name: 'Withdraw Gemini from Analyst' }))
+      .toBeInTheDocument()
+    expect(fake.calls.filter((c) => c.method === 'PATCH').at(-1)?.body).toEqual({ gemini: true })
+
+    await u.click(within(row('analyst@example.com')).getByRole('button', { name: 'Withdraw Gemini from Analyst' }))
+    await u.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Withdraw Gemini' }))
+    expect(await within(row('analyst@example.com')).findByRole('button', { name: 'Approve Gemini for Analyst' }))
+      .toBeInTheDocument()
+    expect(fake.calls.filter((c) => c.method === 'PATCH').at(-1)?.body).toEqual({ gemini: false })
+  })
+
   it('cancel changes nothing', async () => {
     const { user: u } = await openUsers()
     await u.click(within(row('analyst@example.com')).getByRole('button', { name: 'Disable Analyst' }))

@@ -3,13 +3,16 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
+import { cspPlugin } from './csp.js'
+
 // The FastAPI backend (Phase 4, Stage A). 127.0.0.1, not localhost: on Windows
 // localhost tries IPv6 first and adds a delay (see CLAUDE.md).
 const API_TARGET = process.env.NESY_API ?? 'http://127.0.0.1:8000'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  // Task 4.20: the Content Security Policy is added to the built page (csp.ts)
+  plugins: [react(), tailwindcss(), cspPlugin()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },

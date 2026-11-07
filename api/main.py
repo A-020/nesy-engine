@@ -23,10 +23,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from api.config import Settings, get_settings
 from api.db import Database
 from api import errors
+from api.hardening import BodyLimit, OriginCheck, SecurityHeaders, clean_request_id
 from api.routers import admin, auth, conversations, health, messages, models
 from api.security import LoginThrottle
 from api.model_pool import ServicePool
@@ -78,9 +80,17 @@ def create_app(settings: Settings = None) -> FastAPI:
     # Starlette never compresses text/event-stream, so SSE stages are not delayed.
     app.add_middleware(GZipMiddleware, minimum_size=1024)
 
+    # Task 4.20 (api/hardening.py). Added last = runs first: the host and size checks happen
+    # before anything else reads the request, and every response gets the security headers.
+    app.add_middleware(OriginCheck, allowed=settings.cors_origin_list)
+    app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)
+    app.add_middleware(SecurityHeaders, api_prefix=settings.api_prefix)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_host_list)
+
     @app.middleware("http")
     async def request_id(request: Request, call_next):
-        rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
+        # Task 4.20: only a short, plain client ID is kept (it goes into the logs).
+        rid = clean_request_id(request.headers.get("X-Request-ID")) or uuid.uuid4().hex[:12]
         request.state.request_id = rid
         start = time.perf_counter()
         response = await call_next(request)

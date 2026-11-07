@@ -3,6 +3,9 @@
  * disable or enable an account. Every change is confirmed first and says what
  * it does. The server refuses changes to your own account (and keeps at least
  * one active admin), so your own row has no actions.
+ *
+ * Task 4.20: Gemini (the shared daily quota) only for admins and approved users. Admins show
+ * "Always"; for other users Approve or Withdraw, confirmed like the other changes.
  */
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
@@ -31,7 +34,14 @@ interface Change {
   danger: boolean
 }
 
-function changeFor(user: AdminUser, kind: 'role' | 'active'): Change {
+function changeFor(user: AdminUser, kind: 'role' | 'active' | 'gemini'): Change {
+  if (kind === 'gemini') {
+    return user.gemini
+      ? { user, body: { gemini: false }, title: `Withdraw Gemini from ${user.display_name}?`, action: 'Withdraw Gemini',
+          danger: true, text: 'They can still use the local model. Their earlier answers are kept.' }
+      : { user, body: { gemini: true }, title: `Approve Gemini for ${user.display_name}?`, action: 'Approve Gemini',
+          danger: false, text: 'They can choose Gemini in the model menu. Gemini has a shared limit of 20 requests a day for everyone.' }
+  }
   if (kind === 'role') {
     return user.role === 'admin'
       ? { user, body: { role: 'user' }, title: `Remove admin from ${user.display_name}?`, action: 'Remove admin',
@@ -96,13 +106,14 @@ export function Users() {
       {users.data && (
         <div tabIndex={0} role="region" aria-label="User accounts, scrolls sideways on small screens"
              className="focus-visible:ring-ring/50 overflow-x-auto rounded-lg border outline-none focus-visible:ring-2">
-          <table className="w-full min-w-[44rem] text-left text-sm">
+          <table className="w-full min-w-[50rem] text-left text-sm">
             <caption className="sr-only">User accounts</caption>
             <thead className="bg-muted/40 text-muted-foreground text-xs">
               <tr>
                 <th scope="col" className="p-2">Name</th>
                 <th scope="col">Role</th>
                 <th scope="col">Status</th>
+                <th scope="col">Gemini</th>
                 <th scope="col" className="text-right">Chats</th>
                 <th scope="col" className="text-right">Runs</th>
                 <th scope="col" className="pl-4">Joined</th>
@@ -121,6 +132,18 @@ export function Users() {
                     </td>
                     <td>{u.role === 'admin' ? <Badge>Admin</Badge> : <span className="text-muted-foreground">User</span>}</td>
                     <td>{u.is_active ? 'Active' : <Badge variant="destructive">Disabled</Badge>}</td>
+                    <td>
+                      {u.role === 'admin' ? (
+                        <span className="text-muted-foreground text-xs">Always</span>
+                      ) : self ? (
+                        <span>{u.gemini ? 'Approved' : 'No'}</span>
+                      ) : (
+                        <Button size="sm" variant={u.gemini ? 'ghost' : 'outline'} onClick={() => setChange(changeFor(u, 'gemini'))}
+                                aria-label={`${u.gemini ? 'Withdraw Gemini from' : 'Approve Gemini for'} ${u.display_name}`}>
+                          {u.gemini ? 'Withdraw' : 'Approve'}
+                        </Button>
+                      )}
+                    </td>
                     <td className="text-right tabular-nums">{u.chats}</td>
                     <td className="text-right tabular-nums">{u.runs}</td>
                     <td className="pl-4">{date(u.created_at)}</td>

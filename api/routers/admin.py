@@ -28,7 +28,7 @@ from api import run_export
 from api.admin_stats import compute_stats
 from api.db import get_db
 from api.deps import require_admin
-from api.models import Conversation, Run, User
+from api.models import Conversation, GeminiAccess, Run, User
 from api.schemas import UserOut
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -113,6 +113,7 @@ class AdminUserOut(UserOut):
     is_active: bool
     chats: int = 0
     runs: int = 0
+    gemini: bool = False             # Task 4.20: may use Gemini (admins always may)
 
 
 class AdminUserPage(BaseModel):
@@ -127,11 +128,12 @@ class AdminUserUpdate(BaseModel):
 
     role: Optional[Literal["admin", "user"]] = None
     is_active: Optional[bool] = None
+    gemini: Optional[bool] = None    # Task 4.20: approve or withdraw Gemini access
 
     @model_validator(mode="after")
     def _not_empty(self):
-        if self.role is None and self.is_active is None:
-            raise ValueError("Send a role, is_active, or both")
+        if self.role is None and self.is_active is None and self.gemini is None:
+            raise ValueError("Send a role, is_active, gemini, or a combination")
         return self
 
 
@@ -146,8 +148,10 @@ def _with_counts(db: Session, users: List[User]) -> List[Dict[str, Any]]:
         Conversation.user_id.in_(ids)).group_by(Conversation.user_id)).all()) if ids else {}
     runs = dict(db.execute(select(Run.user_id, func.count()).where(
         Run.user_id.in_(ids)).group_by(Run.user_id)).all()) if ids else {}
+    approved = set(db.scalars(select(GeminiAccess.user_id).where(GeminiAccess.user_id.in_(ids)))) if ids else set()
     return [{**UserOut.model_validate(u).model_dump(), "is_active": u.is_active,
-             "chats": chats.get(u.id, 0), "runs": runs.get(u.id, 0)} for u in users]
+             "chats": chats.get(u.id, 0), "runs": runs.get(u.id, 0),
+             "gemini": u.role == "admin" or u.id in approved} for u in users]
 
 
 @router.get("/users", response_model=AdminUserPage)
@@ -182,9 +186,17 @@ def update_user(user_id: str, body: AdminUserUpdate, admin: User = Depends(requi
         if others == 0:
             raise HTTPException(http.HTTP_409_CONFLICT,
                                 "There must be at least one active administrator.")
+    if body.gemini is False and (body.role or target.role) == "admin":
+        raise HTTPException(http.HTTP_409_CONFLICT, "Administrators always have Gemini access.")
     if body.role is not None:
         target.role = body.role
     if body.is_active is not None:
         target.is_active = body.is_active
+    if body.gemini is not None:                       # Task 4.20
+        row = db.get(GeminiAccess, target.id)
+        if body.gemini and row is None:
+            db.add(GeminiAccess(user_id=target.id, granted_by=admin.id))
+        elif not body.gemini and row is not None:
+            db.delete(row)
     db.commit()
     return _with_counts(db, [target])[0]

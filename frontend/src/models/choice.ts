@@ -78,9 +78,12 @@ export function defaultChoice(models: Models): Choice | null {
   const local = models.local_models
   const llm = entry(models, 'llm')
   const evaluatedLocal = local.find((m) => m.default && m.evaluated) ?? local.find((m) => m.evaluated)
-  if (models.default === 'llm' && llm?.evaluated) return { mode: 'llm' }
+  // Task 4.20: Gemini only when this user may use it now (the server says "Ask an administrator
+  // for Gemini access" otherwise). This is the FIRST visit only; a saved choice is never changed.
+  const llmReady = !!llm?.evaluated && llm.available
+  if (models.default === 'llm' && llmReady) return { mode: 'llm' }
   if (evaluatedLocal) return { mode: 'slm', model: evaluatedLocal.name }
-  if (llm?.evaluated) return { mode: 'llm' }
+  if (llmReady) return { mode: 'llm' }
   const localDefault = local.find((m) => m.default) ?? local[0]
   if (models.default === 'llm' && llm) return { mode: 'llm' }
   if (localDefault) return { mode: 'slm', model: localDefault.name }

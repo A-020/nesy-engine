@@ -13,8 +13,8 @@ from sqlalchemy.orm import Session
 
 from api.config import Settings, get_settings
 from api.db import get_db
-from api.models import User
-from api.security import COOKIE_NAME, read_token
+from api.models import RevokedToken, User
+from api.security import COOKIE_NAME, read_claims
 
 
 def settings_dep(request: Request) -> Settings:
@@ -53,10 +53,14 @@ def get_current_user(request: Request, db: Session = Depends(get_db),
 
     The user is reloaded from the database on every request, so a disabled
     account is locked out at once, even with a token that has not expired.
+    A token ended by logout (revoked_tokens, Task 4.20) is refused too.
     """
     token = request.cookies.get(COOKIE_NAME)
-    user_id = read_token(token, s.jwt_secret.get_secret_value()) if token else None
-    user = db.get(User, user_id) if user_id else None
+    claims = read_claims(token, s.jwt_secret.get_secret_value()) if token else None
+    # Task 4.20: a token ended by logout is refused, even before it expires.
+    if claims and db.get(RevokedToken, claims["jti"]) is not None:
+        claims = None
+    user = db.get(User, claims["sub"]) if claims else None
     if user is None or not user.is_active:
         raise _NOT_SIGNED_IN
     return user

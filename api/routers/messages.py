@@ -51,7 +51,7 @@ from api.db import Database, get_db
 from api.deps import get_current_user, get_pool, get_service, settings_dep
 from api.model_pool import local_models
 from api.ollama_models import OllamaUnavailable
-from api.models import Conversation, Feedback, Message, Run, User, utcnow
+from api.models import Conversation, Feedback, Message, Run, User, may_use_gemini, utcnow
 from api.routers.conversations import DEFAULT_TITLE, get_owned_conversation
 from api.schemas import FeedbackIn, FeedbackOut, MessageOut, SendMessage
 from api.quota import llm_quota
@@ -64,6 +64,8 @@ log = logging.getLogger("nesy.api.messages")
 PING_S = 15.0
 TITLE_CHARS = 60
 ERROR_TEXT = "Something went wrong while answering. Please try again."
+GEMINI_NOT_ALLOWED = ("Gemini is available to administrators and approved users. "
+                      "Ask an administrator for access, or choose the local model.")
 
 
 # ---------------------------------------------------------------- helpers
@@ -199,6 +201,10 @@ async def send_message(conversation_id: str, body: SendMessage, request: Request
     if len(body.content) > s.max_message_chars:
         raise HTTPException(422,
                             f"Message is too long (limit {s.max_message_chars} characters)")
+    # Task 4.20: Gemini only for admins and approved users (the daily quota is shared).
+    mode = body.mode or getattr(getattr(pool.base, "router", None), "default_mode", "slm")
+    if mode == "llm" and not may_use_gemini(db, user):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, GEMINI_NOT_ALLOWED)
     service = choose_service(body, pool, s)
 
     # Everything that can fail with a normal HTTP error happens BEFORE the stream starts.

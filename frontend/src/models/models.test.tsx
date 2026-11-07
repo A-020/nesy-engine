@@ -55,6 +55,16 @@ describe('choice rules', () => {
     expect(defaultChoice({ ...none, local_models: [] })).toEqual({ mode: 'llm' })
   })
 
+  it('a first visit does not pick a Gemini this user may not use (Task 4.20)', () => {
+    const noAccess = clone()
+    Object.assign(noAccess.models[1]!, { available: false, detail: 'Ask an administrator for Gemini access' })
+    expect(defaultChoice({ ...noAccess, default: 'llm' })).toEqual({ mode: 'slm', model: 'qwen3:4b' })
+    // a saved Gemini choice is kept, with the reason
+    const r = resolveChoice({ mode: 'llm' }, noAccess)
+    expect(r.choice).toEqual({ mode: 'llm' })
+    expect(r.problem).toBe('Gemini cannot answer now (Ask an administrator for Gemini access).')
+  })
+
   it('a saved model that disappeared is NOT replaced by another', () => {
     const r = resolveChoice({ mode: 'slm', model: 'phi4-mini:latest' }, clone())
     expect(r.choice).toEqual({ mode: 'slm', model: 'phi4-mini:latest' })
