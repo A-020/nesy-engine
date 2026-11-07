@@ -4,13 +4,14 @@
  * Another user's chat answers 404 (Task 4.4), so it reads "not found".
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { api, isApiError, queryKeys } from '@/api'
 import { Composer } from '@/chat/Composer'
 import { sendFields } from '@/models/choice'
 import { useActiveModel } from '@/models/use-model'
+import { ComposerFillContext } from '@/chat/composer-fill'
 import { ContextBar } from '@/chat/ContextBar'
 import { MessageList } from '@/chat/MessageList'
 import {
@@ -46,6 +47,7 @@ function ChatView({ id }: { id: string }) {
   const [text, setText] = useState(() => getLive(id).unsent ?? '')
   const active = useActiveModel()
   const box = useRef<HTMLTextAreaElement>(null)
+  const fillBox = useCallback((t: string) => { setText(t); box.current?.focus() }, [])
 
   const last = chat.data?.messages.at(-1)
   useEffect(() => {
@@ -100,7 +102,10 @@ function ChatView({ id }: { id: string }) {
           {chat.data.messages.length === 0 && !live.pending && (
             <p className="text-muted-foreground text-sm">No messages yet. Ask your first question below.</p>
           )}
-          <MessageList chatId={id} messages={chat.data.messages} live={live} />
+          {/* Task 4.19c: an answer can put an example question into the message box */}
+          <ComposerFillContext.Provider value={fillBox}>
+            <MessageList chatId={id} messages={chat.data.messages} live={live} />
+          </ComposerFillContext.Provider>
         </div>
       </div>
 

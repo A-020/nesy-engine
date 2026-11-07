@@ -48,6 +48,15 @@ export function useRegister() {
   })
 }
 
+/** Task 4.19c: change your display name; the menu, greeting and avatar update at once. */
+export function useUpdateProfile() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (display_name: string) => api.auth.updateMe({ display_name }),
+    onSuccess: (user) => qc.setQueryData(queryKeys.me, user),
+  })
+}
+
 /** Signs out and forgets every cached chat, so the next user of this browser sees nothing. */
 export function useLogout() {
   const qc = useQueryClient()

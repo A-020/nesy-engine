@@ -27,6 +27,8 @@ describe('assess answer', () => {
     render(<AnswerCard view={view('assess')} />)
     const card = screen.getByRole('article', { name: 'Assessment' })
     const header = card.querySelector('header')!
+    // Task 4.19c: no icon before the heading
+    expect(header.firstElementChild).toHaveTextContent(/^Assessment$/)
     expect(within(header).getByText('Overall')).toBeInTheDocument()
     expect(within(header).getByText('Critical 9.5')).toBeInTheDocument()
     expect(card).toHaveTextContent('Local model (echo-fixture)')
@@ -152,10 +154,17 @@ describe('describe answer', () => {
 })
 
 describe('out of scope', () => {
-  it('shows only the system message', () => {
-    render(<AnswerCard view={view('out_of_scope')} />)
-    expect(screen.getByText(/This system answers questions about web application security/)).toBeInTheDocument()
+  it('a friendly card: what the system answers, an example of each kind, the full message folded', () => {
+    const v = view('out_of_scope')
+    render(<AnswerCard view={v} />)
+    const card = screen.getByRole('note', { name: 'That is outside what I can check' })
+    const kinds = within(card).getByRole('list', { name: 'Questions I can answer' })
+    expect(within(kinds).getAllByRole('listitem')).toHaveLength(3)
+    expect(kinds).toHaveTextContent('My login page has no rate limiting and accepts unsanitised input.')
+    expect(within(card).queryByRole('button')).not.toBeInTheDocument()   // no message box to fill here
+    expect(within(card).getByText(v.message!)).toBeInTheDocument()           // the system's own words
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()            // not an error
   })
 })
 

@@ -105,6 +105,8 @@ export const api = {
     login: (body: LoginBody) => request('POST', '/auth/login', User, { body }),
     logout: () => requestEmpty('POST', '/auth/logout'),
     me: (signal?: AbortSignal) => request('GET', '/auth/me', User, { signal }),
+    /** Task 4.19c: change your own display name. */
+    updateMe: (body: { display_name: string }) => request('PATCH', '/auth/me', User, { body }),
   },
   conversations: {
     list: (params: ListParams = {}, signal?: AbortSignal) =>

@@ -4,6 +4,7 @@
     POST /api/auth/login      sign in                              200
     POST /api/auth/logout     sign out (clears the cookie)         204
     GET  /api/auth/me         the signed-in user                   200 or 401
+    PATCH /api/auth/me        change your display name (4.19c)     200, 401 or 422
 
 Anyone can register (decision for this project). The FIRST account created
 becomes the admin, so no manual setup is needed for the admin page (4.18).
@@ -20,7 +21,7 @@ from api.config import Settings
 from api.db import get_db
 from api.deps import get_current_user, settings_dep
 from api.models import User, utcnow
-from api.schemas import LoginRequest, RegisterRequest, UserOut
+from api.schemas import LoginRequest, ProfileUpdate, RegisterRequest, UserOut
 from api.security import (COOKIE_NAME, create_token, hash_password, needs_rehash,
                           verify_password)
 
@@ -106,3 +107,14 @@ def logout(response: Response) -> Response:
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)) -> User:
     return user
+
+
+@router.patch("/me", response_model=UserOut)
+def update_me(body: ProfileUpdate, user: User = Depends(get_current_user),
+              db: Session = Depends(get_db)) -> User:
+    """Task 4.19c: change your own display name. Email, role and password are not changed here."""
+    account = db.get(User, user.id)
+    account.display_name = body.display_name
+    db.commit()
+    db.refresh(account)
+    return account

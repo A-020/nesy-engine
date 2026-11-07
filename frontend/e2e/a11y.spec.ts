@@ -66,6 +66,11 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   await expect(page.getByRole('article', { name: 'Verification' })).toBeVisible()
   await audit(page, info, 'answer-verify')
 
+  // Task 4.19c: a question outside the scope gets the friendly card
+  await ask(page, 'give me a cupcake recipe')
+  await expect(page.getByRole('note', { name: 'That is outside what I can check' })).toBeVisible()
+  await audit(page, info, 'answer-out-of-scope')
+
   // model menu
   await page.getByRole('button', { name: /^Model: / }).click()
   await expect(page.getByRole('menu')).toBeVisible()
@@ -85,6 +90,11 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   await page.getByRole('button', { name: /^Account menu for / }).click()
   await expect(page.getByRole('menuitem', { name: 'Sign out' })).toBeVisible()
   await audit(page, info, 'header-avatar-menu')
+  // Task 4.19c: edit profile
+  await page.getByRole('menuitem', { name: 'Edit profile' }).click()
+  await expect(page.getByRole('dialog', { name: 'Edit profile' })).toBeVisible()
+  await page.waitForTimeout(300)                               // the dialog fades in
+  await audit(page, info, 'profile-dialog')
   await page.keyboard.press('Escape')
 
   // the sidebar: a drawer on phones

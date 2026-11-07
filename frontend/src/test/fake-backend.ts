@@ -217,6 +217,16 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
         fake.signedIn = true
         return json(fake.user, 201)
       }
+      case 'PATCH /api/auth/me': {                     // Task 4.19c, the server's rule (ProfileUpdate)
+        if (!fake.signedIn) return apiError(401, 'not_signed_in', 'Please sign in')
+        const name = String(body?.display_name ?? '').split(/\s+/).filter(Boolean).join(' ')
+        if (!name || name.length > 80) {
+          return apiError(422, 'validation_error', 'display_name: Display name cannot be empty',
+                          { errors: [{ field: 'display_name', message: 'Display name cannot be empty' }] })
+        }
+        fake.user = { ...fake.user, display_name: name }
+        return json(fake.user)
+      }
       case 'POST /api/auth/logout':
         fake.signedIn = false
         return new Response(null, { status: 204 })

@@ -232,6 +232,40 @@ describe('account menu', () => {
     expect(screen.queryByRole('menuitem', { name: 'Admin page' })).not.toBeInTheDocument()
   })
 
+  // Task 4.19c: edit your display name
+  it('edit profile saves a new name; the greeting and the menus show it', async () => {
+    const { user: u } = renderApp('/')
+    await openMenu(u)
+    await u.click(await screen.findByRole('menuitem', { name: 'Edit profile' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Edit profile' })
+    expect(within(dialog).getByText('student@example.com')).toBeInTheDocument()
+    const field = within(dialog).getByLabelText('Display name')
+    expect(field).toHaveValue('Student')
+    await u.clear(field)
+    await u.type(field, '  Qayyum   Rahman ')
+    await u.click(within(dialog).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    const patch = fake.calls.find((c) => c.method === 'PATCH' && c.path === '/api/auth/me')
+    expect(patch?.body).toEqual({ display_name: 'Qayyum Rahman' })       // spaces collapsed
+    expect(await screen.findByRole('heading', { name: /Hello, Qayyum\./ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Qayyum Rahman student@example.com, account menu' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Account menu for Qayyum Rahman' })).toBeInTheDocument()
+  })
+
+  it('an empty name is refused before sending; Cancel changes nothing', async () => {
+    const { user: u } = renderApp('/')
+    await u.click(await screen.findByRole('button', { name: 'Account menu for Student' }))   // the header avatar
+    await u.click(await screen.findByRole('menuitem', { name: 'Edit profile' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Edit profile' })
+    await u.clear(within(dialog).getByLabelText('Display name'))
+    await u.click(within(dialog).getByRole('button', { name: 'Save' }))
+    expect(within(dialog).getByText('Enter your name.')).toBeInTheDocument()
+    expect(fake.calls.some((c) => c.method === 'PATCH')).toBe(false)
+    await u.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(fake.user.display_name).toBe('Student')
+  })
+
   it('the sidebar state is kept in localStorage, not a cookie', async () => {
     const { user: u } = renderApp('/')
     await u.click(await screen.findByRole('button', { name: 'Close sidebar (Ctrl+B)' }))

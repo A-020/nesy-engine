@@ -6,13 +6,15 @@
  *   sources    cited sources (numbered) and the other sources the engine used
  *   tabs       Findings | Verdict | Topic (by intent), Parameters, Audit trail
  *
- * Task 4.19a: a soft rounded card with a brand mark, and the action row under the summary
+ * Task 4.19c: no icon beside the heading; an out-of-scope reply is its own card (OutOfScope).
+ *
+ * Task 4.19a: a soft rounded card, and the action row under the summary
  * (ActionBar: feedback, double-check, copy, listen, download).
  *
  * The text is a summary. The structured sections come from the engine result,
  * so a mitigation, rule or CVE is never read out of model wording.
  */
-import { Info, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { Info, TriangleAlert } from 'lucide-react'
 import { Suspense, lazy, useId, useState } from 'react'
 
 import type { AnswerView } from '@/api'
@@ -25,6 +27,7 @@ import { Findings, LevelBadge } from './Findings'
 import { INTENT_LABEL, seconds, writtenBy } from './format'
 import { HighlightProvider } from './highlight'
 import { Lookup } from './Lookup'
+import { OutOfScope } from './OutOfScope'
 import { ContextChips, Parameters } from './Parameters'
 import { Sources } from './Sources'
 import { CheckLegend, Summary } from './Summary'
@@ -44,11 +47,13 @@ export function AnswerCard({ view, animate = false, onRevealed, saved }: {
   const [checking, setChecking] = useState(false)
   const anchor = (n: number) => `${uid}-source-${n}`
 
+  if (view.status === 'out_of_scope') {
+    return <OutOfScope message={view.message ?? ''} />
+  }
   if (view.status !== 'ok' || !view.answer) {
-    const info = view.status === 'out_of_scope'
     return (
-      <Alert role={info ? undefined : 'alert'} variant={info ? 'default' : 'destructive'}>
-        {info ? <Info aria-hidden /> : <TriangleAlert aria-hidden />}
+      <Alert role="alert" variant="destructive">
+        <TriangleAlert aria-hidden />
         <AlertDescription className="whitespace-pre-line">
           {view.message ?? 'The question could not be answered.'}
         </AlertDescription>
@@ -65,9 +70,6 @@ export function AnswerCard({ view, animate = false, onRevealed, saved }: {
     <HighlightProvider>
       <article className="bg-card/90 space-y-4 rounded-3xl border p-5 shadow-sm backdrop-blur sm:p-6" aria-label={`${view.intent ? INTENT_LABEL[view.intent] : 'Answer'}`}>
         <header className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span aria-hidden className="ring-brand flex size-7 shrink-0 items-center justify-center rounded-full border-2">
-            <ShieldCheck className="text-primary size-3.5" />
-          </span>
           <span className="font-semibold">{view.intent ? INTENT_LABEL[view.intent] : 'Answer'}</span>
           {view.severity?.level && (
             <span className="flex items-center gap-1">

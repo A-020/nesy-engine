@@ -25,6 +25,13 @@ def _clean_email(v: str) -> str:
 
 # ---------------------------------------------------------------- auth (Task 4.3)
 
+def _clean_name(v: str) -> str:
+    v = " ".join(v.split())
+    if not v:
+        raise ValueError("Display name cannot be empty")
+    return v
+
+
 class RegisterRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -34,13 +41,7 @@ class RegisterRequest(BaseModel):
 
     _email = field_validator("email")(_clean_email)
 
-    @field_validator("display_name")
-    @classmethod
-    def _name(cls, v: str) -> str:
-        v = " ".join(v.split())
-        if not v:
-            raise ValueError("Display name cannot be empty")
-        return v
+    _name = field_validator("display_name")(_clean_name)
 
     @field_validator("password")
     @classmethod
@@ -48,6 +49,15 @@ class RegisterRequest(BaseModel):
         if not (re.search(r"[A-Za-z]", v) and re.search(r"\d", v)):
             raise ValueError("Password must contain at least one letter and one number")
         return v
+
+
+class ProfileUpdate(BaseModel):
+    """Task 4.19c: the signed-in user changes their own display name (same rule as sign-up)."""
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: str = Field(min_length=1, max_length=80)
+
+    _name = field_validator("display_name")(_clean_name)
 
 
 class LoginRequest(BaseModel):

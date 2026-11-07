@@ -2,7 +2,8 @@
  * Task 4.13: the account menu at the bottom of the sidebar: theme, admin page, sign out.
  * Task 4.19a: the same menu also opens from a round avatar in the header (top right).
  */
-import { ChevronsUpDown, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react'
+import { ChevronsUpDown, LogOut, Monitor, Moon, ShieldCheck, Sun, UserPen } from 'lucide-react'
+import { useState } from 'react'
 import type * as React from 'react'
 import { Link, useNavigate } from 'react-router'
 
@@ -14,12 +15,14 @@ import {
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar'
 import { initials } from '@/lib/text'
 import { THEMES, useTheme } from '@/theme/theme'
+import { ProfileDialog } from './ProfileDialog'
 import type { Theme } from '@/theme/theme'
 
 const THEME_ICON = { light: Sun, dark: Moon, system: Monitor } as const
 
 export function UserMenu() {
   const me = useMe().data
+  const [editing, setEditing] = useState(false)
   if (!me) return null
 
   return (
@@ -41,8 +44,10 @@ export function UserMenu() {
               <ChevronsUpDown className="ml-auto" aria-hidden />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
-          <AccountMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56" />
+          <AccountMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
+                              onEditProfile={() => setEditing(true)} />
         </DropdownMenu>
+        <ProfileDialog user={me} open={editing} onClose={() => setEditing(false)} />
       </SidebarMenuItem>
     </SidebarMenu>
   )
@@ -50,7 +55,9 @@ export function UserMenu() {
 
 
 /** The menu itself, shared by the sidebar footer and the header avatar. */
-function AccountMenuContent(props: React.ComponentProps<typeof DropdownMenuContent>) {
+function AccountMenuContent({ onEditProfile, ...props }: React.ComponentProps<typeof DropdownMenuContent> & {
+  onEditProfile: () => void
+}) {
   const me = useMe().data
   const logout = useLogout()
   const navigate = useNavigate()
@@ -70,6 +77,10 @@ function AccountMenuContent(props: React.ComponentProps<typeof DropdownMenuConte
             <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
               {me.role === 'admin' ? 'Administrator' : 'User'}
             </DropdownMenuLabel>
+            {/* Task 4.19c: change your display name (the dialog is rendered outside the menu) */}
+            <DropdownMenuItem onSelect={onEditProfile}>
+              <UserPen aria-hidden /> Edit profile
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuLabel className="text-xs">Theme</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
@@ -101,8 +112,10 @@ function AccountMenuContent(props: React.ComponentProps<typeof DropdownMenuConte
 /** Task 4.19a: the round avatar in the header, as in chatbot interfaces. */
 export function HeaderAvatar() {
   const me = useMe().data
+  const [editing, setEditing] = useState(false)
   if (!me) return null
   return (
+    <>
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <button type="button" aria-label={`Account menu for ${me.display_name}`}
@@ -110,7 +123,9 @@ export function HeaderAvatar() {
           <span aria-hidden>{initials(me.display_name)}</span>
         </button>
       </DropdownMenuTrigger>
-      <AccountMenuContent side="bottom" align="end" className="min-w-56" />
+      <AccountMenuContent side="bottom" align="end" className="min-w-56" onEditProfile={() => setEditing(true)} />
     </DropdownMenu>
+    <ProfileDialog user={me} open={editing} onClose={() => setEditing(false)} />
+    </>
   )
 }
