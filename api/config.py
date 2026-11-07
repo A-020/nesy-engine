@@ -63,8 +63,8 @@ class Settings(BaseSettings):
     # ---- Models evaluated in Phase 3 (Task 4.19d) ----
     # Comma-separated model names. The menu shows these by default; other models stay
     # available behind a setting and are labelled "not evaluated". The Phase 3 results were
-    # measured with qwen3:4b (SLM) and Gemini (LLM, the configured LLM_MODEL).
-    evaluated_models: str = "qwen3:4b,gemini-2.5-flash-lite"
+    # measured with qwen3:4b (SLM) and gemini-3.5-flash-lite (LLM) (user, 2026-11-08).
+    evaluated_models: str = "qwen3:4b,gemini-3.5-flash-lite"
 
     # ---- Limits ----
     max_message_chars: int = 2000

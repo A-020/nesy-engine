@@ -18,7 +18,7 @@ const MODELS: Models = {
   models: [
     { mode: 'slm', label: 'Local model (SLM)', model: 'llama3.2:3b', available: true, detail: null, quota: null,
       evaluated: false },
-    { mode: 'llm', label: 'Gemini (LLM)', model: 'gemini-2.5-flash-lite', available: true, detail: null,
+    { mode: 'llm', label: 'Gemini (LLM)', model: 'gemini-3.5-flash-lite', available: true, detail: null,
       quota: { used: 3, remaining: 17, limit: 20, resets_at: '2026-11-07T00:00:00-08:00' }, evaluated: true },
   ],
   local_models: [
@@ -105,7 +105,7 @@ describe('the model menu', () => {
     const { user: u } = renderApp('/chat/c1')
     await u.click(await trigger(/^Model: qwen3:4b \(local\)$/))              // first visit: evaluated
     const menu = await screen.findByRole('menu')
-    const gemini = within(menu).getByRole('menuitemradio', { name: /Gemini \(gemini-2\.5-flash-lite\)/ })
+    const gemini = within(menu).getByRole('menuitemradio', { name: /Gemini \(gemini-3\.5-flash-lite\)/ })
     expect(gemini).toHaveTextContent(/17 of 20 left today, resets/)
     expect(within(menu).getByRole('menuitemradio', { name: /qwen3:4b/ })).toHaveTextContent('4.0B')
     expect(within(menu).getByRole('menuitemradio', { name: /qwen3:4b/ })).toHaveAttribute('aria-checked', 'true')

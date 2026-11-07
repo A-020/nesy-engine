@@ -6,7 +6,7 @@
      "models": [
         {"mode": "slm", "label": "Local model (SLM)", "model": "llama3.2:3b",
          "available": true, "detail": null, "quota": null},
-        {"mode": "llm", "label": "Gemini (LLM)", "model": "gemini-2.5-flash-lite",
+        {"mode": "llm", "label": "Gemini (LLM)", "model": "gemini-3.5-flash-lite",
          "available": true, "detail": null,
          "quota": {"used": 3, "remaining": 17, "limit": 20, "resets_at": "..."}}],
      "default_local": "llama3.2:3b",
@@ -17,7 +17,7 @@ The menu offers Gemini (the model set on the server) and every local model
 pulled in Ollama that can generate text (Task 4.16).
 
 Task 4.19d: every model has `evaluated` (its name is in EVALUATED_MODELS, by default the
-Phase 3 models qwen3:4b and gemini-2.5-flash-lite). The menu shows evaluated models by
+Phase 3 models qwen3:4b and gemini-3.5-flash-lite). The menu shows evaluated models by
 default; the others stay available behind a setting, labelled "not evaluated". The user picks one per
 message; the system never chooses one by itself.
 

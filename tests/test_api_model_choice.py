@@ -241,7 +241,7 @@ def test_the_menu_lists_local_models_and_gemini(tmp_path, monkeypatch):
 
 
 def test_models_are_marked_evaluated_or_not(tmp_path, monkeypatch):
-    """Task 4.19d: by default only the Phase 3 models (qwen3:4b, gemini-2.5-flash-lite) are
+    """Task 4.19d: by default only the Phase 3 models (qwen3:4b, gemini-3.5-flash-lite) are
     evaluated. The others are listed too (they stay available), marked not evaluated."""
     monkeypatch.delenv("EVALUATED_MODELS", raising=False)
     fake_ollama(monkeypatch)
@@ -254,7 +254,15 @@ def test_models_are_marked_evaluated_or_not(tmp_path, monkeypatch):
         "llama3.2:3b": False, "old-model:1b": False, "qwen3:4b": True}
     slm, llm = body["models"]
     assert slm["evaluated"] is False                         # the server default llama3.2:3b
-    assert llm["evaluated"] == (llm["model"] == "gemini-2.5-flash-lite")
+    assert llm["evaluated"] == (llm["model"] == "gemini-3.5-flash-lite")
+
+
+def test_the_phase_3_models_are_the_default_evaluated_list(monkeypatch):
+    """Phase 3 was evaluated with qwen3:4b and gemini-3.5-flash-lite (user, 2026-11-08)."""
+    from api.config import Settings
+    monkeypatch.delenv("EVALUATED_MODELS", raising=False)
+    s = Settings(_env_file=None)
+    assert s.evaluated() == {"qwen3:4b", "gemini-3.5-flash-lite"}
 
 
 def test_the_evaluated_list_is_a_setting(tmp_path, monkeypatch):
