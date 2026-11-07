@@ -43,5 +43,8 @@ export async function ask(page: Page, text: string) {
   await expect(page.getByRole('button', { name: /^Model: / })).toBeVisible()
   await box.fill(text)
   await box.press('Enter')
+  // From the new chat page the app first creates the chat and moves to /chat/<id> (Task 4.21: a
+  // test read the URL before that move and got "/").
+  await expect(page).toHaveURL(/\/chat\/[0-9a-f]+$/)
   await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible({ timeout: 30_000 })
 }

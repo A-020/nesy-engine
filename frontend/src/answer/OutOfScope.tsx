@@ -34,15 +34,14 @@ export function OutOfScope({ message }: { message: string }) {
       </div>
       <ul className="grid gap-2 sm:grid-cols-3" aria-label="Questions I can answer">
         {EXAMPLES.map((e) => {
+          // The visible text is the name, with plain spaces between the lines. Hidden punctuation
+          // spans made Chromium read "Verify : ... applies ."; an explicit label differed from the
+          // visible text (axe, WCAG 2.5.3). Both found by the Task 4.21 browser tests.
           const body = (
             <>
-              {/* Explicit spaces and words between the blocks, so a screen reader hears sentences
-                  ("Verify: Ask whether ... applies. Example: ...") and not one run-on word. */}
-              <span className="text-muted-foreground block text-xs font-medium tracking-wide uppercase">
-                {e.kind}<span className="sr-only">:</span>
-              </span>{' '}
-              <span className="text-muted-foreground mt-0.5 block text-xs">{KIND_HINT[e.kind]}<span className="sr-only">.</span></span>{' '}
-              <span className="mt-2 block text-sm"><span className="sr-only">Example: </span>&ldquo;{e.text}&rdquo;</span>
+              <span className="text-muted-foreground block text-xs font-medium tracking-wide uppercase">{e.kind}</span>{' '}
+              <span className="text-muted-foreground mt-0.5 block text-xs">{KIND_HINT[e.kind]}</span>{' '}
+              <span className="mt-2 block text-sm">&ldquo;{e.text}&rdquo;</span>
             </>
           )
           return (

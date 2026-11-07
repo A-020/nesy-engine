@@ -165,7 +165,7 @@ describe('a reopened chat', () => {
     expect(await screen.findByText(ANSWERS.out_of_scope.view!.message!)).toBeInTheDocument()
     // Task 4.19c: choosing an example puts it into the message box (nothing is sent)
     const sent = sends().length
-    await u.click(screen.getByRole('button', { name: /^Verify: .*Is my app open to A03\?/ }))
+    await u.click(screen.getByRole('button', { name: /^Verify Ask whether .*Is my app open to A03\?/ }))
     expect(box()).toHaveValue('Is my app open to A03? Inputs are not sanitised.')
     expect(box()).toHaveFocus()
     expect(sends()).toHaveLength(sent)
