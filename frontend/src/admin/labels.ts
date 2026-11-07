@@ -24,6 +24,9 @@ export const SOURCE_LABEL: Record<string, string> = {
   model: 'Model, checked', fallback: 'Engine sentences', engine: 'Engine sentences',
 }
 
+/** Task 4.19a: thumbs up and down on answers. */
+export const FEEDBACK_LABEL: Record<string, string> = { up: 'Good answer', down: 'Bad answer' }
+
 export const labelOf = (map: Record<string, string>) => (key: string) => map[key] ?? key
 export const intentLabel = (key: string) => INTENT_LABEL[key as keyof typeof INTENT_LABEL] ?? key
 

@@ -6,6 +6,8 @@
 users          one row per account (Task 4.3 adds login)
 conversations  one chat in the sidebar; owned by one user
 messages       one bubble in a chat: the user's text or the assistant's answer
+feedback       Task 4.19a: the user's thumbs up or down on one answer, keyed by its run,
+               so it is kept for evaluation when the chat is deleted
 runs           the full NeSyService response for one assistant answer:
                parsed input, engine result (audit trail), explanation,
                route, timings and versions. This is the evaluation record.
@@ -145,3 +147,23 @@ class Run(Base):
 
     response: Mapped[dict] = mapped_column(JSON)        # the full AskResponse, unchanged
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, index=True)
+
+    # Task 4.19a: the user's rating of this answer, if any (a separate table, so the run
+    # row and its stored response stay unchanged).
+    feedback: Mapped[Optional["Feedback"]] = relationship(
+        lazy="selectin", passive_deletes=True, uselist=False)
+
+
+# ---------------------------------------------------------------- feedback (Task 4.19a)
+
+class Feedback(Base):
+    """One rating per answer. A new table, so create_all() adds it to an existing database
+    without a migration. Deleting the chat keeps it, like the run."""
+    __tablename__ = "feedback"
+
+    run_id: Mapped[str] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[Optional[str]] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    rating: Mapped[str] = mapped_column(String(4))                   # "up" | "down"
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)

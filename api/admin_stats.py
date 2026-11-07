@@ -3,7 +3,7 @@
 Computed from the same summary rows as the run export (api/run_export.py),
 so the page and the CSV always count the same way.
 
-    {"runs", "by_mode", "by_intent", "by_status", "by_model", "by_source",
+    {"runs", "by_mode", "by_intent", "by_status", "by_model", "by_source", "by_feedback",
      "latency_ms": {"mean", "median", "p90"},
      "checker": {"answers", "mean_acceptance_rate", "mean_final_coverage", "repaired_answers"},
      "users": {"total", "active", "admins"}, "chats"}
@@ -52,6 +52,7 @@ def compute_stats(db: Session, since: Optional[datetime] = None,
         "by_status": count("status"),
         "by_model": dict(models),
         "by_source": count("explanation_source"),
+        "by_feedback": count("feedback"),               # Task 4.19a: "up" and "down" only
         "latency_ms": {"mean": _mean(times), "median": _percentile(times, 0.5),
                        "p90": _percentile(times, 0.9)},
         "checker": {

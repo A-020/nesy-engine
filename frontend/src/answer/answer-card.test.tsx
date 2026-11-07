@@ -4,12 +4,13 @@
  * fixtures made by the real NeSyService): assess, verify, describe and
  * out of scope.
  */
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import type { AnswerView } from '@/api'
 import { ANSWERS } from '@/test/fake-backend'
+import { renderWithProviders as render } from '@/test/render-app'
 import { AnswerCard } from './AnswerCard'
 import { safeHref, writtenBy } from './format'
 import { sourceNumbers } from './markers'

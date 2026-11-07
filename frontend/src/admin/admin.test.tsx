@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { apiError, installFakeBackend } from '@/test/fake-backend'
 import type { FakeBackend } from '@/test/fake-backend'
 import { renderApp } from '@/test/render-app'
+import statsFixture from '@/api/fixtures/admin_stats.json'
 import { rank } from './labels'
 
 let fake: FakeBackend
@@ -37,7 +38,8 @@ describe('overview', () => {
     const tiles = await screen.findByLabelText('Headline numbers')
     expect(tiles).toHaveTextContent('Runs4')
     expect(tiles).toHaveTextContent('Users2active of 2, 1 admin')
-    expect(tiles).toHaveTextContent('Median answer time3 ms')
+    // Measured times change each time the fixtures are made (Task 4.19a), so read them from it.
+    expect(tiles).toHaveTextContent(`Median answer time${statsFixture.latency_ms.median} ms`)
     expect(tiles).toHaveTextContent('Checker acceptance100%')
     expect(tiles).toHaveTextContent('Fact coverage100%')
     const models = screen.getByRole('heading', { name: 'Models' }).closest('section')!

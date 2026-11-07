@@ -58,14 +58,14 @@ export function ModelPicker() {
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" aria-label={`Model: ${name}${choice ? ` (${where})` : ''}${problem ? `. ${problem}` : ''}`}
-                className="max-w-64">
+                className="max-w-56 rounded-full text-base font-medium sm:max-w-64">
           {problem ? <TriangleAlert aria-hidden className="text-amber-500" />
                    : choice?.mode === 'llm' ? <Cloud aria-hidden /> : <Cpu aria-hidden />}
           <span className="truncate">{name}</span>
           <ChevronDown aria-hidden className="opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72">
+      <DropdownMenuContent align="start" className="w-72 rounded-2xl">
         <DropdownMenuRadioGroup value={choice ? encode(choice) : ''}
                                 onValueChange={(v) => { const c = decode(v); if (c) saveChoice(c) }}>
         {llm && (

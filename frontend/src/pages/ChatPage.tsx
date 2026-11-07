@@ -104,8 +104,10 @@ function ChatView({ id }: { id: string }) {
         </div>
       </div>
 
-      <div className="bg-background/95 border-t">
-        <div className="mx-auto w-full max-w-3xl space-y-2 p-3 sm:px-6">
+      {/* Task 4.19a: the message box floats over the conversation (no bar, no border). */}
+      <div className="pointer-events-none relative">
+        <div className="from-background pointer-events-none absolute inset-x-0 -top-8 h-8 bg-gradient-to-t to-transparent" />
+        <div className="pointer-events-auto mx-auto w-full max-w-3xl space-y-2 p-3 pb-4 sm:px-6">
           {live.phase === 'detached' && (
             <Alert>
               <AlertDescription>

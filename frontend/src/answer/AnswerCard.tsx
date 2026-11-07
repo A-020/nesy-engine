@@ -6,15 +6,20 @@
  *   sources    cited sources (numbered) and the other sources the engine used
  *   tabs       Findings | Verdict | Topic (by intent), Parameters, Audit trail
  *
+ * Task 4.19a: a soft rounded card with a brand mark, and the action row under the summary
+ * (ActionBar: feedback, double-check, copy, listen, download).
+ *
  * The text is a summary. The structured sections come from the engine result,
  * so a mitigation, rule or CVE is never read out of model wording.
  */
-import { Info, TriangleAlert } from 'lucide-react'
-import { Suspense, lazy, useId } from 'react'
+import { Info, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { Suspense, lazy, useId, useState } from 'react'
 
 import type { AnswerView } from '@/api'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ActionBar } from './ActionBar'
+import type { Saved } from './ActionBar'
 import { Audit } from './Audit'
 import { Findings, LevelBadge } from './Findings'
 import { INTENT_LABEL, seconds, writtenBy } from './format'
@@ -22,18 +27,21 @@ import { HighlightProvider } from './highlight'
 import { Lookup } from './Lookup'
 import { ContextChips, Parameters } from './Parameters'
 import { Sources } from './Sources'
-import { Summary } from './Summary'
+import { CheckLegend, Summary } from './Summary'
 import { Verdict } from './Verdict'
 
 // Task 4.17: the graph and D3 load only when the tab is opened (a separate file).
 const AttackGraph = lazy(() => import('@/graph/AttackGraph'))
 
-export function AnswerCard({ view, animate = false, onRevealed }: {
+export function AnswerCard({ view, animate = false, onRevealed, saved }: {
   view: AnswerView
   animate?: boolean
   onRevealed?: () => void
+  /** The saved message, for thumbs up and down (Task 4.19a). */
+  saved?: Saved
 }) {
   const uid = useId().replace(/:/g, '')
+  const [checking, setChecking] = useState(false)
   const anchor = (n: number) => `${uid}-source-${n}`
 
   if (view.status !== 'ok' || !view.answer) {
@@ -55,8 +63,11 @@ export function AnswerCard({ view, animate = false, onRevealed }: {
 
   return (
     <HighlightProvider>
-      <article className="bg-card space-y-4 rounded-xl border p-4" aria-label={`${view.intent ? INTENT_LABEL[view.intent] : 'Answer'}`}>
+      <article className="bg-card/90 space-y-4 rounded-3xl border p-5 shadow-sm backdrop-blur sm:p-6" aria-label={`${view.intent ? INTENT_LABEL[view.intent] : 'Answer'}`}>
         <header className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span aria-hidden className="ring-brand flex size-7 shrink-0 items-center justify-center rounded-full border-2">
+            <ShieldCheck className="text-primary size-3.5" />
+          </span>
           <span className="font-semibold">{view.intent ? INTENT_LABEL[view.intent] : 'Answer'}</span>
           {view.severity?.level && (
             <span className="flex items-center gap-1">
@@ -81,7 +92,10 @@ export function AnswerCard({ view, animate = false, onRevealed }: {
         )}
 
         <Summary sentences={view.answer.sentences} sources={view.sources} anchor={anchor}
-                 animate={animate} onRevealed={onRevealed} />
+                 animate={animate} onRevealed={onRevealed} checking={checking} />
+        {checking && <CheckLegend sentences={view.answer.sentences} />}
+
+        <ActionBar view={view} saved={saved} checking={checking} onToggleCheck={() => setChecking((c) => !c)} />
 
         <Sources sources={view.sources} anchor={anchor} />
 

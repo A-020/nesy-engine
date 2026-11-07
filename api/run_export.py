@@ -45,7 +45,7 @@ COLUMNS = (
     + list(METRICS)
     + [f"{t}_ms" for t in TIMINGS]
     + [f"v_{v}" for v in VERSIONS]
-    + ["sources", "cited_sources", "message"])
+    + ["sources", "cited_sources", "message", "feedback"])
 
 LIST_SEP = "; "
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -125,6 +125,9 @@ def summarise(run: Run) -> Dict[str, Any]:
     row.update({f"v_{v}": versions.get(v) for v in VERSIONS})
     row.update({"sources": len(sources), "cited_sources": sum(1 for s in sources if s["cited"]),
                 "message": r.get("message")})
+    # Task 4.19a: the user's thumbs up or down ("up" | "down"), None when not rated.
+    fb = getattr(run, "feedback", None)
+    row["feedback"] = fb.rating if fb is not None else None
     return row
 
 

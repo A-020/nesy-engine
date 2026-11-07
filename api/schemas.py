@@ -137,6 +137,19 @@ class MessageOut(BaseModel):
     # Assistant answers: the compact answer view (api/answer_view.py). None for user
     # messages and failed answers. Filled by the routes, not read from the database.
     view: Optional[Dict[str, Any]] = None
+    # Task 4.19a: the user's rating of this answer ("up" | "down"), filled by the routes.
+    feedback: Optional[str] = None
+
+
+class FeedbackIn(BaseModel):
+    """Task 4.19a: rate one answer. null removes the rating."""
+    model_config = ConfigDict(extra="forbid")
+
+    rating: Optional[Literal["up", "down"]]
+
+
+class FeedbackOut(BaseModel):
+    rating: Optional[Literal["up", "down"]] = None
 
 
 class ConversationDetail(ConversationOut):

@@ -1,5 +1,9 @@
-/** Task 4.13: the account menu at the bottom of the sidebar: theme, export (admin), sign out. */
+/**
+ * Task 4.13: the account menu at the bottom of the sidebar: theme, admin page, sign out.
+ * Task 4.19a: the same menu also opens from a round avatar in the header (top right).
+ */
 import { ChevronsUpDown, LogOut, Monitor, Moon, ShieldCheck, Sun } from 'lucide-react'
+import type * as React from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import { useLogout, useMe } from '@/auth/hooks'
@@ -16,6 +20,38 @@ const THEME_ICON = { light: Sun, dark: Moon, system: Monitor } as const
 
 export function UserMenu() {
   const me = useMe().data
+  if (!me) return null
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            {/* The visible name and email ARE the accessible name (WCAG 2.5.3, Label in Name),
+                so voice control users can say what they see; "account menu" is added for context. */}
+            <SidebarMenuButton size="lg">
+              <span aria-hidden className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+                {initials(me.display_name)}
+              </span>
+              <span className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-medium">{me.display_name}</span>{' '}
+                <span className="text-muted-foreground truncate text-xs">{me.email}</span>
+                <span className="sr-only">, account menu</span>
+              </span>
+              <ChevronsUpDown className="ml-auto" aria-hidden />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <AccountMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56" />
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
+
+
+/** The menu itself, shared by the sidebar footer and the header avatar. */
+function AccountMenuContent(props: React.ComponentProps<typeof DropdownMenuContent>) {
+  const me = useMe().data
   const logout = useLogout()
   const navigate = useNavigate()
   const { theme, setTheme } = useTheme()
@@ -30,25 +66,7 @@ export function UserMenu() {
   }
 
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu modal={false}>
-          <DropdownMenuTrigger asChild>
-            {/* The visible name and email ARE the accessible name (WCAG 2.5.3, Label in Name),
-                so voice control users can say what they see; "account menu" is added for context. */}
-            <SidebarMenuButton size="lg">
-              <span aria-hidden className="bg-sidebar-primary text-sidebar-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold">
-                {initials(me.display_name)}
-              </span>
-              <span className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{me.display_name}</span>{' '}
-                <span className="text-muted-foreground truncate text-xs">{me.email}</span>
-                <span className="sr-only">, account menu</span>
-              </span>
-              <ChevronsUpDown className="ml-auto" aria-hidden />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56">
+    <DropdownMenuContent {...props}>
             <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
               {me.role === 'admin' ? 'Administrator' : 'User'}
             </DropdownMenuLabel>
@@ -77,8 +95,22 @@ export function UserMenu() {
               <LogOut aria-hidden /> Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+  )
+}
+
+/** Task 4.19a: the round avatar in the header, as in chatbot interfaces. */
+export function HeaderAvatar() {
+  const me = useMe().data
+  if (!me) return null
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <button type="button" aria-label={`Account menu for ${me.display_name}`}
+                className="ring-brand border-2 focus-visible:ring-ring/50 flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold outline-none focus-visible:ring-[3px]">
+          <span aria-hidden>{initials(me.display_name)}</span>
+        </button>
+      </DropdownMenuTrigger>
+      <AccountMenuContent side="bottom" align="end" className="min-w-56" />
+    </DropdownMenu>
   )
 }

@@ -15,14 +15,14 @@ import type { Part } from './labels'
 const runs = (n: number) => `${n} run${n === 1 ? '' : 's'}`
 const pct = (v: number, total: number) => (total ? `${Math.round((v / total) * 100)}%` : '0%')
 
-export function Breakdown({ title, parts }: { title: string; parts: Part[] }) {
+export function Breakdown({ title, parts, empty = 'No runs yet.' }: { title: string; parts: Part[]; empty?: string }) {
   const total = parts.reduce((s, p) => s + p.value, 0)
   const max = Math.max(1, ...parts.map((p) => p.value))
   return (
     <section aria-label={title} className="space-y-2">
       <h3 className="text-sm font-medium">{title}</h3>
       {parts.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No runs yet.</p>
+        <p className="text-muted-foreground text-sm">{empty}</p>
       ) : (
         <ul className="space-y-1.5">
           {parts.map((p) => (

@@ -33,6 +33,17 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   const skip = page.getByRole('button', { name: 'Show the whole answer' })
   if (await skip.isVisible()) await skip.click()
   await audit(page, info, 'answer-findings')
+
+  // Task 4.19a: the action row: double-check view and a saved thumbs up (real API)
+  await card.getByRole('button', { name: /^Double-check/ }).click()
+  await expect(card.getByRole('list', { name: 'How the sentences were checked' })).toBeVisible()
+  await page.waitForTimeout(400)          // the sentence colours fade in (150 ms): audit the final colours
+  await audit(page, info, 'answer-double-check')
+  await card.getByRole('button', { name: /^Double-check/ }).click()
+  await card.getByRole('button', { name: 'Good answer' }).click()
+  await expect(card.getByRole('button', { name: 'Good answer' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Your feedback is saved with this answer.')).toBeVisible()
+  await audit(page, info, 'answer-feedback')
   for (const [tab, name] of [['Attack graph', 'answer-graph'], ['Parameters', 'answer-parameters'],
                              ['Audit trail', 'answer-audit']] as const) {
     await card.getByRole('tab', { name: tab }).click()
@@ -49,6 +60,12 @@ test('signed in: chat, answer card, menus and admin', async ({ page, request, is
   await page.getByRole('button', { name: /^Model: / }).click()
   await expect(page.getByRole('menu')).toBeVisible()
   await audit(page, info, 'model-menu')
+  await page.keyboard.press('Escape')
+
+  // Task 4.19a: the account avatar in the header
+  await page.getByRole('button', { name: /^Account menu for / }).click()
+  await expect(page.getByRole('menuitem', { name: 'Sign out' })).toBeVisible()
+  await audit(page, info, 'header-avatar-menu')
   await page.keyboard.press('Escape')
 
   // the sidebar: a drawer on phones

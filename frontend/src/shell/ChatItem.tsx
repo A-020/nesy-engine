@@ -27,7 +27,7 @@ export function ChatItem({ chat, active, onAction }: {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={active} tooltip={chat.title}>
+      <SidebarMenuButton asChild isActive={active} tooltip={chat.title} className="rounded-full">
         <NavLink to={`/chat/${encodeURIComponent(chat.id)}`} aria-current={active ? 'page' : undefined}
                  onClick={() => isMobile && setOpenMobile(false)}>
           {chat.pinned && <Pin aria-label="Pinned" className="shrink-0" />}

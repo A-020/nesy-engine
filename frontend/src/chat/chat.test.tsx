@@ -37,7 +37,9 @@ describe('a new chat', () => {
                                        model: 'echo-fixture' })
     // the sidebar shows the new chat under its new title
     expect(await screen.findByRole('link', { name: 'My login page has no rate limiting' })).toBeInTheDocument()
-  })
+    // Task 4.19a: about 1 s alone, but 4 to 5 s when every test file runs at once (measured
+    // before and after 4.19a), so the default 5 s limit failed now and then.
+  }, 15_000)
 
   it('an example question goes into the message box', async () => {
     const { user: u } = renderApp('/')

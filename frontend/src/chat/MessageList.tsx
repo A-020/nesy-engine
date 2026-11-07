@@ -3,8 +3,10 @@
  * an answer card (Task 4.15). While an answer is being made, the live stage
  * from the server is shown ("Reasoning over the knowledge base"), with the
  * time so far. The list follows new content unless the user scrolled up.
+ *
+ * Task 4.19a: the stage is shown with a rotating gradient orb and a soft light sweep
+ * (still for users who ask for reduced motion). User messages are soft rounded bubbles.
  */
-import { LoaderCircle } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import type { Message } from '@/api'
@@ -16,7 +18,7 @@ import type { Live } from './session'
 function UserBubble({ text, pending = false }: { text: string; pending?: boolean }) {
   return (
     <div className="flex justify-end">
-      <p className="bg-primary text-primary-foreground max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2 whitespace-pre-wrap">
+      <p className="bg-secondary text-secondary-foreground max-w-[85%] rounded-3xl rounded-tr-md px-5 py-3 whitespace-pre-wrap">
         {text}
         {pending && <span className="sr-only"> (sending)</span>}
       </p>
@@ -38,9 +40,9 @@ function LiveStage({ live }: { live: Live }) {
   const elapsed = useElapsed(live.startedAt)
   const label = live.stage?.label ?? 'Sending your message'
   return (
-    <div role="status" aria-live="polite" className="text-muted-foreground flex items-center gap-2 text-sm">
-      <LoaderCircle aria-hidden className="size-4 animate-spin" />
-      <span>{label}...</span>
+    <div role="status" aria-live="polite" className="text-muted-foreground flex items-center gap-3 text-sm">
+      <span aria-hidden className="thinking-orb isolate size-6 shrink-0" />
+      <span className="thinking-glow rounded-full px-2 py-1">{label}...</span>
       {elapsed >= 3 && <span aria-hidden className="tabular-nums">{elapsed} s</span>}
     </div>
   )
@@ -57,7 +59,8 @@ function Assistant({ message, chatId, live }: { message: Message; chatId: string
   }
   return (
     <AnswerCard view={message.view} animate={live.reveal === message.id}
-                onRevealed={() => revealed(chatId)} />
+                onRevealed={() => revealed(chatId)}
+                saved={{ chatId, messageId: message.id, feedback: message.feedback }} />
   )
 }
 

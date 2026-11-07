@@ -96,6 +96,7 @@ def with_views(chat: Conversation) -> ConversationDetail:
         run = runs.get(msg.id)
         if msg.role == "assistant" and run is not None:
             msg.view = build_view(run.response, run.id)
+            msg.feedback = run.feedback.rating if run.feedback is not None else None
     return detail
 
 

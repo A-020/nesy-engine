@@ -3,11 +3,12 @@
  * Task 4.17: the attack graph, from REAL engine graphs (the backend fixtures
  * made by the real NeSyService: forward, backward and lookup).
  */
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import type { Graph } from '@/api'
+import { renderWithProviders as render } from '@/test/render-app'
 import { AnswerCard } from '@/answer/AnswerCard'
 import { HighlightProvider } from '@/answer/highlight'
 import { ANSWERS } from '@/test/fake-backend'

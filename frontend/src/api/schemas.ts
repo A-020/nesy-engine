@@ -361,8 +361,13 @@ export const Message = z.object({
   run_id: nstr,
   created_at: str,
   view: AnswerView.nullable(), // assistant answers only
+  feedback: z.enum(['up', 'down']).nullable(), // Task 4.19a: the user's thumbs up or down
 })
 export type Message = z.infer<typeof Message>
+export type Rating = 'up' | 'down'
+
+// Task 4.19a: PUT .../messages/{id}/feedback
+export const FeedbackReply = z.object({ rating: z.enum(['up', 'down']).nullable() })
 
 export const Conversation = z.object({
   id: str,
@@ -436,6 +441,7 @@ export const Stats = z.object({
   by_status: Counts,
   by_model: Counts,
   by_source: Counts, // who wrote the wording: model, fallback (engine sentences)
+  by_feedback: Counts, // Task 4.19a: thumbs up and down ("up", "down")
   latency_ms: z.object({ mean: num.nullable(), median: num.nullable(), p90: num.nullable() }),
   checker: z.object({
     answers: num,

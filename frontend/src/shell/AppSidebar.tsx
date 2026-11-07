@@ -57,13 +57,16 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg">
               <Link to="/" onClick={() => isMobile && setOpenMobile(false)}>
-                <ShieldCheck aria-hidden className="size-5!" />
+                <span aria-hidden className="ring-brand flex size-8 border-2 shrink-0 items-center justify-center rounded-full">
+                  <ShieldCheck className="text-primary size-4!" />
+                </span>
                 <span className="font-semibold">NeSy Security Assistant</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <Button asChild variant="outline" className="justify-start">
+        {/* Task 4.19a: a pill-shaped New chat button */}
+        <Button asChild variant="secondary" className="h-10 w-fit justify-start rounded-full px-4 shadow-sm">
           <Link to="/" onClick={() => isMobile && setOpenMobile(false)}>
             <SquarePen aria-hidden /> New chat
           </Link>
@@ -79,7 +82,7 @@ export function AppSidebar() {
             maxLength={SEARCH_MAX}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && setSearch('')}
-            className="pr-8 pl-8"
+            className="h-9 rounded-full pr-8 pl-8"
           />
           {search && (
             <button type="button" aria-label="Clear search" onClick={() => { setSearch(''); searchRef.current?.focus() }}

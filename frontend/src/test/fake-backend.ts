@@ -83,7 +83,7 @@ const now = () => new Date().toISOString()
 export function userMessage(content: string): Message {
   counter += 1
   return { id: `u${counter}`, role: 'user', content, mode: null, status: null, run_id: null,
-           created_at: now(), view: null }
+           created_at: now(), view: null, feedback: null }
 }
 
 export function assistantMessage(intent: keyof typeof ANSWERS = 'assess'): Message {
@@ -183,6 +183,18 @@ export function installFakeBackend(init: Partial<FakeBackend> = {}): FakeBackend
       }
     }
     if (method === 'GET' && path === '/api/health') return json(fake.health)
+
+    // Task 4.19a: thumbs up or down, with the server's rules (api/routers/messages.py).
+    const rated = /^\/api\/conversations\/([^/]+)\/messages\/([^/]+)\/feedback$/.exec(path)
+    if (method === 'PUT' && rated) {
+      const c = fake.chats.find((x) => x.id === decodeURIComponent(rated[1]!))
+      const msg = c?.messages?.find((x) => x.id === decodeURIComponent(rated[2]!))
+      if (!msg) return apiError(404, 'not_found', 'Message not found.')
+      if (msg.role !== 'assistant') return apiError(409, 'conflict', 'Only an answer can be rated.')
+      const rating = (body?.rating ?? null) as Message['feedback']
+      msg.feedback = rating
+      return json({ rating })
+    }
 
     const m = /^\/api\/conversations\/([^/]+)(\/(messages|context))?$/.exec(path)
     const chatId = m?.[1]

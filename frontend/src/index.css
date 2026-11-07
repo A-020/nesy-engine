@@ -49,77 +49,92 @@
 }
 
 :root {
-    /* Task 4.18: chart bars (dataviz reference series 1, validated on light surfaces) */
+    /* Task 4.19a: cybersecurity theme. Cool off-white surfaces, cyan as the main colour and a
+       cyan, teal, blue and indigo gradient for brand accents. Every text colour below was
+       checked at WCAG AA (4.5:1) on every surface it is used on. */
     --viz-1: #2a78d6;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    /* Task 4.19: 0.556 measured 4.34:1 on --accent (0.97), below WCAG AA 4.5:1; 0.53 gives 4.84:1 */
-    --muted-foreground: oklch(0.53 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --brand-1: #0891b2;
+    --brand-2: #0d9488;
+    --brand-3: #2563eb;
+    --brand-4: #4f46e5;
+    --glow-1: rgb(8 145 178 / 0.16);
+    --glow-2: rgb(37 99 235 / 0.10);
+    --glow-3: rgb(13 148 136 / 0.10);
+    --background: #f7f9fb;
+    --foreground: #0d1b24;
+    --card: #ffffff;
+    --card-foreground: #0d1b24;
+    --popover: #ffffff;
+    --popover-foreground: #0d1b24;
+    --primary: #0d6680;
+    --primary-foreground: #ffffff;
+    --secondary: #e9eff3;
+    --secondary-foreground: #0d1b24;
+    --muted: #eef3f6;
+    --muted-foreground: #4a5a66;
+    --accent: #e3ecf1;
+    --accent-foreground: #0d1b24;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: #dbe3e9;
+    --input: #cfd9e0;
+    --ring: #0891b2;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --radius: 0.75rem;
+    --sidebar: #eef3f6;
+    --sidebar-foreground: #0d1b24;
+    --sidebar-primary: #0d6680;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #dde7ed;
+    --sidebar-accent-foreground: #0d1b24;
+    --sidebar-border: #dbe3e9;
+    --sidebar-ring: #0891b2;
 }
 
 .dark {
-    /* the dark step of the same hue, validated on dark surfaces (not an automatic flip) */
+    /* deep blue charcoal (the cyber version of a #131314 dark theme), glowing cyan accents */
     --viz-1: #3987e5;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --brand-1: #22d3ee;
+    --brand-2: #2dd4bf;
+    --brand-3: #60a5fa;
+    --brand-4: #818cf8;
+    --glow-1: rgb(34 211 238 / 0.13);
+    --glow-2: rgb(96 165 250 / 0.09);
+    --glow-3: rgb(45 212 191 / 0.08);
+    --background: #0e1418;
+    --foreground: #e6edf1;
+    --card: #161e24;
+    --card-foreground: #e6edf1;
+    --popover: #19222a;
+    --popover-foreground: #e6edf1;
+    --primary: #22d3ee;
+    --primary-foreground: #06222b;
+    --secondary: #1e2a32;
+    --secondary-foreground: #e6edf1;
+    --muted: #1b252c;
+    --muted-foreground: #9aabb6;
+    --accent: #22303a;
+    --accent-foreground: #e6edf1;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --border: rgb(255 255 255 / 0.09);
+    --input: rgb(255 255 255 / 0.14);
+    --ring: #22d3ee;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar: #11191e;
+    --sidebar-foreground: #e6edf1;
+    --sidebar-primary: #22d3ee;
+    --sidebar-primary-foreground: #06222b;
+    --sidebar-accent: #1f2b33;
+    --sidebar-accent-foreground: #e6edf1;
+    --sidebar-border: rgb(255 255 255 / 0.07);
+    --sidebar-ring: #22d3ee;
 }
 
 @layer base {
@@ -144,4 +159,70 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ------------------------------------------------------------------ Task 4.19a visual language */
+
+/* Soft ambient glow behind the conversation (decoration only, never behind text contrast:
+   the glows are under 16% opacity, and text sits on cards or the plain background). */
+.ambient {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60rem 28rem at 15% -10%, var(--glow-1), transparent 70%),
+    radial-gradient(50rem 26rem at 95% 0%, var(--glow-2), transparent 70%),
+    radial-gradient(40rem 30rem at 50% 110%, var(--glow-3), transparent 70%);
+}
+
+/* Gradient text for the greeting. The solid colour is the fallback and the contrast reference. */
+@utility text-brand {
+  color: var(--primary);
+  background-image: linear-gradient(90deg, var(--brand-1), var(--brand-2) 35%, var(--brand-3) 70%, var(--brand-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* A thin gradient ring (the floating message box when focused, the brand mark, the avatar).
+   Pair it with a border width class (border, border-2). */
+@utility ring-brand {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(120deg, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-4)) border-box;
+  border-color: transparent;
+}
+
+/* The "thinking" orb while the engine works: a rotating conic gradient with a soft glow.
+   Reduced motion stops it (the global rule above), so it becomes a still gradient. */
+.thinking-orb {
+  position: relative;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-4), var(--brand-1));
+  animation: orb-spin 2.4s linear infinite;
+}
+.thinking-orb::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(10px);
+  opacity: 0.55;
+  z-index: -1;
+}
+.thinking-glow {
+  background-image: linear-gradient(90deg, transparent, var(--glow-1), var(--glow-2), transparent);
+  background-size: 200% 100%;
+  animation: glow-sweep 2.8s ease-in-out infinite;
+}
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes glow-sweep { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+/* Task 4.19a: the notice library's light "rich" colours were below WCAG AA (success text
+   4.25:1 on its pale green). Darker text on the same pale backgrounds: green-800 6.8:1,
+   red-700 5.9:1, blue-700 6.3:1, amber-800 6.9:1 (computed). The dark theme already passed. */
+html [data-sonner-toaster][data-sonner-theme='light'] {
+  --success-text: #166534;
+  --error-text: #b91c1c;
+  --info-text: #1d4ed8;
+  --warning-text: #92400e;
 }

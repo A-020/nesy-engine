@@ -94,6 +94,7 @@ class Stats(BaseModel):
     by_status: Dict[str, int]
     by_model: Dict[str, int]
     by_source: Dict[str, int]
+    by_feedback: Dict[str, int]                 # Task 4.19a: thumbs up and down
     latency_ms: Latency
     checker: CheckerStats
     users: UserCounts

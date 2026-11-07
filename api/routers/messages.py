@@ -14,6 +14,10 @@ The reply is a Server-Sent Events (SSE) stream. Each event is one line
               graph. The full AskResponse is NOT sent; it stays in `runs`.
     error     {"detail": "...", "code": "answer_failed"}   (the assistant message is still saved)
 
+    PUT /api/conversations/{id}/messages/{message_id}/feedback   {"rating": "up" | "down" | null}
+              Task 4.19a: thumbs up or down on one answer. Stored per run (table feedback),
+              so the rating stays with the evaluation record. null removes it.
+
 A comment line (": ping") is sent every PING_S seconds while the model works,
 so proxies and browsers do not close a quiet connection.
 
@@ -47,9 +51,9 @@ from api.db import Database, get_db
 from api.deps import get_current_user, get_pool, get_service, settings_dep
 from api.model_pool import local_models
 from api.ollama_models import OllamaUnavailable
-from api.models import Conversation, Message, Run, User, utcnow
+from api.models import Conversation, Feedback, Message, Run, User, utcnow
 from api.routers.conversations import DEFAULT_TITLE, get_owned_conversation
-from api.schemas import MessageOut, SendMessage
+from api.schemas import FeedbackIn, FeedbackOut, MessageOut, SendMessage
 from api.quota import llm_quota
 from api.answer_view import build_view
 from api.stages import run_with_stages
@@ -271,3 +275,29 @@ def _resolve(future: "asyncio.Future", result, exc) -> None:
         future.set_exception(exc)
     else:
         future.set_result(result)
+
+
+# ---------------------------------------------------------------- feedback (Task 4.19a)
+
+@router.put("/{conversation_id}/messages/{message_id}/feedback", response_model=FeedbackOut)
+def rate_answer(conversation_id: str, message_id: str, body: FeedbackIn,
+                user: User = Depends(get_current_user),
+                db: Session = Depends(get_db)) -> FeedbackOut:
+    """Thumbs up or down on one answer. Another user's chat or message answers 404.
+    A message without a run (the user's own message, or a failed answer) answers 409."""
+    get_owned_conversation(conversation_id, user, db)
+    msg = db.get(Message, message_id)
+    if msg is None or msg.conversation_id != conversation_id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Message not found.")
+    if msg.role != "assistant" or msg.run_id is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Only an answer can be rated.")
+    fb = db.get(Feedback, msg.run_id)
+    if body.rating is None:
+        if fb is not None:
+            db.delete(fb)
+    elif fb is None:
+        db.add(Feedback(run_id=msg.run_id, user_id=user.id, rating=body.rating))
+    else:
+        fb.rating = body.rating
+    db.commit()
+    return FeedbackOut(rating=body.rating)

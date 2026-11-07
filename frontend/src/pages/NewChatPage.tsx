@@ -55,12 +55,14 @@ export function NewChatPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <section className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center gap-6 overflow-y-auto p-6">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-semibold">
-            {me ? `Hello, ${me.display_name.split(' ')[0]}.` : 'Hello.'} What would you like to check?
+      <section className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col justify-center gap-8 overflow-y-auto p-6">
+        {/* Task 4.19a: a large gradient greeting, as in chatbot interfaces */}
+        <div className="space-y-3">
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            <span className="text-brand">{me ? `Hello, ${me.display_name.split(' ')[0]}.` : 'Hello.'}</span>{' '}
+            <span className="text-muted-foreground block pt-1 text-2xl font-medium sm:text-3xl">What would you like to check?</span>
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground max-w-xl">
             Describe your web application&rsquo;s weaknesses or ask about an OWASP category, CWE or
             MITRE ATT&amp;CK technique. Every finding comes from the knowledge base and its rules.
           </p>
@@ -69,7 +71,7 @@ export function NewChatPage() {
           {EXAMPLES.map((e) => (
             <li key={e.kind}>
               <button type="button" onClick={() => pickExample(e.text)}
-                      className="bg-card hover:bg-accent focus-visible:ring-ring/50 h-full w-full rounded-lg border p-4 text-left text-sm outline-none focus-visible:ring-[3px]">
+                      className="bg-card/80 hover:bg-accent focus-visible:ring-ring/50 h-full w-full rounded-2xl border p-4 text-left text-sm shadow-sm backdrop-blur transition-colors outline-none focus-visible:ring-[3px]">
                 <span className="text-muted-foreground mb-1 block text-xs font-medium tracking-wide uppercase">{e.kind}<span className="sr-only">: </span></span>
                 <span>{e.text}</span>
                 <span className="sr-only"> (put this example in the message box)</span>
@@ -78,7 +80,7 @@ export function NewChatPage() {
           ))}
         </ul>
       </section>
-      <div className="mx-auto w-full max-w-2xl space-y-2 p-3 sm:px-6 sm:pb-6">
+      <div className="mx-auto w-full max-w-3xl space-y-2 p-3 sm:px-6 sm:pb-6">
         {error && (
           <Alert variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>
         )}

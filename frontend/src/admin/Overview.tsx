@@ -20,7 +20,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { quotaText } from '@/models/choice'
 import { useModels } from '@/models/use-model'
 import { Breakdown } from './Breakdown'
-import { MODE_LABEL, SOURCE_LABEL, STATUS_LABEL, intentLabel, labelOf, ms, rank } from './labels'
+import { FEEDBACK_LABEL, MODE_LABEL, SOURCE_LABEL, STATUS_LABEL, intentLabel, labelOf, ms, rank } from './labels'
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -124,6 +124,7 @@ function Statistics() {
     { title: 'By model', parts: rank(s.by_model) },
     { title: 'By mode', parts: rank(s.by_mode, labelOf(MODE_LABEL)) },
     { title: 'Who wrote the wording', parts: rank(s.by_source, labelOf(SOURCE_LABEL)) },
+    { title: 'User feedback (rated answers)', parts: rank(s.by_feedback, labelOf(FEEDBACK_LABEL)), empty: 'No answer rated yet.' },
   ] : []
 
   return (
@@ -159,7 +160,7 @@ function Statistics() {
                   sub={`${s.checker.repaired_answers} answer${s.checker.repaired_answers === 1 ? '' : 's'} repaired by the engine`} />
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {breakdowns.map((b) => <Breakdown key={b.title} title={b.title} parts={b.parts} />)}
+            {breakdowns.map((b) => <Breakdown key={b.title} title={b.title} parts={b.parts} empty={'empty' in b ? b.empty : undefined} />)}
           </div>
           <details className="text-sm">
             <summary className="text-muted-foreground cursor-pointer">Show the numbers as a table</summary>

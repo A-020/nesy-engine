@@ -13,10 +13,12 @@ import { ApiError, BAD_RESPONSE_TEXT } from './errors'
 import { buildUrl, errorFrom, parseOrThrow, request, requestEmpty, send } from './http'
 import {
   AdminUser, AdminUserPage, Conversation, ConversationDetail, ConversationPage, DoneEvent, ErrorEvent,
+  FeedbackReply,
   Health, MessageEvent, Models, StageEvent, Stats, User,
 } from './schemas'
 import type {
-  AdminUserUpdateBody, ConversationUpdateBody, ExportParams, ListParams, LoginBody, Mode, RegisterBody,
+  AdminUserUpdateBody, ConversationUpdateBody, ExportParams, ListParams, LoginBody, Mode, Rating,
+  RegisterBody,
 } from './schemas'
 import { readEvents } from './sse'
 
@@ -118,6 +120,10 @@ export const api = {
   },
   messages: {
     send: sendMessage,
+    /** Task 4.19a: thumbs up or down on an answer; null removes the rating. */
+    rate: (chatId: string, messageId: string, rating: Rating | null) =>
+      request('PUT', `${chat(chatId)}/messages/${encodeURIComponent(messageId)}/feedback`,
+              FeedbackReply, { body: { rating } }),
   },
   models: {
     list: (signal?: AbortSignal) => request('GET', '/models', Models, { signal }),
