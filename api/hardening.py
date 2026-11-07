@@ -14,12 +14,14 @@
                      this also stops a sibling site on the same domain (defence in depth).
                      Requests without Origin (curl, tests, same-origin GETs) are not affected.
 
-The Host header is checked by Starlette's TrustedHostMiddleware (ALLOWED_HOSTS), added in
-api/main.py. Starlette 0.49 (the newest that FastAPI accepts on Python 3.9) does not validate
-the Host header itself (PYSEC-2026-161).
+    HostCheck        the Host header must be in ALLOWED_HOSTS; in development (ALLOW_LAN) also a
+                     private network address, so a phone on the same network can open the app
+                     through the Vite dev server. Starlette 0.49 (the newest that FastAPI accepts
+                     on Python 3.9) does not validate the Host header itself (PYSEC-2026-161).
 
 Error bodies use the one format of api/errors.py: {detail, code, request_id}.
 """
+import ipaddress
 import json
 import re
 from typing import Iterable, List, Optional, Tuple
@@ -152,4 +154,39 @@ class OriginCheck:
                 own = f"{scope.get('scheme', 'http')}://{host}"
                 if origin.rstrip("/") not in self.allowed and origin.rstrip("/") != own:
                     return await _send_error(send, 403, "Cross-site request refused.")
+        await self.app(scope, receive, send)
+
+
+def host_name(host: str) -> str:
+    """"192.168.1.5:5173" -> "192.168.1.5", "[::1]:8000" -> "::1", "example.org" -> "example.org"."""
+    if host.startswith("["):
+        return host[1:].split("]", 1)[0]
+    return host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+
+
+def is_private_address(name: str) -> bool:
+    """A private IPv4 or IPv6 address (not a name: "nesy.local" or "evil.example" never pass)."""
+    try:
+        ip = ipaddress.ip_address(name)
+    except ValueError:
+        return False
+    return ip.is_private and not ip.is_unspecified
+
+
+class HostCheck:
+    """Replaces Starlette's TrustedHostMiddleware (same 400 for an unknown host), adding the
+    development-only private network rule."""
+
+    def __init__(self, app, allowed: List[str], allow_lan: bool = False):
+        self.app = app
+        self.allowed = {h.lower() for h in allowed}
+        self.allow_lan = allow_lan
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket"):
+            name = host_name((_header(scope, b"host") or "").lower())
+            if name not in self.allowed and not (self.allow_lan and is_private_address(name)):
+                if scope["type"] == "http":
+                    return await _send_error(send, 400, "Invalid host header.")
+                return
         await self.app(scope, receive, send)

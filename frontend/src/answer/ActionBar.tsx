@@ -20,7 +20,7 @@ import { api, isApiError, queryKeys } from '@/api'
 import type { AnswerView, ConversationDetail, Rating } from '@/api'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { answerText, copyText, fileName, markdown } from './actions'
+import { answerText, copyText, fileName, markdown, writeClipboard } from './actions'
 
 export interface Saved { chatId: string; messageId: string; feedback: Rating | null }
 
@@ -123,7 +123,7 @@ export function ActionBar({ view, saved, checking, onToggleCheck }: {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(copyText(view))
+      await writeClipboard(copyText(view))
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {

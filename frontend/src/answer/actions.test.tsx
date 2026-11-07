@@ -90,6 +90,22 @@ describe('the action row', () => {
     expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument()
   })
 
+  it('over plain http from a phone (no clipboard API), copy uses the older copy command', async () => {
+    Object.defineProperty(window, 'isSecureContext', { value: false, configurable: true })
+    const exec = vi.fn(() => true)
+    Object.defineProperty(document, 'execCommand', { value: exec, configurable: true })
+    try {
+      const v = view('assess')
+      renderWithProviders(<AnswerCard view={v} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Copy the answer' }))
+      expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument()
+      expect(exec).toHaveBeenCalledWith('copy')
+      expect(document.querySelector('textarea[readonly]')).toBeNull()            // removed afterwards
+    } finally {
+      Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
+    }
+  })
+
   it('download saves a Markdown file', () => {
     const created = vi.fn((blob: Blob) => (blob.size > 0 ? "blob:answer" : "blob:empty"))
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: created, revokeObjectURL: vi.fn() }))
@@ -190,6 +206,18 @@ describe('voice input', () => {
     renderApp('/')
     await screen.findByRole('textbox', { name: 'Message' })
     expect(screen.queryByRole('button', { name: 'Voice input' })).not.toBeInTheDocument()
+  })
+
+  it('is not offered on an insecure page (a phone over http), where the microphone is blocked', async () => {
+    vi.stubGlobal('webkitSpeechRecognition', class {})
+    Object.defineProperty(window, 'isSecureContext', { value: false, configurable: true })
+    try {
+      renderApp('/')
+      await screen.findByRole('textbox', { name: 'Message' })
+      expect(screen.queryByRole('button', { name: 'Voice input' })).not.toBeInTheDocument()
+    } finally {
+      Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
+    }
   })
 
   it('fills the message box with what was said, and never sends by itself', async () => {

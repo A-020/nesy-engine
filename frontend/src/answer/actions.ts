@@ -75,3 +75,23 @@ export function fileName(view: AnswerView, at = new Date()): string {
   const day = at.toISOString().slice(0, 10)
   return `nesy-${view.intent ?? 'answer'}-${day}.md`
 }
+
+/** The clipboard API needs a secure page (https or localhost). Opened from a phone over
+ *  http://<PC address> it is missing, so the older copy command is used instead. */
+export async function writeClipboard(text: string): Promise<void> {
+  if (window.isSecureContext !== false && navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text)
+  }
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  try {
+    if (!document.execCommand('copy')) throw new Error('copy refused')
+  } finally {
+    area.remove()
+  }
+}

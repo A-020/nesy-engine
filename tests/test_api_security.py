@@ -285,3 +285,54 @@ def test_a_message_without_a_mode_cannot_reach_gemini(client):
         assert r.status_code == 403
     finally:
         del service.router
+
+
+# ---------------------------------------------------------------- phone on the same network
+
+def lan_client(tmp_path, monkeypatch, **overrides):
+    for name in ("ALLOWED_HOSTS", "ALLOW_LAN", "CORS_ORIGINS", "ENVIRONMENT", "COOKIE_SECURE"):
+        monkeypatch.delenv(name, raising=False)
+    s = Settings(_env_file=None, service_backend="mock", jwt_secret="t" * 32,
+                 database_url=f"sqlite:///{tmp_path / 'lan.db'}", **overrides)
+    return TestClient(create_app(s))
+
+
+@pytest.mark.parametrize("host, ok", [
+    ("172.20.87.47:5173", True),          # the PC on Wi-Fi (as seen through the Vite proxy)
+    ("192.168.137.1:5173", True),         # the PC's own hotspot
+    ("10.0.0.5", True),
+    ("127.0.0.1:8000", True),
+    ("8.8.8.8", False),                   # a public address
+    ("evil.example", False),              # a name, never by the LAN rule
+    ("172.32.0.1", False),                # outside 172.16.0.0/12
+    ("0.0.0.0", False),
+])
+def test_development_accepts_this_pcs_network_addresses(tmp_path, monkeypatch, host, ok):
+    with lan_client(tmp_path, monkeypatch, environment="development") as c:
+        r = c.get("/api/health", headers={"Host": host})
+        assert (r.status_code == 200) is ok, (host, r.status_code)
+        if not ok:
+            assert r.json()["code"] == "bad_request"
+
+
+def test_a_phone_through_the_proxy_can_sign_up_and_chat(tmp_path, monkeypatch):
+    phone = {"Host": "172.20.87.47:5173", "Origin": "http://172.20.87.47:5173"}
+    with lan_client(tmp_path, monkeypatch, environment="development") as c:
+        r = c.post("/api/auth/register", headers=phone,
+                   json={"email": "p@example.com", "password": "secure123", "display_name": "Phone"})
+        assert r.status_code == 201
+        chat = c.post("/api/conversations", headers=phone).json()["id"]
+        r = c.post(f"/api/conversations/{chat}/messages", headers=phone, json={"content": "no rate limiting"})
+        assert r.status_code == 200 and "event: done" in r.text
+
+
+def test_the_lan_rule_is_off_outside_development_or_when_disabled(tmp_path, monkeypatch):
+    lan = {"Host": "192.168.137.1:5173"}
+    with lan_client(tmp_path, monkeypatch, environment="development", allow_lan=False) as c:
+        assert c.get("/api/health", headers=lan).status_code == 400
+    with lan_client(tmp_path, monkeypatch, environment="test") as c:
+        assert c.get("/api/health", headers=lan).status_code == 400
+    with lan_client(tmp_path, monkeypatch, environment="production", cookie_secure=True,
+                    allowed_hosts="nesy.example.edu") as c:
+        assert c.get("/api/health", headers=lan).status_code == 400
+        assert c.get("/api/health", headers={"Host": "nesy.example.edu"}).status_code == 200

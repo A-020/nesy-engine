@@ -36,6 +36,10 @@ type RecognitionClass = new () => Recognition
 
 export function recognitionClass(): RecognitionClass | undefined {
   if (typeof window === 'undefined') return undefined
+  // Browsers allow the microphone only on a secure page (https, or localhost). Opened from a
+  // phone over http://<PC address>, recognition would only fail with "not allowed", so the
+  // button is not offered there (2026-11-08, phone testing).
+  if (window.isSecureContext === false) return undefined
   const w = window as unknown as { SpeechRecognition?: RecognitionClass; webkitSpeechRecognition?: RecognitionClass }
   return w.SpeechRecognition ?? w.webkitSpeechRecognition
 }

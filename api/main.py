@@ -23,12 +23,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from api.config import Settings, get_settings
 from api.db import Database
 from api import errors
-from api.hardening import BodyLimit, OriginCheck, SecurityHeaders, clean_request_id
+from api.hardening import BodyLimit, HostCheck, OriginCheck, SecurityHeaders, clean_request_id
 from api.routers import admin, auth, conversations, health, messages, models
 from api.security import LoginThrottle
 from api.model_pool import ServicePool
@@ -85,7 +84,7 @@ def create_app(settings: Settings = None) -> FastAPI:
     app.add_middleware(OriginCheck, allowed=settings.cors_origin_list)
     app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)
     app.add_middleware(SecurityHeaders, api_prefix=settings.api_prefix)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_host_list)
+    app.add_middleware(HostCheck, allowed=settings.allowed_host_list, allow_lan=settings.lan_hosts_allowed)
 
     @app.middleware("http")
     async def request_id(request: Request, call_next):

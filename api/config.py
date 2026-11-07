@@ -75,6 +75,10 @@ class Settings(BaseSettings):
     # Host header values the server answers to (Starlette TrustedHostMiddleware). Comma-separated.
     # "testserver" is the FastAPI test client. In production, set the real domain name.
     allowed_hosts: str = "localhost,127.0.0.1,::1,testserver"
+    # Phone testing on the home or campus network (2026-11-08): in development, also accept a Host
+    # that is a private network address of this PC (10.x, 172.16-31.x, 192.168.x), which changes
+    # from day to day. Never in production. ALLOW_LAN=false turns it off.
+    allow_lan: bool = True
 
     def evaluated(self) -> set:
         return {m.strip() for m in self.evaluated_models.split(",") if m.strip()}
@@ -91,6 +95,10 @@ class Settings(BaseSettings):
         if self.environment == "production" and "*" in self.allowed_host_list:
             raise ValueError("Set ALLOWED_HOSTS to the real domain name in production, not *")
         return self
+
+    @property
+    def lan_hosts_allowed(self) -> bool:
+        return self.allow_lan and self.environment == "development"
 
     @property
     def allowed_host_list(self) -> List[str]:
