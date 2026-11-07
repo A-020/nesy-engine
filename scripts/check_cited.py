@@ -41,7 +41,7 @@ SHOW_FULL = 3
 
 
 def problem_type(p: str) -> str:
-    for key in ("fact ID written", "unknown fact", "cites no fact", "'all' claim", "term",
+    for key in ("name '", "fact ID written", "unknown fact", "cites no fact", "'all' claim", "term",
                 "number", "severity", "confidence",
                 "technique", "CVE", "rule", "ID"):
         if key in p:

@@ -1,9 +1,9 @@
 {
-  "id": "1932ae1f162949789d98e25b4110c026",
+  "id": "3fa78d3229964d6dafbd20e67f2efc51",
   "title": "My login page accepts unsanitised input and has no rate...",
   "pinned": false,
-  "created_at": "2026-11-07T13:42:25.265964Z",
-  "updated_at": "2026-11-07T13:42:25.383243Z",
+  "created_at": "2026-11-07T16:58:05.309303Z",
+  "updated_at": "2026-11-07T16:58:05.365506Z",
   "context_indicators": [
     "no rate limiting",
     "raw sql query",
@@ -11,27 +11,27 @@
   ],
   "messages": [
     {
-      "id": "7cd41f1683c44d29aa5084bbd3b7edf6",
+      "id": "9b435bad3c714a7fa4c6c8c9c99fcbea",
       "role": "user",
       "content": "My login page accepts unsanitised input and has no rate limiting",
       "mode": "slm",
       "status": null,
       "run_id": null,
-      "created_at": "2026-11-07T13:42:25.311725Z",
+      "created_at": "2026-11-07T16:58:05.327151Z",
       "view": null,
       "feedback": null
     },
     {
-      "id": "ecfcfcd3d6fc47a78c6b3323158b9c14",
+      "id": "869aa103087e4b14aedcfddbee91f66d",
       "role": "assistant",
       "content": "Overall severity CRITICAL, composite score 9.5, 2 findings. A03 Injection was detected by rule A03-R4. A03 severity CRITICAL, score 9.5, confidence MEDIUM. A03 evidence: unsanitised input. A03 attack path: Initial Access (T1190). A03 fix: Use parameterized queries. A03 related CVEs: CVE-2024-0001, CVE-2023-0002, CVE-2022-0003. A07 Authentication Failures was detected by rule A07-R3. A07 severity HIGH, score 8.0, confidence MEDIUM. A07 evidence: no rate limiting. A07 attack path: Initial Access (T1078) -> Persistence (T1078) -> Credential Access (T1110).",
       "mode": "slm",
       "status": "ok",
-      "run_id": "9d0e3f1762f74c0d9f3d9134c86b253a",
-      "created_at": "2026-11-07T13:42:25.324316Z",
+      "run_id": "2e54c0cbe5c84c2d9efa64b208818f65",
+      "created_at": "2026-11-07T16:58:05.333925Z",
       "view": {
         "view_version": "view-1.0",
-        "run_id": "9d0e3f1762f74c0d9f3d9134c86b253a",
+        "run_id": "2e54c0cbe5c84c2d9efa64b208818f65",
         "status": "ok",
         "intent": "assess",
         "mode": "slm",
@@ -1004,42 +1004,42 @@
           "timings_ms": {
             "parse": 1,
             "engine": 4,
-            "explain": 1,
-            "total": 7
+            "explain": 2,
+            "total": 8
           },
           "versions": {
             "schema": "1.1",
             "parser_prompts": "1.3",
             "cite_prompt": "cite-1.3",
             "describe_prompt": "describe-1.0",
-            "checker": "check-1.5"
+            "checker": "check-1.6"
           }
         }
       },
       "feedback": null
     },
     {
-      "id": "511243ae51964af690b55e38c7bdf716",
+      "id": "2e2d5654d3f14ba6b8b888f4692d3c86",
       "role": "user",
       "content": "Is my app open to A03? It builds a raw SQL query.",
       "mode": "slm",
       "status": null,
       "run_id": null,
-      "created_at": "2026-11-07T13:42:25.341167Z",
+      "created_at": "2026-11-07T16:58:05.347004Z",
       "view": null,
       "feedback": null
     },
     {
-      "id": "1f9c8910d18449b99e294ac86b7338b6",
+      "id": "fca225d44bc6445482879e32d5b885f6",
       "role": "assistant",
       "content": "Injection (A03) is PROVEN from the given evidence. Evidence given: no rate limiting, raw sql query, unsanitised input. Rule A03-R4 is satisfied: requires unsanitised input.",
       "mode": "slm",
       "status": "ok",
-      "run_id": "cb95eaa6d84a47e2852867bf6f664558",
-      "created_at": "2026-11-07T13:42:25.346168Z",
+      "run_id": "462487bcf3c34af99f6084de4655a0a2",
+      "created_at": "2026-11-07T16:58:05.348627Z",
       "view": {
         "view_version": "view-1.0",
-        "run_id": "cb95eaa6d84a47e2852867bf6f664558",
+        "run_id": "462487bcf3c34af99f6084de4655a0a2",
         "status": "ok",
         "intent": "verify",
         "mode": "slm",
@@ -1365,7 +1365,7 @@
             }
           ],
           "timings_ms": {
-            "parse": 0,
+            "parse": 1,
             "engine": 0,
             "explain": 0,
             "total": 1
@@ -1375,34 +1375,34 @@
             "parser_prompts": "1.3",
             "cite_prompt": "cite-1.3",
             "describe_prompt": "describe-1.0",
-            "checker": "check-1.5"
+            "checker": "check-1.6"
           }
         }
       },
       "feedback": null
     },
     {
-      "id": "e6e8df79060e4a3ebf45f5e9e85dbbee",
+      "id": "6a0cbdca02ba49aa81003051f4127483",
       "role": "user",
       "content": "What is A07?",
       "mode": "slm",
       "status": null,
       "run_id": null,
-      "created_at": "2026-11-07T13:42:25.351987Z",
+      "created_at": "2026-11-07T16:58:05.357220Z",
       "view": null,
       "feedback": null
     },
     {
-      "id": "a95145ef8ac14168bf276304d22f8cb3",
+      "id": "87f3347754f24398b44949e516223c6d",
       "role": "assistant",
       "content": "A07 is Authentication Failures, a category in the OWASP Top 10:2021. The knowledge base rates A07 severity HIGH, CVSS range 7.0-8.9. A07 is detected by 1 rule. Signs the knowledge base looks for: no rate limiting. Attackers can exploit A07 with these MITRE techniques: T1078 Valid Accounts, T1110 Brute Force. These techniques serve the tactics: Credential Access, Initial Access, Persistence.",
       "mode": "slm",
       "status": "ok",
-      "run_id": "343428304bce41b6a4477c180428c300",
-      "created_at": "2026-11-07T13:42:25.357877Z",
+      "run_id": "1058dbd4bb064ffda663285edcfc1235",
+      "created_at": "2026-11-07T16:58:05.357220Z",
       "view": {
         "view_version": "view-1.0",
-        "run_id": "343428304bce41b6a4477c180428c300",
+        "run_id": "1058dbd4bb064ffda663285edcfc1235",
         "status": "ok",
         "intent": "describe",
         "mode": "slm",
@@ -1769,7 +1769,7 @@
           "timings_ms": {
             "parse": 0,
             "engine": 0,
-            "explain": 0,
+            "explain": 1,
             "total": 2
           },
           "versions": {
@@ -1777,34 +1777,34 @@
             "parser_prompts": "1.3",
             "cite_prompt": "cite-1.3",
             "describe_prompt": "describe-1.0",
-            "checker": "check-1.5"
+            "checker": "check-1.6"
           }
         }
       },
       "feedback": null
     },
     {
-      "id": "e05c6c3120e34b4dad9b0d12c90c30b8",
+      "id": "b25d698ee36d4d119f4c5d552579bd50",
       "role": "user",
       "content": "Give me a nasi lemak recipe",
       "mode": "slm",
       "status": null,
       "run_id": null,
-      "created_at": "2026-11-07T13:42:25.379862Z",
+      "created_at": "2026-11-07T16:58:05.365506Z",
       "view": null,
       "feedback": null
     },
     {
-      "id": "ace6322a2cd446fcb91b8cfd46392dfc",
+      "id": "1b84259124944090a3021e1610d96ee2",
       "role": "assistant",
       "content": "This system answers questions about web application security. You can describe your application's weaknesses (for example, \"the login page has no rate limiting\"), ask whether an OWASP category, MITRE technique or tactic applies to it (for example, \"Is my app open to A03? Inputs are not sanitised.\"), or ask about a category, CWE, technique or tactic (for example, \"What is the severity of broken access control?\").",
       "mode": "slm",
       "status": "out_of_scope",
-      "run_id": "a9653a8849684615b7b837b16e58599b",
-      "created_at": "2026-11-07T13:42:25.384251Z",
+      "run_id": "198a184a3cc84419b158e2fe6fca08f9",
+      "created_at": "2026-11-07T16:58:05.365506Z",
       "view": {
         "view_version": "view-1.0",
-        "run_id": "a9653a8849684615b7b837b16e58599b",
+        "run_id": "198a184a3cc84419b158e2fe6fca08f9",
         "status": "out_of_scope",
         "intent": "out_of_scope",
         "mode": "slm",

@@ -1,0 +1,73 @@
+{
+  "checker": "check-1.6",
+  "official_names_match_kb": true,
+  "kb_entries": 55,
+  "official_entries": 26,
+  "results": [
+    {
+      "file": "data\\cited_check_slm_eval_scenarios_check-1.3.json",
+      "set": "cited_check_slm_eval_scenarios_check-1.3",
+      "model": "qwen3:4b",
+      "checker_at_the_time": "check-1.3",
+      "scenarios": 40,
+      "model_sentences": 235,
+      "accepted_without_rule": 235,
+      "accepted_with_rule": 235,
+      "changed_verdicts": []
+    },
+    {
+      "file": "data\\cited_check_slm_eval_scenarios_check-1.4.json",
+      "set": "cited_check_slm_eval_scenarios_check-1.4",
+      "model": "qwen3:4b",
+      "checker_at_the_time": "check-1.4",
+      "scenarios": 40,
+      "model_sentences": 261,
+      "accepted_without_rule": 261,
+      "accepted_with_rule": 260,
+      "changed_verdicts": [
+        {
+          "scenario": "M07",
+          "text": "Broken Access Control (A07) was detected by rule A07-R4.",
+          "before": true,
+          "after": false,
+          "problems": [
+            "name 'broken access control' beside A07 belongs to A01 (Broken Access Control)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data\\cited_check_slm_formatter_test_2_check-1.3.json",
+      "set": "cited_check_slm_formatter_test_2_check-1.3",
+      "model": "qwen3:4b",
+      "checker_at_the_time": "check-1.3",
+      "scenarios": 25,
+      "model_sentences": 190,
+      "accepted_without_rule": 190,
+      "accepted_with_rule": 190,
+      "changed_verdicts": []
+    },
+    {
+      "file": "data\\cited_check_slm_formatter_test_3_check-1.4.json",
+      "set": "cited_check_slm_formatter_test_3_check-1.4",
+      "model": "qwen3:4b",
+      "checker_at_the_time": "check-1.4",
+      "scenarios": 25,
+      "model_sentences": 255,
+      "accepted_without_rule": 255,
+      "accepted_with_rule": 255,
+      "changed_verdicts": []
+    },
+    {
+      "file": "data\\cited_check_slm_test_scenarios_check-1.2.json",
+      "set": "cited_check_slm_test_scenarios_check-1.2",
+      "model": "qwen3:4b",
+      "checker_at_the_time": "check-1.2",
+      "scenarios": 31,
+      "model_sentences": 149,
+      "accepted_without_rule": 149,
+      "accepted_with_rule": 149,
+      "changed_verdicts": []
+    }
+  ]
+}

@@ -18,6 +18,6 @@
     "parser_prompts": "1.3",
     "cite_prompt": "cite-1.3",
     "describe_prompt": "describe-1.0",
-    "checker": "check-1.5"
+    "checker": "check-1.6"
   }
 }

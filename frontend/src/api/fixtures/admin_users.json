@@ -1,23 +1,23 @@
 {
   "items": [
     {
-      "id": "f1a2e7d0b9dc4714a0e06d42e6479b55",
+      "id": "4d7420b6b99c484e8f2053cf2c660536",
       "email": "student@example.com",
       "display_name": "Student",
       "role": "admin",
-      "created_at": "2026-11-07T13:42:25.236327Z",
-      "last_login_at": "2026-11-07T13:42:25.521923Z",
+      "created_at": "2026-11-07T16:58:05.267693Z",
+      "last_login_at": "2026-11-07T16:58:05.484546Z",
       "is_active": true,
       "chats": 1,
       "runs": 4
     },
     {
-      "id": "891d0bfec99047a4a837400f9588c3cf",
+      "id": "06db24645b56468691bf2502af75c200",
       "email": "analyst@example.com",
       "display_name": "Analyst",
       "role": "user",
-      "created_at": "2026-11-07T13:42:25.451741Z",
-      "last_login_at": "2026-11-07T13:42:25.450152Z",
+      "created_at": "2026-11-07T16:58:05.435618Z",
+      "last_login_at": "2026-11-07T16:58:05.435618Z",
       "is_active": true,
       "chats": 0,
       "runs": 0

@@ -17,6 +17,9 @@ Sentence checks (against the cited facts only):
   3. Quantifiers   "all", "every", "both" or "each" with a severity or
                    confidence claim must cite the rating of EVERY finding,
                    and the claim must be true for each one
+  4. Name pairing  (1.6) the words attached to a KB ID ("<name> (A08)",
+                   "A08 <name>") must not be the name of a different KB entry
+                   (language/kb_names.py)
 
 Coverage: citing a fact is not enough. A required fact counts as covered
 only if an accepted sentence citing it also EXPRESSES it (see expresses()).
@@ -34,6 +37,7 @@ from typing import Dict, List, Literal, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 
+from language import kb_names
 from language.facts import Fact, build_facts, facts_prompt, render_facts
 from language.providers.base import LanguageProvider
 
@@ -50,7 +54,11 @@ PROMPT_VERSION = "cite-1.3"    # 1.1 = formatter v1, 1.2 = v2 (both frozen with 
 # IDs (CWE-79 no longer passes because "cwe-798" contains it); "CWE" and
 # "NVD" are general terms; coverage rules for the describe fact kinds.
 # Assess and verify facts contain no CWE IDs, so their checks are unchanged.
-CHECKER_VERSION = "check-1.5"
+# 1.6 (Phase 4 defect, 2026-11-08): ID-name pairing. A KB ID beside the name of a
+# DIFFERENT KB entry is rejected ("Security Logging and Monitoring Failures (A08)"
+# was accepted by 1.5 because A08 was in the cited fact). Names from the KB snapshot
+# (language/kb_names.py). Prompts unchanged.
+CHECKER_VERSION = "check-1.6"
 MAX_SENTENCES = 30
 
 SYSTEM = """You explain a web application security analysis to a developer who is not
@@ -314,6 +322,9 @@ def _check_strict(text: str, cited_ids: List[str], all_facts: List[Fact]) -> Sen
         if any(e in cited_text or e.replace("-", "") in cited_flat for e in forms):
             continue                                       # "URLs" = "url", "SHA-1" = "sha1"
         problems.append(f"term {term} is not in the cited facts")
+
+    # 1.6: an ID must carry its own name, not another KB entry's (language/kb_names.py)
+    problems.extend(kb_names.current().pairing_problems(text))
 
     for f in cited:
         if f.kind == "verdict":

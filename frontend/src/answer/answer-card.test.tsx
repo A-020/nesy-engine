@@ -98,7 +98,7 @@ describe('assess answer', () => {
     expect(panel).toHaveTextContent('11 of 11 model sentences accepted, coverage 100%')
     expect(panel).toHaveTextContent('Mitigation and severity') // the engine's own level name
     expect(panel).toHaveTextContent(v.audit!.result_hash!.slice(0, 12))
-    expect(panel).toHaveTextContent('checker check-1.5')
+    expect(panel).toHaveTextContent(`checker ${view('assess').audit!.versions.checker}`)
   })
 
   it('text is shown as text, never as HTML', () => {

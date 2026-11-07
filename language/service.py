@@ -35,6 +35,7 @@ from pydantic import BaseModel, ConfigDict
 
 from language import prompts
 from language import describe
+from language import kb_names
 from language.cited_formatter import CHECKER_VERSION, PROMPT_VERSION as CITE_VERSION
 from language.router import RouteStep, Router
 from language.schema import SCHEMA_VERSION
@@ -95,6 +96,9 @@ class NeSyService:
         is to_llm_payload. Passed in so the service can be tested without Neo4j."""
         self.pipeline = pipeline
         self.router = router
+        # Checker 1.6: the ID-name pairing check needs every KB name (language/kb_names.py).
+        if getattr(pipeline, "kb", None) is not None:
+            kb_names.use_kb(pipeline.kb)
         self.prove = prove_fn
         self.payload = payload_fn
 
