@@ -1,0 +1,249 @@
+{
+  "categories": {
+    "A01": {
+      "name": "Broken Access Control"
+    },
+    "A02": {
+      "name": "Cryptographic Failures"
+    },
+    "A03": {
+      "name": "Injection"
+    },
+    "A04": {
+      "name": "Insecure Design"
+    },
+    "A05": {
+      "name": "Security Misconfiguration"
+    },
+    "A06": {
+      "name": "Vulnerable and Outdated Components"
+    },
+    "A07": {
+      "name": "Identification and Authentication Failures"
+    },
+    "A08": {
+      "name": "Software and Data Integrity Failures"
+    },
+    "A09": {
+      "name": "Security Logging and Monitoring Failures"
+    },
+    "A10": {
+      "name": "Server-Side Request Forgery"
+    }
+  },
+  "cwe_names": {},
+  "tactics": {
+    "T1018": [
+      "discovery"
+    ],
+    "T1040": [
+      "credential-access",
+      "discovery"
+    ],
+    "T1046": [
+      "discovery"
+    ],
+    "T1059": [
+      "execution"
+    ],
+    "T1068": [
+      "privilege-escalation"
+    ],
+    "T1070": [
+      "stealth"
+    ],
+    "T1072": [
+      "execution",
+      "lateral-movement"
+    ],
+    "T1078": [
+      "initial-access",
+      "persistence",
+      "privilege-escalation",
+      "stealth"
+    ],
+    "T1078.001": [
+      "initial-access",
+      "persistence",
+      "privilege-escalation",
+      "stealth"
+    ],
+    "T1083": [
+      "discovery"
+    ],
+    "T1110": [
+      "credential-access"
+    ],
+    "T1110.004": [
+      "credential-access"
+    ],
+    "T1133": [
+      "initial-access",
+      "persistence"
+    ],
+    "T1189": [
+      "initial-access"
+    ],
+    "T1190": [
+      "initial-access"
+    ],
+    "T1195": [
+      "initial-access"
+    ],
+    "T1203": [
+      "execution"
+    ],
+    "T1210": [
+      "lateral-movement"
+    ],
+    "T1499": [
+      "impact"
+    ],
+    "T1530": [
+      "collection"
+    ],
+    "T1539": [
+      "credential-access"
+    ],
+    "T1548": [
+      "privilege-escalation"
+    ],
+    "T1550": [
+      "lateral-movement"
+    ],
+    "T1552": [
+      "credential-access"
+    ],
+    "T1552.005": [
+      "credential-access"
+    ],
+    "T1554": [
+      "persistence"
+    ],
+    "T1556": [
+      "credential-access",
+      "defense-impairment",
+      "persistence"
+    ],
+    "T1557": [
+      "collection",
+      "credential-access"
+    ],
+    "T1565": [
+      "impact"
+    ],
+    "T1595": [
+      "reconnaissance"
+    ],
+    "T1600": [
+      "defense-impairment"
+    ],
+    "T1685.001": [
+      "defense-impairment"
+    ],
+    "T1685.002": [
+      "defense-impairment"
+    ]
+  },
+  "techniques": {
+    "T1018": {
+      "name": "Remote System Discovery"
+    },
+    "T1040": {
+      "name": "Network Sniffing"
+    },
+    "T1046": {
+      "name": "Network Service Discovery"
+    },
+    "T1059": {
+      "name": "Command and Scripting Interpreter"
+    },
+    "T1068": {
+      "name": "Exploitation for Privilege Escalation"
+    },
+    "T1070": {
+      "name": "Indicator Removal"
+    },
+    "T1072": {
+      "name": "Software Deployment Tools"
+    },
+    "T1078": {
+      "name": "Valid Accounts"
+    },
+    "T1078.001": {
+      "name": "Default Accounts"
+    },
+    "T1083": {
+      "name": "File and Directory Discovery"
+    },
+    "T1110": {
+      "name": "Brute Force"
+    },
+    "T1110.004": {
+      "name": "Credential Stuffing"
+    },
+    "T1133": {
+      "name": "External Remote Services"
+    },
+    "T1189": {
+      "name": "Drive-by Compromise"
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application"
+    },
+    "T1195": {
+      "name": "Supply Chain Compromise"
+    },
+    "T1203": {
+      "name": "Exploitation for Client Execution"
+    },
+    "T1210": {
+      "name": "Exploitation of Remote Services"
+    },
+    "T1499": {
+      "name": "Endpoint Denial of Service"
+    },
+    "T1530": {
+      "name": "Data from Cloud Storage"
+    },
+    "T1539": {
+      "name": "Steal Web Session Cookie"
+    },
+    "T1548": {
+      "name": "Abuse Elevation Control Mechanism"
+    },
+    "T1550": {
+      "name": "Use Alternate Authentication Material"
+    },
+    "T1552": {
+      "name": "Unsecured Credentials"
+    },
+    "T1552.005": {
+      "name": "Cloud Instance Metadata API"
+    },
+    "T1554": {
+      "name": "Compromise Host Software Binary"
+    },
+    "T1556": {
+      "name": "Modify Authentication Process"
+    },
+    "T1557": {
+      "name": "Adversary-in-the-Middle"
+    },
+    "T1565": {
+      "name": "Data Manipulation"
+    },
+    "T1595": {
+      "name": "Active Scanning"
+    },
+    "T1600": {
+      "name": "Weaken Encryption"
+    },
+    "T1685.001": {
+      "name": "Disable or Modify Windows Event Log"
+    },
+    "T1685.002": {
+      "name": "Disable or Modify Cloud Log"
+    }
+  }
+}

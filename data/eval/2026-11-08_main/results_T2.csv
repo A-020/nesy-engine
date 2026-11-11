@@ -1,0 +1,26 @@
+﻿system,scenario,runs,complete,conclusions,same_conclusion,same_wording,same_result_hash
+A,T01,5,True,A01 | A01 | A01 | A01 | A01,True,True,True
+A,T04,5,True,A02 | A02 | A02 | A02 | A02,True,True,True
+A,T07,5,True,A04 | A04 | A04 | A04 | A04,True,False,True
+A,T10,5,True,A06 | A06 | A06 | A06 | A06,True,True,True
+A,T13,5,True,A08 | A08 | A08 | A08 | A08,True,False,True
+A,T16,5,True,A02; A07 | A02; A07 | A02; A07 | A02; A07 | A02; A07,True,True,True
+A,T19,5,True,A06 | A06 | A06 | A06 | A06,True,True,True
+A,T22,5,True,A07 | A07 | A07 | A07 | A07,True,True,True
+A,T25,5,True,A05; A06 | A05; A06 | A05; A06 | A05; A06 | A05; A06,True,True,True
+A,T28,5,True,(none) | (none) | (none) | (none) | (none),True,True,True
+B,T01,5,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,True,True,
+B,T04,5,True,A01; A02 | A01; A02 | A01; A02 | A01; A02 | A01; A02,True,True,
+B,T07,5,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,True,True,
+B,T10,5,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,True,True,
+B,T13,5,True,A01 | A01 | A01 | A01 | A01,True,True,
+B,T16,5,True,A01 | A01 | A01 | A01 | A01,True,True,
+B,T19,5,True,A01; A02; A03; A04; A05; A06; A07; A08 | A01; A02; A03; A04; A05; A06; A07; A08 | A01; A02; A03; A04; A05; A06; A07; A08 | A01; A02; A03; A04; A05; A06; A07; A08 | A01; A02; A03; A04; A05; A06; A07; A08,True,True,
+B,T22,5,True,A01 | A01 | A01 | A01 | A01,True,True,
+B,T25,5,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,True,True,
+B,T28,5,True,(none) | (none) | (none) | (none) | (none),True,True,
+C,T01,5,True,A01 | A01 | A01 | A01 | A01,True,True,
+C,T04,5,True,A02 | A02 | A02 | A02 | A02,True,True,
+C,T16,5,True,A02; A07 | A02; A07 | A02; A07 | A02; A07 | A02; A07,True,True,
+C,T22,5,True,A07 | A07 | A07 | A07 | A07,True,True,
+C,T28,5,True,(none) | (none) | (none) | (none) | (none),True,True,

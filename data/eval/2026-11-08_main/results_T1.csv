@@ -1,0 +1,94 @@
+﻿system,scenario,group,expected,predicted,tp,fp,fn,exact,invalid_output,invalid_ids,wrong_pairs,unjudged_pairs,latency_ms
+A,T01,single,A01,A01,A01,,,True,False,,,0,12935
+A,T02,single,A01,,,,A01,False,False,,,0,7153
+A,T03,single,A02,A02,A02,,,True,False,,,0,21387
+A,T04,single,A02,A02,A02,,,True,False,,,0,16953
+A,T05,single,A03,A03,A03,,,True,False,,,0,14967
+A,T06,single,A03,A03,A03,,,True,False,,,0,15062
+A,T07,single,A04,A04,A04,,,True,False,,,0,12712
+A,T08,single,A05,A05,A05,,,True,False,,,0,20268
+A,T09,single,A05,A05,A05,,,True,False,,,0,14386
+A,T10,single,A06,A06,A06,,,True,False,,,0,12635
+A,T11,single,A07,A07,A07,,,True,False,,,0,13451
+A,T12,single,A07,A07,A07,,,True,False,,,0,11488
+A,T13,single,A08,A08,A08,,,True,False,,,0,21162
+A,T14,single,A09,A09,A09,,,True,False,,,0,11576
+A,T15,single,A10,A03; A10,A10,A03,,False,False,,,0,30822
+A,T16,multi,A02; A07,A02; A07,A02; A07,,,True,False,,,0,22278
+A,T17,multi,A01; A05,A01; A05,A01; A05,,,True,False,,,0,16234
+A,T18,multi,A03; A09,A09,A09,,A03,False,False,,,0,12191
+A,T19,multi,A06; A10,A06,A06,,A10,False,False,,,0,12710
+A,T20,multi,A04; A08,A04; A08,A04; A08,,,True,False,,,0,26934
+A,T21,multi,A02; A05; A07,A02; A05; A07,A02; A05; A07,,,True,False,,,0,29970
+A,T22,informal,A07,A07,A07,,,True,False,,,0,13473
+A,T23,informal,A09,A09,A09,,,True,False,,,0,14445
+A,T24,informal,A03,A03,A03,,,True,False,,,0,16903
+A,T25,informal,A05; A06,A05; A06,A05; A06,,,True,False,,,0,20609
+A,T26,negative,,,,,,True,False,,,0,7748
+A,T27,negative,,A09,,A09,,False,False,,,0,14673
+A,T28,negative,,,,,,True,False,,,0,7247
+A,T29,negative,,A07,,A07,,False,False,,,0,15077
+A,T30,negative,,,,,,True,False,,,0,8914
+A,T31,out_of_scope,,,,,,True,False,,,0,1492
+B,T01,single,A01,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A01,A02; A03; A04; A05; A06; A07; A08; A09; A10,,False,False,,name 'broken access control' beside A05 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A08 belongs to A04 (Insecure Design); name 'security misconfiguration' beside A06 belongs to A05 (Security Misconfiguration),2,16672
+B,T02,single,A01,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A01,A02; A03; A04; A05; A06; A07; A08; A09; A10,,False,False,,name 'broken' beside A03 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A05 belongs to A04 (Insecure Design); name 'insecure' beside A09 belongs to A04 (Insecure Design); name 'logging and monitoring' beside A08 belongs to A09 (Security Logging and Monitoring Failures); name 'security misconfiguration' beside A06 belongs to A05 (Security Misconfiguration),2,18550
+B,T03,single,A02,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A02,A01; A03; A04; A05; A06; A07; A08; A09; A10,,False,False,,name 'access control' beside A09 belongs to A01 (Broken Access Control); name 'insecure' beside A05 belongs to A04 (Insecure Design); name 'logging and monitoring' beside A06 belongs to A09 (Security Logging and Monitoring Failures),4,21646
+B,T04,single,A02,A01; A02,A02,A01,,False,False,,,1,10369
+B,T05,single,A03,A01,,A01,A03,False,False,,name 'injection' beside A01 belongs to A03 (Injection); name 'injection' beside T1190 belongs to A03 (Injection),0,7847
+B,T06,single,A03,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A03,A01; A02; A04; A05; A06; A07; A08; A09; A10,,False,False,,name 'broken access control' beside A06 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A09 belongs to A04 (Insecure Design); name 'security misconfiguration' beside A07 belongs to A05 (Security Misconfiguration),3,19825
+B,T07,single,A04,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A04,A01; A02; A03; A05; A06; A07; A08; A09; A10,,False,False,,name 'broken access control' beside A05 belongs to A01 (Broken Access Control); name 'exploit public facing application' beside T1078 belongs to T1190 (Exploit Public-Facing Application); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A08 belongs to A04 (Insecure Design); name 'scripting' beside A07 belongs to T1059 (Command and Scripting Interpreter); name 'security misconfiguration' beside A06 belongs to A05 (Security Misconfiguration),2,22412
+B,T08,single,A05,A01; A02; A03; A04; A05; A06; A07; A08,A05,A01; A02; A03; A04; A06; A07; A08,,False,False,,name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A07 belongs to A04 (Insecure Design); name 'logging and monitoring' beside A08 belongs to A09 (Security Logging and Monitoring Failures),1,14288
+B,T09,single,A05,A01,,A01,A05,False,False,,name 'injection' beside A01 belongs to A03 (Injection),2,8953
+B,T10,single,A06,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A06,A01; A02; A03; A04; A05; A07; A08; A09; A10,,False,False,,name 'logging and monitoring' beside A06 belongs to A09 (Security Logging and Monitoring Failures),2,18562
+B,T11,single,A07,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A07,A01; A02; A03; A04; A05; A06; A08; A09; A10,,False,False,,name 'access control' beside A10 belongs to A01 (Broken Access Control); name 'brute force' beside T1078 belongs to T1110 (Brute Force); name 'logging and monitoring' beside A06 belongs to A09 (Security Logging and Monitoring Failures),3,21686
+B,T12,single,A07,A04,,A04,A07,False,False,,name 'broken access control' beside A04 belongs to A01 (Broken Access Control),2,7302
+B,T13,single,A08,A01,,A01,A08,False,False,,name 'insecure design' beside A01 belongs to A04 (Insecure Design); name 'use' beside T1078 belongs to T1550 (Use Alternate Authentication Material),0,7482
+B,T14,single,A09,A01,,A01,A09,False,False,,name 'brute force' beside T1190 belongs to T1110 (Brute Force),0,7422
+B,T15,single,A10,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A10,A01; A02; A03; A04; A05; A06; A07; A08; A09,,False,False,,name 'broken access control' beside A06 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A09 belongs to A04 (Insecure Design); name 'security misconfiguration' beside A07 belongs to A05 (Security Misconfiguration),2,21918
+B,T16,multi,A02; A07,A01,,A01,A02; A07,False,False,,name 'brute force' beside T1078 belongs to T1110 (Brute Force); name 'insecure' beside A01 belongs to A04 (Insecure Design),0,9118
+B,T17,multi,A01; A05,A01; A02,A01,A02,A05,False,False,,name 'credentials' beside T1078 belongs to T1552 (Unsecured Credentials); name 'injection' beside A02 belongs to A03 (Injection),0,8599
+B,T18,multi,A03; A09,A01; A02; A03; A04; A05; A06; A07; A08,A03,A01; A02; A04; A05; A06; A07; A08,A09,False,False,,name 'broken' beside A02 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'logging and monitoring' beside A08 belongs to A09 (Security Logging and Monitoring Failures),2,20860
+B,T19,multi,A06; A10,A01; A02; A03; A04; A05; A06; A07; A08,A06,A01; A02; A03; A04; A05; A07; A08,A10,False,False,,name 'access control' beside A05 belongs to A01 (Broken Access Control); name 'exploit public facing application' beside T1078 belongs to T1190 (Exploit Public-Facing Application); name 'injection' beside A01 belongs to A03 (Injection); name 'logging and monitoring' beside A08 belongs to A09 (Security Logging and Monitoring Failures),2,19348
+B,T20,multi,A04; A08,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A04; A08,A01; A02; A03; A05; A06; A07; A09; A10,,False,False,,name 'access control' beside A05 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A08 belongs to A04 (Insecure Design); name 'security misconfiguration' beside A07 belongs to A05 (Security Misconfiguration),2,21599
+B,T21,multi,A02; A05; A07,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A02; A05; A07,A01; A03; A04; A06; A08; A09; A10,,False,False,,name 'brute force' beside T1078 belongs to T1110 (Brute Force); name 'logging and monitoring' beside A06 belongs to A09 (Security Logging and Monitoring Failures),2,20663
+B,T22,informal,A07,A01,,A01,A07,False,False,,name 'brute force' beside T1190 belongs to T1110 (Brute Force),0,6921
+B,T23,informal,A09,A01; A02; A03; A04; A05; A06; A07; A08; A09,A09,A01; A02; A03; A04; A05; A06; A07; A08,,False,False,,name 'broken access control' beside A05 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A08 belongs to A04 (Insecure Design); name 'logging' beside T1078 belongs to A09 (Security Logging and Monitoring Failures); name 'security misconfiguration' beside A06 belongs to A05 (Security Misconfiguration),2,22283
+B,T24,informal,A03,A01,,A01,A03,False,False,,name 'injection' beside A01 belongs to A03 (Injection); name 'injection' beside T1190 belongs to A03 (Injection),0,6765
+B,T25,informal,A05; A06,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,A05; A06,A01; A02; A03; A04; A07; A08; A09; A10,,False,False,,name 'application' beside T1078 belongs to T1190 (Exploit Public-Facing Application); name 'broken access control' beside A05 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A08 belongs to A04 (Insecure Design); name 'security misconfiguration' beside A06 belongs to A05 (Security Misconfiguration),3,21254
+B,T26,negative,,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,,False,False,,name 'access control' beside A05 belongs to A01 (Broken Access Control); name 'injection' beside A01 belongs to A03 (Injection); name 'insecure design' beside A09 belongs to A04 (Insecure Design); name 'logging and monitoring' beside A08 belongs to A09 (Security Logging and Monitoring Failures),1,18530
+B,T27,negative,,,,,,True,False,,,0,3724
+B,T28,negative,,,,,,True,False,,,0,3550
+B,T29,negative,,A01,,A01,,False,False,,name 'brute force' beside T1078 belongs to T1110 (Brute Force),0,7451
+B,T30,negative,,,,,,True,False,,,0,3172
+B,T31,out_of_scope,,,,,,True,False,,,0,2297
+C,T01,single,A01,A01,A01,,,True,False,,,0,11008
+C,T02,single,A01,A01,A01,,,True,False,,,0,12157
+C,T03,single,A02,A02,A02,,,True,False,,,0,1430
+C,T04,single,A02,A02,A02,,,True,False,,,1,5976
+C,T05,single,A03,A03,A03,,,True,False,,,1,21169
+C,T06,single,A03,A03; A05,A03,A05,,False,False,,,0,12671
+C,T07,single,A04,A04,A04,,,True,False,,,0,1272
+C,T08,single,A05,A05,A05,,,True,False,,,2,15402
+C,T09,single,A05,A05,A05,,,True,False,,,1,9140
+C,T10,single,A06,A06,A06,,,True,False,,,0,1541
+C,T11,single,A07,A07,A07,,,True,False,,,0,13797
+C,T12,single,A07,A07,A07,,,True,False,,,1,1604
+C,T13,single,A08,A08,A08,,,True,False,,,0,5929
+C,T14,single,A09,A07,,A07,A09,False,False,,,0,13174
+C,T15,single,A10,A10,A10,,,True,False,,,0,1613
+C,T16,multi,A02; A07,A02; A07,A02; A07,,,True,False,,,1,5995
+C,T17,multi,A01; A05,A01; A07,A01,A07,A05,False,False,,,0,6147
+C,T18,multi,A03; A09,A03; A09,A03; A09,,,True,False,,,1,6025
+C,T19,multi,A06; A10,A06; A10,A06; A10,,,True,False,,,0,17529
+C,T20,multi,A04; A08,A08,A08,,A04,False,False,,,0,1666
+C,T21,multi,A02; A05; A07,A02; A07,A02; A07,,A05,False,False,,,0,3079
+C,T22,informal,A07,A07,A07,,,True,False,,,1,5132
+C,T23,informal,A09,A09,A09,,,True,False,,,1,6806
+C,T24,informal,A03,A03,A03,,,True,False,,,1,4539
+C,T25,informal,A05; A06,A06; A07,A06,A07,A05,False,False,,,0,6237
+C,T26,negative,,,,,,True,False,,,0,5870
+C,T27,negative,,,,,,True,False,,,0,5671
+C,T28,negative,,,,,,True,False,,,0,7433
+C,T29,negative,,,,,,True,False,,,0,6202
+C,T30,negative,,,,,,True,False,,,0,6700
+C,T31,out_of_scope,,,,,,True,False,,,0,5283

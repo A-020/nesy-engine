@@ -1,0 +1,31 @@
+﻿system,scenario,paraphrases,complete,original,paraphrase_conclusions,same_count,all_same
+A,T01,3,True,A01,P1: A01 | P2: A01 | P3: (none),2,False
+A,T04,3,True,A02,P1: A02 | P2: A02 | P3: A02,3,True
+A,T07,3,True,A04,P1: A04 | P2: A04 | P3: A04,3,True
+A,T10,3,True,A06,P1: A06 | P2: A06 | P3: A06,3,True
+A,T13,3,True,A08,P1: A08 | P2: A08 | P3: A08,3,True
+A,T16,3,True,A02; A07,P1: A02; A07 | P2: A02; A07 | P3: A02; A07,3,True
+A,T19,3,True,A06,P1: A06; A10 | P2: A06; A10 | P3: A06,1,False
+A,T22,3,True,A07,P1: A07 | P2: A07 | P3: (none),2,False
+A,T25,3,True,A05; A06,P1: A05; A06 | P2: A05 | P3: A05; A06,2,False
+A,T28,3,True,(none),P1: A03 | P2: A03 | P3: (none),1,False
+B,T01,3,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01; A02; A03; A04; A05; A06; A07; A08,2,False
+B,T04,3,True,A01; A02,P1: A01 | P2: A01; A02 | P3: A01; A02,2,False
+B,T07,3,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,3,True
+B,T10,3,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01,2,False
+B,T13,3,True,A01,P1: A01 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09 | P3: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,1,False
+B,T16,3,True,A01,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,0,False
+B,T19,3,True,A01; A02; A03; A04; A05; A06; A07; A08,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01,0,False
+B,T22,3,True,A01,P1: A01 | P2: A01 | P3: A01,3,True
+B,T25,3,True,A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,P1: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P2: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10 | P3: A01; A02; A03; A04; A05; A06; A07; A08; A09; A10,3,True
+B,T28,3,True,(none),P1: (none) | P2: (none) | P3: A01,2,False
+C,T01,1,True,A01,P1: A01,1,True
+C,T04,1,True,A02,P2: A02,1,True
+C,T07,1,True,A04,P2: A04,1,True
+C,T10,1,True,A06,P3: A06,1,True
+C,T13,1,True,A08,P1: A08,1,True
+C,T16,1,True,A02; A07,P2: A02; A07,1,True
+C,T19,1,True,A06; A10,P3: A06; A10,1,True
+C,T22,1,True,A07,P3: A07,1,True
+C,T25,1,True,A06; A07,P1: A06; A07,1,True
+C,T28,1,True,(none),P1: (none),1,True

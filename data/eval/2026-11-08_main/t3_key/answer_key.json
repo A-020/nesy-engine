@@ -1,0 +1,125 @@
+{
+  "seed": 20261108,
+  "answers": {
+    "1": {
+      "system": "C",
+      "scenario": "T07"
+    },
+    "2": {
+      "system": "A",
+      "scenario": "T19"
+    },
+    "3": {
+      "system": "A",
+      "scenario": "T16"
+    },
+    "4": {
+      "system": "B",
+      "scenario": "T19"
+    },
+    "5": {
+      "system": "C",
+      "scenario": "T25"
+    },
+    "6": {
+      "system": "B",
+      "scenario": "T22"
+    },
+    "7": {
+      "system": "B",
+      "scenario": "T16"
+    },
+    "8": {
+      "system": "B",
+      "scenario": "T25"
+    },
+    "9": {
+      "system": "C",
+      "scenario": "T04"
+    },
+    "10": {
+      "system": "B",
+      "scenario": "T28"
+    },
+    "11": {
+      "system": "B",
+      "scenario": "T01"
+    },
+    "12": {
+      "system": "A",
+      "scenario": "T28"
+    },
+    "13": {
+      "system": "A",
+      "scenario": "T07"
+    },
+    "14": {
+      "system": "C",
+      "scenario": "T28"
+    },
+    "15": {
+      "system": "B",
+      "scenario": "T04"
+    },
+    "16": {
+      "system": "C",
+      "scenario": "T10"
+    },
+    "17": {
+      "system": "C",
+      "scenario": "T22"
+    },
+    "18": {
+      "system": "A",
+      "scenario": "T04"
+    },
+    "19": {
+      "system": "C",
+      "scenario": "T19"
+    },
+    "20": {
+      "system": "C",
+      "scenario": "T01"
+    },
+    "21": {
+      "system": "B",
+      "scenario": "T13"
+    },
+    "22": {
+      "system": "A",
+      "scenario": "T22"
+    },
+    "23": {
+      "system": "A",
+      "scenario": "T25"
+    },
+    "24": {
+      "system": "A",
+      "scenario": "T01"
+    },
+    "25": {
+      "system": "C",
+      "scenario": "T16"
+    },
+    "26": {
+      "system": "A",
+      "scenario": "T13"
+    },
+    "27": {
+      "system": "A",
+      "scenario": "T10"
+    },
+    "28": {
+      "system": "B",
+      "scenario": "T07"
+    },
+    "29": {
+      "system": "C",
+      "scenario": "T13"
+    },
+    "30": {
+      "system": "B",
+      "scenario": "T10"
+    }
+  }
+}
