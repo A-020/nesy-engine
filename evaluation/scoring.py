@@ -20,6 +20,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from engine.evaluation import prf
 from evaluation.design import SYSTEMS, T2_RUNS, Design
+from evaluation.ratings import STATEMENTS, analyse as analyse_ratings
 from evaluation.runner import read_jsonl
 from language.kb_names import NameIndex
 
@@ -324,7 +325,8 @@ def _t1_table(rows: Sequence[dict]) -> List[str]:
 
 
 def build_summary(design: Design, t1: Sequence[dict], t2: Sequence[dict], t3: Sequence[dict],
-                  t4: Sequence[dict], packet_note: str, name: str) -> str:
+                  t4: Sequence[dict], packet_note: str, name: str,
+                  ratings: Optional[Dict[str, Any]] = None) -> str:
     lines = [f"# Formal evaluation: {name}", ""]
     counts = {s: sum(r["system"] == s for r in t1) for s in SYSTEMS}
     partial = any(v < len(design.scenarios) for v in counts.values())
@@ -371,7 +373,43 @@ def build_summary(design: Design, t1: Sequence[dict], t2: Sequence[dict], t3: Se
         table.append([system, len(rows), total, _rate(sum(r["strict"] for r in rows), total),
                       _rate(sum(r["id_mention"] for r in rows), total)])
     lines += _table(["System", "Answers", "Sentences", "Strict citation share", "ID mention share"], table)
+    lines += [""] + _ratings_section(ratings)
     return "\n".join(lines) + "\n"
+
+
+def _ratings_section(ratings: Optional[Dict[str, Any]]) -> List[str]:
+    if ratings is None:
+        return ["Human ratings: not received yet (`t3_ratings/t3_responses.csv`)."]
+    lines = ["### T3 human ratings", "",
+             f"{len(ratings['raters'])} raters ({', '.join(ratings['raters'])}) rated the {ratings['answers']} "
+             "blind answers from 1 (strongly disagree) to 5 (strongly agree) on three statements: "
+             "Traceable (I can trace why this answer was given), Verifiable (I could verify the claims "
+             "against a source) and Clear (the answer is clear). The ratings are joined with "
+             "`t3_key/answer_key.json`. Mean and SD (sample) are over the individual ratings, so n is "
+             "answers times raters. Per answer figures are in `results_T3_ratings.csv`.", ""]
+    table = []
+    for system in SYSTEMS:
+        row: List[Any] = [system]
+        for statement in STATEMENTS:
+            s = next((r for r in ratings["by_system"]
+                      if r["system"] == system and r["statement"] == statement), None)
+            row += [s["mean"], s["sd"], s["n"]] if s else [None, None, 0]
+        table.append(row)
+    lines += _table(["System"] + [f"{st} {h}" for st in STATEMENTS for h in ("mean", "SD", "n")], table)
+    lines += ["", "Agreement between raters, Krippendorff's alpha (ordinal), over all answers:", ""]
+    lines += _table(["Statement", "Answers", "Ratings", "Alpha (ordinal)"],
+                    [[a["statement"], a["units"], a["ratings"], a["alpha_ordinal"]] for a in ratings["alpha"]])
+    lines += [""]
+    if ratings["gaps"]:
+        lines += [f"**Gaps:** {len(ratings['gaps'])} answer and statement cells lack a rating:", ""]
+        lines += [f"- Answer {g['answer']} {g['statement']}: missing {', '.join(g['missing_raters'])}"
+                  for g in ratings["gaps"]]
+    else:
+        lines += [f"Completeness: every answer has {len(ratings['raters'])} ratings on every statement "
+                  "(no gaps)."]
+    if ratings["problems"]:
+        lines += ["", "Problems in the ratings file:", ""] + [f"- {p}" for p in ratings["problems"]]
+    return lines
 
 
 def score_run(directory: Path, design: Design, packet_note: str = "") -> Dict[str, Any]:
@@ -382,6 +420,10 @@ def score_run(directory: Path, design: Design, packet_note: str = "") -> Dict[st
                       t3_rows(answers, design), t4_rows(answers, design))
     for name, rows in (("T1", t1), ("T2", t2), ("T3", t3), ("T4", t4)):
         write_csv(directory / f"results_{name}.csv", rows)
-    summary = build_summary(design, t1, t2, t3, t4, packet_note, directory.name)
+    ratings = analyse_ratings(directory)
+    if ratings is not None:
+        write_csv(directory / "results_T3_ratings.csv", ratings["per_answer"])
+    summary = build_summary(design, t1, t2, t3, t4, packet_note, directory.name, ratings)
     (directory / "summary.md").write_text(summary, encoding="utf-8")
-    return {"t1": t1, "t2": t2, "t3": t3, "t4": t4, "summary": summary, "answers": len(answers)}
+    return {"t1": t1, "t2": t2, "t3": t3, "t4": t4, "summary": summary, "answers": len(answers),
+            "ratings": ratings}

@@ -39,3 +39,23 @@ Objective part: share of sentences with a citation, on the T1 answers of the 10 
 | A | 10 | 69 | 1.000 | 0.304 |
 | B | 10 | 31 | 0.000 | 0.226 |
 | C | 10 | 13 | 0.000 | 0.231 |
+
+### T3 human ratings
+
+8 raters (R5, R4, R2, R9, R8, R10, R3, R11) rated the 30 blind answers from 1 (strongly disagree) to 5 (strongly agree) on three statements: Traceable (I can trace why this answer was given), Verifiable (I could verify the claims against a source) and Clear (the answer is clear). The ratings are joined with `t3_key/answer_key.json`. Mean and SD (sample) are over the individual ratings, so n is answers times raters. Per answer figures are in `results_T3_ratings.csv`.
+
+| System | Traceable mean | Traceable SD | Traceable n | Verifiable mean | Verifiable SD | Verifiable n | Clear mean | Clear SD | Clear n |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 4.338 | 0.941 | 80 | 4.450 | 0.980 | 80 | 4.350 | 0.943 | 80 |
+| B | 3.875 | 0.960 | 80 | 3.712 | 1.203 | 80 | 4.225 | 0.993 | 80 |
+| C | 3.663 | 0.941 | 80 | 3.888 | 0.981 | 80 | 4.162 | 1.012 | 80 |
+
+Agreement between raters, Krippendorff's alpha (ordinal), over all answers:
+
+| Statement | Answers | Ratings | Alpha (ordinal) |
+| --- | --- | --- | --- |
+| Traceable | 30 | 240 | 0.097 |
+| Verifiable | 30 | 240 | 0.119 |
+| Clear | 30 | 240 | -0.028 |
+
+Completeness: every answer has 8 ratings on every statement (no gaps).
