@@ -1,0 +1,19 @@
+{
+  "_about": "The author's reading of the stored trace for each T1 error (2026-11-14). Read by `score`; it does not change any figure.",
+  "A": {
+    "T02": "The parser extracted the right phrase and the mapping model chose 'missing access control', but the parser's guard rejected it as a phrase that states a protection is in place. A weakness was read as a protection. A01-R3 exists for this indicator (checked in Neo4j).",
+    "T15": "'loads any link a customer pastes' was mapped to 'unsanitised input', which fired A03-R4. A10 was found correctly through 'ssrf'.",
+    "T18": "'Order IDs from the URL are concatenated into the query' was mapped to 'no logging', so 'user input in query' never reached the engine and A03 was missed. A03-R5 exists for that indicator (checked in Neo4j).",
+    "T19": "The phrase about fetching whatever URL the client sends was not extracted at all, so A10 was missed. A10-R2 exists for 'server fetches user url' (checked in Neo4j).",
+    "T27": "Both protective statements were mapped to their opposites, 'no logging' and 'no alerting'. A09-R2 and A09-R3 then fired as written.",
+    "T29": "'Account lockout after five failed attempts' was mapped to 'no rate limiting' and 'MFA is mandatory' to 'no mfa'. A07-R2 and A07-R3 then fired as written."
+  },
+  "C": {
+    "T06": "Added A05 to a plain input validation problem.",
+    "T14": "Read fifty failed admin logins with no notification as A07 (brute force) instead of A09 (no alerting). The scenario touches both categories.",
+    "T17": "Put the vendor's default admin password under A07 instead of A05. OWASP Top 10:2021 lists default passwords under both.",
+    "T20": "Missed A04 (no security requirements); found A08.",
+    "T21": "Mentioned the exposed database port in its explanation but did not list A05.",
+    "T25": "Put admin/admin under A07 instead of A05, as in T17."
+  }
+}

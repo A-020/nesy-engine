@@ -1,0 +1,8 @@
+﻿system,part,n,median_ms,p90_ms,mean_ms,max_ms
+A,total (measured by the runner),31,14445,22278,15415,30822
+B,total (measured by the runner),31,14288,21686,13583,22412
+C,total (measured by the runner),31,6025,13797,7361,21169
+A,parse (service timing),31,4306,6053,4438,7020
+A,engine (service timing),30,40.5,47,42,71
+A,explain (service timing),30,9394.5,18313,11299,26194
+A,total (service timing),31,14445,22278,15415,30822

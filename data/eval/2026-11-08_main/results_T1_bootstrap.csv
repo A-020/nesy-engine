@@ -1,0 +1,6 @@
+﻿measure,estimate,ci_low,ci_high,share_at_or_below_zero
+A,0.9091,0.8302,0.9706,
+B,0.2111,0.1625,0.2625,
+C,0.8615,0.7606,0.9524,
+F1 difference A-B,0.698,0.622,0.7714,0.0
+F1 difference A-C,0.0476,-0.0927,0.1776,0.2646

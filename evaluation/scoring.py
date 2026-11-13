@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from engine.evaluation import prf
+from evaluation import analysis
 from evaluation.design import SYSTEMS, T2_RUNS, Design
 from evaluation.ratings import STATEMENTS, analyse as analyse_ratings
 from evaluation.runner import read_jsonl
@@ -31,6 +32,7 @@ _BESIDE = re.compile(r"beside (\S+) belongs")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[])")
 _ABBREV = re.compile(r"\b(e\.g|i\.e|etc|vs)\.", re.IGNORECASE)
 _STRICT_CITE = re.compile(r"https?://|\[\d+\]")
+SYNONYMS_FILE = Path(__file__).resolve().parent.parent / "data" / "synonyms.json"
 _ID_MENTION = re.compile(r"\b(?:A(?:0[1-9]|10)|T\d{4}(?:\.\d{3})?|TA\d{4}|CWE-\d+|CVE-\d{4}-\d+|M1\d{3})\b")
 
 
@@ -326,7 +328,8 @@ def _t1_table(rows: Sequence[dict]) -> List[str]:
 
 def build_summary(design: Design, t1: Sequence[dict], t2: Sequence[dict], t3: Sequence[dict],
                   t4: Sequence[dict], packet_note: str, name: str,
-                  ratings: Optional[Dict[str, Any]] = None) -> str:
+                  ratings: Optional[Dict[str, Any]] = None,
+                  extra_t1: Optional[List[str]] = None) -> str:
     lines = [f"# Formal evaluation: {name}", ""]
     counts = {s: sum(r["system"] == s for r in t1) for s in SYSTEMS}
     partial = any(v < len(design.scenarios) for v in counts.values())
@@ -341,6 +344,7 @@ def build_summary(design: Design, t1: Sequence[dict], t2: Sequence[dict], t3: Se
     lines += ["", "Macro averages are over the OWASP categories present in the expected or predicted "
                   "sets of the scored rows. The wrong-pair rule does not judge a name found in no KB "
                   "entry, or a technique ID outside the KB subset (those are the unjudged pairs).", ""]
+    lines += list(extra_t1 or [])
 
     lines += ["## T2 determinism", ""]
     table = []
@@ -412,6 +416,11 @@ def _ratings_section(ratings: Optional[Dict[str, Any]]) -> List[str]:
     return lines
 
 
+def partial_t1(t1: Sequence[dict], design: Design) -> bool:
+    """True until every system has answered every T1 scenario (the analysis needs them all)."""
+    return any(sum(r["system"] == s for r in t1) < len(design.scenarios) for s in SYSTEMS)
+
+
 def score_run(directory: Path, design: Design, packet_note: str = "") -> Dict[str, Any]:
     answers = read_jsonl(directory / "answers.jsonl")
     kb = json.loads((directory / "kb_names.json").read_text(encoding="utf-8"))
@@ -423,7 +432,18 @@ def score_run(directory: Path, design: Design, packet_note: str = "") -> Dict[st
     ratings = analyse_ratings(directory)
     if ratings is not None:
         write_csv(directory / "results_T3_ratings.csv", ratings["per_answer"])
-    summary = build_summary(design, t1, t2, t3, t4, packet_note, directory.name, ratings)
+    extra = None
+    if not partial_t1(t1, design):
+        vocabulary = set(json.loads(SYNONYMS_FILE.read_text(encoding="utf-8")))
+        result = analysis.analyse(t1, answers, design, vocabulary)
+        write_csv(directory / "results_T1_significance.csv", result["mcnemar"])
+        write_csv(directory / "results_T1_bootstrap.csv", result["bootstrap"]["rows"])
+        write_csv(directory / "results_T1_errors.csv", result["errors"])
+        write_csv(directory / "results_T1_timing.csv", result["timing"])
+        notes_file = directory / "error_notes.json"
+        notes = json.loads(notes_file.read_text(encoding="utf-8")) if notes_file.exists() else None
+        extra = analysis.summary_lines(result, notes)
+    summary = build_summary(design, t1, t2, t3, t4, packet_note, directory.name, ratings, extra)
     (directory / "summary.md").write_text(summary, encoding="utf-8")
     return {"t1": t1, "t2": t2, "t3": t3, "t4": t4, "summary": summary, "answers": len(answers),
             "ratings": ratings}
