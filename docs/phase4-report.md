@@ -6,7 +6,10 @@ Models for Explainable Cybersecurity Reasoning. Universiti Teknologi PETRONAS.
 This report describes Phase 4: the web application that makes the Phase 1 to 3 system usable.
 It states what was planned, what was built, where the work deviated from the plan and why, how
 the result was tested, and what limits remain. The detailed record of every task, with its
-design choices, bugs and test results, is in `CLAUDE.md`.
+design choices, bugs and test results, is in [development-log.md](development-log.md).
+
+The figures are as of the end of Phase 4 (2026-11-08). The formal evaluation that followed is
+in [evaluation-report.md](evaluation-report.md).
 
 ## 1. Aim and plan
 

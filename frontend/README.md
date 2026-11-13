@@ -5,7 +5,7 @@ TanStack Query, React Router, D3.js and zod.
 
 ## Run
 
-Start the backend first (from the project root, see `CLAUDE.md`), then:
+Start the backend first (from the project root, see the [main README](../README.md)), then:
 
 ```powershell
 cd frontend

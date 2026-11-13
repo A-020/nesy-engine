@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config'
 import { cspPlugin } from './csp.js'
 
 // The FastAPI backend (Phase 4, Stage A). 127.0.0.1, not localhost: on Windows
-// localhost tries IPv6 first and adds a delay (see CLAUDE.md).
+// localhost tries IPv6 first and adds a delay (see README.md, Setup).
 const API_TARGET = process.env.NESY_API ?? 'http://127.0.0.1:8000'
 
 // https://vite.dev/config/

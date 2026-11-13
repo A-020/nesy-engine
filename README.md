@@ -38,6 +38,20 @@ The user chooses the model for each message. The system never switches models by
 models measured in Phase 3 are qwen3:4b (local) and gemini-3.5-flash-lite (cloud); the model
 menu shows these by default and labels any other model "not evaluated".
 
+## Results in brief
+
+On the 31 held-out scenarios (details in [docs/evaluation-report.md](docs/evaluation-report.md)):
+
+| System | Micro F1 (95% interval) | Exact match | Wrong ID-name pairs | Sentences citing a KB fact |
+| --- | --- | --- | --- | --- |
+| Hybrid (this system, qwen3:4b) | 0.909 (0.830 to 0.971) | 25 of 31 | 0 | 100% |
+| qwen3:4b alone | 0.211 (0.163 to 0.263) | 4 of 31 | 76 | 0% |
+| gemini-3.5-flash-lite alone | 0.862 (0.761 to 0.952) | 25 of 31 | 0 | 0% |
+
+The hybrid is far more accurate than the same small model alone (McNemar p < 0.001). It is not
+shown to be more accurate than Gemini (p = 1), but every sentence it writes cites a knowledge
+base fact, and its conclusions and result hashes are identical over repeated runs.
+
 ## Requirements
 
 - Windows (tested), Python **3.9** (Experta fails on 3.10 and later), Node.js 22 or later.
@@ -87,7 +101,7 @@ To try the interface without Neo4j or models, set `SERVICE_BACKEND=mock` in `.en
 
 | Command | What it runs |
 | --- | --- |
-| `python -m pytest tests -q` | Backend, engine and language tests (843). Never calls Gemini or Ollama |
+| `python -m pytest tests -q` | Backend, engine, language and evaluation tests (922). Never calls Gemini or Ollama |
 | `python -m pytest tests -q --cov=api --cov-report=term-missing` | The same, with coverage of `api/` (99%) |
 | `cd frontend; npm run check` | Type check and frontend unit tests (239) |
 | `cd frontend; npm run lint` | oxlint |
@@ -105,6 +119,7 @@ Run the Python commands from the project root: some tests read files by relative
 | `python -m scripts.check_cited` | Phase 3: cited formatter and checker (acceptance, coverage) |
 | `python -m scripts.check_describe` | Phase 3: intent and describe topic accuracy |
 | `python -m scripts.replay_checker` | Replays the current checker over every stored Phase 3 run (no model calls) |
+| `python -m scripts.formal_eval score --name main` | Formal evaluation: scores the stored run (no model calls). See `docs/evaluation-report.md` |
 | `python -m scripts.export_runs` | Exports every answer for evaluation (`data/exports/`, CSV and JSON; filters `--mode --intent --status --since --until`) |
 | `python -m scripts.run_backward A03 T1190` | Proves goals with backward chaining |
 | `python -m scripts.refresh_cves --dry-run` | Previews a CVE refresh from the NVD API |
@@ -118,8 +133,10 @@ because it holds users' questions.
 nesy-engine/
 ├── api/         FastAPI backend (Phase 4): auth, chats, messages (SSE), models, admin, security
 ├── cypher/      Rule creation scripts for Neo4j Browser (Phase 1)
-├── data/        Scenarios, synonyms and stored evaluation results
+├── data/        Scenarios, synonyms and stored evaluation results (see data/README.md)
+├── docs/        Phase 4 report, formal evaluation report, development log
 ├── engine/      Normaliser, forward and backward chaining, severity, CVE lookup, pipeline (Phase 2)
+├── evaluation/  Formal evaluation: design, runner, scoring, blind packet, ratings, analysis
 ├── frontend/    React frontend (Phase 4); e2e/ holds the browser tests
 ├── kb/          Neo4j connection and knowledge snapshot loader
 ├── language/    Parser, cited formatter, checker, model providers, NeSyService (Phase 3)
@@ -152,10 +169,13 @@ remaining risk is Python 3.9, which no longer receives security fixes (see the P
 
 ## Documentation
 
-- `docs/phase4-report.md`: the Phase 4 write-up: what was built, the deviations from the plan,
-  testing, security and limitations.
-- `CLAUDE.md`: the detailed audit record of every task.
-- `frontend/README.md`: the frontend in more detail.
+| Document | Content |
+| --- | --- |
+| [docs/evaluation-report.md](docs/evaluation-report.md) | The formal evaluation: hybrid against qwen3:4b and Gemini alone, with significance tests, error analysis and human ratings |
+| [docs/phase4-report.md](docs/phase4-report.md) | The web application: what was built, deviations from the plan, testing, security and limitations |
+| [docs/development-log.md](docs/development-log.md) | The record of every Phase 4 task: design choices, bugs found and test results |
+| [data/README.md](data/README.md) | What each scenario set and result file is |
+| [frontend/README.md](frontend/README.md) | The frontend in more detail |
 
 ## Using the engine from Python
 

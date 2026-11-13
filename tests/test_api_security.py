@@ -1,5 +1,5 @@
 """Task 4.20: security review fixes. Each test repeats a probe from the review that showed
-the problem before the fix (see CLAUDE.md, Task 4.20)."""
+the problem before the fix (see docs/development-log.md, Task 4.20)."""
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
