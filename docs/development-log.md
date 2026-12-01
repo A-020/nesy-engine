@@ -1641,3 +1641,8 @@ The appendix files exported on 2026-11-14 are now in the repository, in `appendi
 Each file states its source (the run manifest of `data/eval/2026-11-08_main` and the KB
 fingerprint). `appendix_export.zip` is a copy of the folder and is git-ignored. The files were
 checked for private data before the commit; none was found.
+
+## CLAUDE.md kept local (2026-12-01)
+
+`CLAUDE.md` (the working rules for the coding assistant) is no longer tracked and is now
+git-ignored, at the user's request. The file stays in the project folder for local use.
