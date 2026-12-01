@@ -15,7 +15,6 @@ No Neo4j, Ollama or Gemini is used.
 import asyncio
 import csv
 import io
-import time
 from types import SimpleNamespace
 
 import pytest

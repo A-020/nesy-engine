@@ -6,7 +6,7 @@ import urllib.error
 import pytest
 
 from language import config, registry
-from language.providers import GeminiProvider, ProviderError
+from language.providers import GeminiProvider
 from language.providers.gemini import to_gemini_schema
 from language.schema import model_json_schema
 

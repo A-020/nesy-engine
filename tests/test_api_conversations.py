@@ -125,7 +125,7 @@ def test_order_is_pinned_then_most_recent(app, alice):
 
 
 def test_search_titles_and_message_text(app, alice):
-    a = new_chat(alice, "Login page review")
+    new_chat(alice, "Login page review")
     b = new_chat(alice, "Other")
     add_message(app, b["id"], "Our API shows stack traces")
     new_chat(alice, "Unrelated")

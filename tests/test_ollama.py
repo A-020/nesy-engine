@@ -7,7 +7,7 @@ import urllib.error
 import pytest
 
 from language import config, registry
-from language.providers import OllamaProvider, ProviderError
+from language.providers import OllamaProvider
 from language.schema import model_json_schema
 
 GOOD = '{"intent": "assess", "indicators": ["no rate limiting"], "goal": null}'

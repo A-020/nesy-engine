@@ -1602,3 +1602,23 @@ Answer time (T1; median, nearest-rank 90th percentile): A 14.45 s, 22.28 s; B 14
 C 6.03 s, 13.80 s. A's split: parse 4.31 s, 6.05 s; engine 40 ms, 47 ms; explain 9.39 s, 18.31 s
 (engine and explain n = 30: T31 was out of scope). C's times include the runner's Gemini pacing
 (10 requests a minute) and network time.
+
+## Code tidy before publishing (2026-12-01)
+
+What was done:
+- Removed `scripts/cited_formatter.py`, `scripts/router.py` and `scripts/service.py`. They were
+  older copies of the modules in `language/` and nothing imported them.
+- Removed unused imports in four test files, one unused variable in
+  `tests/test_api_conversations.py` and one empty f-string prefix in `evaluation/scoring.py`
+  (the generated summary text is unchanged).
+
+Checks: a secret scan of the tracked files and the history found no keys or passwords. A linter
+(ruff, run from outside the project) and `npm run lint` found nothing else worth changing: the
+`print` calls are the output of command-line scripts, and the frontend warnings are in the
+generated UI components.
+
+Decisions: the task tags in comments (such as "Task 4.20") are kept, because they link the code to
+this log. `engine/` and `language/` are not changed (frozen); they keep two unused imports, one
+unused loop variable and a stale model name in a comment in `language/config.py`.
+
+Tests: backend 922 passed.

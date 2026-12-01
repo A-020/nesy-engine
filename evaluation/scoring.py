@@ -334,7 +334,7 @@ def build_summary(design: Design, t1: Sequence[dict], t2: Sequence[dict], t3: Se
     counts = {s: sum(r["system"] == s for r in t1) for s in SYSTEMS}
     partial = any(v < len(design.scenarios) for v in counts.values())
     lines += ["## T1 accuracy and hallucination", ""]
-    lines += [f"Scenarios answered: " + ", ".join(f"{s} {counts[s]} of {len(design.scenarios)}" for s in SYSTEMS), ""]
+    lines += ["Scenarios answered: " + ", ".join(f"{s} {counts[s]} of {len(design.scenarios)}" for s in SYSTEMS), ""]
     lines += _t1_table(t1)
     if partial:
         common = set.intersection(*[{r["scenario"] for r in t1 if r["system"] == s} for s in SYSTEMS]) if t1 else set()

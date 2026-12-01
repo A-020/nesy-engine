@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from api.config import Settings
 from api.main import create_app
-from api.models import Conversation, Message, Run
+from api.models import Message, Run
 from api.stages import InstrumentedRouter, instrument, run_with_stages
 
 SECRET = "test-secret-" + "x" * 24
