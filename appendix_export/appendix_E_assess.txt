@@ -1,0 +1,72 @@
+APPENDIX E1: FULL AUDIT TRAIL OF THE INTERIM REPORT SAMPLE (assessment)
+
+User text: My web application login page accepts unsanitised user input in SQL queries, has no rate limiting on login attempts and exposes verbose error messages including stack traces.
+
+Indicators: the sample parse from the interim report, Section 4.2 (data/sample_input.json),
+passed through the engine's normaliser. No language model was called.
+
+  'unsanitised input'            -> unsanitised input (EXACT, score 1.0)
+  'no parameterised queries'     -> no parameterized (SYNONYM, score 1.0)
+  'no rate limiting'             -> no rate limiting (EXACT, score 1.0)
+  'verbose error messages'       -> verbose error (SYNONYM, score 1.0)
+  'exposes stack traces'         -> stack trace exposed (SYNONYM, score 1.0)
+
+Canonical indicators: no parameterized, no rate limiting, stack trace exposed, unsanitised input, verbose error
+Unmatched: (none)
+
+AUDIT TRAIL (step | level | rule | sentence)
+
+  1 | L1 Detection                | A05-C1       | The combined rule fired because 'stack trace exposed' and 'verbose error' were observed. Security Misconfiguration (A05) is confirmed.
+  2 | L1 Detection                | A03-R2       | The rule fired because 'no parameterized' was observed. Injection (A03) is confirmed.
+  3 | L1 Detection                | A03-R4       | The rule fired because 'unsanitised input' was observed. Injection (A03) is confirmed.
+  4 | L1 Detection                | A05-R4       | The rule fired because 'stack trace exposed' was observed. Security Misconfiguration (A05) is confirmed.
+  5 | L1 Detection                | A05-R6       | The rule fired because 'verbose error' was observed. Security Misconfiguration (A05) is confirmed.
+  6 | L1 Detection                | A07-R3       | The rule fired because 'no rate limiting' was observed. Identification and Authentication Failures (A07) is confirmed.
+  7 | L2 Technique chaining       | CHAIN-TECH   | A03 can be exploited by 3 MITRE technique(s): T1059, T1189, T1190.
+  8 | L2 Technique chaining       | CHAIN-TECH   | A05 can be exploited by 5 MITRE technique(s): T1046, T1078.001, T1133, T1530, T1595.
+  9 | L2 Technique chaining       | CHAIN-TECH   | A07 can be exploited by 6 MITRE technique(s): T1078, T1110, T1110.004, T1539, T1550, T1556.
+ 10 | L3 Tactic chaining          | CHAIN-TACTIC | T1046 supports the tactic(s): discovery.
+ 11 | L3 Tactic chaining          | CHAIN-TACTIC | T1059 supports the tactic(s): execution.
+ 12 | L3 Tactic chaining          | CHAIN-TACTIC | T1078 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth.
+ 13 | L3 Tactic chaining          | CHAIN-TACTIC | T1078.001 supports the tactic(s): initial-access, persistence, privilege-escalation, stealth.
+ 14 | L3 Tactic chaining          | CHAIN-TACTIC | T1110 supports the tactic(s): credential-access.
+ 15 | L3 Tactic chaining          | CHAIN-TACTIC | T1110.004 supports the tactic(s): credential-access.
+ 16 | L3 Tactic chaining          | CHAIN-TACTIC | T1133 supports the tactic(s): initial-access, persistence.
+ 17 | L3 Tactic chaining          | CHAIN-TACTIC | T1189 supports the tactic(s): initial-access.
+ 18 | L3 Tactic chaining          | CHAIN-TACTIC | T1190 supports the tactic(s): initial-access.
+ 19 | L3 Tactic chaining          | CHAIN-TACTIC | T1530 supports the tactic(s): collection.
+ 20 | L3 Tactic chaining          | CHAIN-TACTIC | T1539 supports the tactic(s): credential-access.
+ 21 | L3 Tactic chaining          | CHAIN-TACTIC | T1550 supports the tactic(s): lateral-movement.
+ 22 | L3 Tactic chaining          | CHAIN-TACTIC | T1556 supports the tactic(s): persistence, defense-impairment, credential-access.
+ 23 | L3 Tactic chaining          | CHAIN-TACTIC | T1595 supports the tactic(s): reconnaissance.
+ 24 | L4 Mitigation and severity  | MIT-OWASP    | 3 OWASP mitigation(s) retrieved for A03.
+ 25 | L4 Mitigation and severity  | MIT-OWASP    | 3 OWASP mitigation(s) retrieved for A05.
+ 26 | L4 Mitigation and severity  | MIT-OWASP    | 3 OWASP mitigation(s) retrieved for A07.
+ 27 | L4 Mitigation and severity  | MIT-MITRE    | 3 MITRE mitigation(s) retrieved for T1046.
+ 28 | L4 Mitigation and severity  | MIT-MITRE    | 9 MITRE mitigation(s) retrieved for T1059.
+ 29 | L4 Mitigation and severity  | MIT-MITRE    | 8 MITRE mitigation(s) retrieved for T1078.
+ 30 | L4 Mitigation and severity  | MIT-MITRE    | 2 MITRE mitigation(s) retrieved for T1078.001.
+ 31 | L4 Mitigation and severity  | MIT-MITRE    | 4 MITRE mitigation(s) retrieved for T1110.
+ 32 | L4 Mitigation and severity  | MIT-MITRE    | 4 MITRE mitigation(s) retrieved for T1110.004.
+ 33 | L4 Mitigation and severity  | MIT-MITRE    | 5 MITRE mitigation(s) retrieved for T1133.
+ 34 | L4 Mitigation and severity  | MIT-MITRE    | 5 MITRE mitigation(s) retrieved for T1189.
+ 35 | L4 Mitigation and severity  | MIT-MITRE    | 8 MITRE mitigation(s) retrieved for T1190.
+ 36 | L4 Mitigation and severity  | MIT-MITRE    | 6 MITRE mitigation(s) retrieved for T1530.
+ 37 | L4 Mitigation and severity  | MIT-MITRE    | 6 MITRE mitigation(s) retrieved for T1539.
+ 38 | L4 Mitigation and severity  | MIT-MITRE    | 7 MITRE mitigation(s) retrieved for T1550.
+ 39 | L4 Mitigation and severity  | MIT-MITRE    | 9 MITRE mitigation(s) retrieved for T1556.
+ 40 | L4 Mitigation and severity  | MIT-MITRE    | 1 MITRE mitigation(s) retrieved for T1595.
+ 41 | L4 Mitigation and severity  | SEV-AGG      | Scores A03=8.5 (midpoint of 7.0-10.0), A05=7.0 (midpoint of 5.0-9.0), A07=7.5 (midpoint of 6.0-9.0). The composite score is the highest score, 8.5, which is HIGH on the CVSS v3.1 scale.
+
+RULE PATH: [A05-C1] -> [A03-R2] -> [A03-R4] -> [A05-R4] -> [A05-R6] -> [A07-R3]
+
+SEVERITY
+
+  Category  Name                                            Score  Confidence Detected by
+  A03       Injection                                         8.5  MEDIUM     A03-R2, A03-R4
+  A05       Security Misconfiguration                         7.0  HIGH       A05-C1, A05-R4, A05-R6
+  A07       Identification and Authentication Failures        7.5  MEDIUM     A07-R3
+  Composite score: 8.5  Level: HIGH
+
+RESULT HASH: 61339e496c90afae39acc65b81c7530139ecc39481ab5ce5c1b2ac9a004ad54f
+KB FINGERPRINT: 14d02d6863e40a65cc0ce8b82a98f21da5f6938087d4fd89630fa0578b01d686

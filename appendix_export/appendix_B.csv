@@ -1,0 +1,34 @@
+﻿technique_id,name,tactics,exploits_owasp
+T1018,Remote System Discovery,discovery,A10
+T1040,Network Sniffing,"credential-access, discovery",A02
+T1046,Network Service Discovery,discovery,A05
+T1059,Command and Scripting Interpreter,execution,A03
+T1068,Exploitation for Privilege Escalation,privilege-escalation,A01
+T1070,Indicator Removal,stealth,A09
+T1072,Software Deployment Tools,"execution, lateral-movement",A08
+T1078,Valid Accounts,"initial-access, persistence, privilege-escalation, stealth","A01, A07"
+T1078.001,Default Accounts,"initial-access, persistence, privilege-escalation, stealth",A05
+T1083,File and Directory Discovery,discovery,A01
+T1110,Brute Force,credential-access,A07
+T1110.004,Credential Stuffing,credential-access,A07
+T1133,External Remote Services,"initial-access, persistence",A05
+T1189,Drive-by Compromise,initial-access,A03
+T1190,Exploit Public-Facing Application,initial-access,"A03, A06"
+T1195,Supply Chain Compromise,initial-access,A08
+T1203,Exploitation for Client Execution,execution,A06
+T1210,Exploitation of Remote Services,lateral-movement,A06
+T1499,Endpoint Denial of Service,impact,A04
+T1530,Data from Cloud Storage,collection,A05
+T1539,Steal Web Session Cookie,credential-access,A07
+T1548,Abuse Elevation Control Mechanism,privilege-escalation,A01
+T1550,Use Alternate Authentication Material,lateral-movement,A07
+T1552,Unsecured Credentials,credential-access,A02
+T1552.005,Cloud Instance Metadata API,credential-access,A10
+T1554,Compromise Host Software Binary,persistence,A08
+T1556,Modify Authentication Process,"persistence, defense-impairment, credential-access",A07
+T1557,Adversary-in-the-Middle,"credential-access, collection",A02
+T1565,Data Manipulation,impact,A04
+T1595,Active Scanning,reconnaissance,A05
+T1600,Weaken Encryption,defense-impairment,A02
+T1685.001,Disable or Modify Windows Event Log,defense-impairment,A09
+T1685.002,Disable or Modify Cloud Log,defense-impairment,A09

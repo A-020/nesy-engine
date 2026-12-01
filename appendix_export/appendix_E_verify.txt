@@ -1,0 +1,38 @@
+APPENDIX E2: PROOF TREE (verify, backward chaining)
+
+User text: Could an attacker get initial access? There is no MFA on the admin panel.
+
+Goal: initial-access (ATT&CK tactic TA0001). Evidence phrase: 'no MFA', normalised to no mfa.
+The goal and phrase were extracted by hand, as the parser would; no language model was called.
+
+Result: PROVEN (proved by T1078)
+
+PROOF TREE
+
+initial-access (tactic) [PROVEN]
+    T1078 Valid Accounts (technique) [PROVEN]
+        A01 Broken Access Control (vulnerability) [NOT PROVEN]
+            missing: no evidence; any one of: bypass authorization, idor, missing access control, privilege escalation
+        A07 Identification and Authentication Failures (vulnerability) [PROVEN]
+            evidence: [A07-R2] satisfied by no mfa
+    T1078.001 Default Accounts (technique) [NOT PROVEN]
+        A05 Security Misconfiguration (vulnerability) [NOT PROVEN]
+            missing: no evidence; any one of: debug mode, default credentials, open port, stack trace exposed, unnecessary service, verbose error
+    T1133 External Remote Services (technique) [NOT PROVEN]
+        A05 Security Misconfiguration (vulnerability) [NOT PROVEN] (shown above)
+    T1189 Drive-by Compromise (technique) [NOT PROVEN]
+        A03 Injection (vulnerability) [NOT PROVEN]
+            missing: no evidence; any one of: no input validation, no parameterized, raw sql query, unsanitised input, user input in query
+    T1190 Exploit Public-Facing Application (technique) [NOT PROVEN]
+        A03 Injection (vulnerability) [NOT PROVEN] (shown above)
+        A06 Vulnerable and Outdated Components (vulnerability) [NOT PROVEN]
+            missing: no evidence; any one of: deprecated component, known cve, old version, outdated library, unpatched
+    T1195 Supply Chain Compromise (technique) [NOT PROVEN]
+        A08 Software and Data Integrity Failures (vulnerability) [NOT PROVEN]
+            missing: no evidence; any one of: insecure deserialization, supply chain, unsigned code, unverified update
+
+Each goal is proven if any child is proven (a tactic by a technique, a technique by an
+OWASP category it exploits, a category by a detection rule whose indicators are all present).
+A subtree that occurs twice is shown once.
+
+KB FINGERPRINT: 14d02d6863e40a65cc0ce8b82a98f21da5f6938087d4fd89630fa0578b01d686

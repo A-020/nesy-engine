@@ -25,3 +25,6 @@ frontend/dist/
 # Test coverage data (pytest-cov)
 .coverage
 htmlcov/
+
+# Appendix zip (a copy of appendix_export/)
+appendix_export.zip

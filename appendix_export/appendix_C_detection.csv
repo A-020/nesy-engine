@@ -1,0 +1,67 @@
+﻿rule_id,type,required_indicators,concludes_owasp,owasp_name
+A01-C1,combined,"idor, missing access control",A01,Broken Access Control
+A01-C2,combined,"bypass authorization, privilege escalation",A01,Broken Access Control
+A01-R1,single,bypass authorization,A01,Broken Access Control
+A01-R2,single,idor,A01,Broken Access Control
+A01-R3,single,missing access control,A01,Broken Access Control
+A01-R4,single,privilege escalation,A01,Broken Access Control
+A02-C1,combined,"http not https, plain text",A02,Cryptographic Failures
+A02-C2,combined,"no encryption, plain text",A02,Cryptographic Failures
+A02-R1,single,http not https,A02,Cryptographic Failures
+A02-R2,single,md5,A02,Cryptographic Failures
+A02-R3,single,no encryption,A02,Cryptographic Failures
+A02-R4,single,plain text,A02,Cryptographic Failures
+A02-R5,single,sha1,A02,Cryptographic Failures
+A02-R6,single,weak cipher,A02,Cryptographic Failures
+A03-C1,combined,"no parameterized, raw sql query",A03,Injection
+A03-C2,combined,"unsanitised input, user input in query",A03,Injection
+A03-R1,single,no input validation,A03,Injection
+A03-R2,single,no parameterized,A03,Injection
+A03-R3,single,raw sql query,A03,Injection
+A03-R4,single,unsanitised input,A03,Injection
+A03-R5,single,user input in query,A03,Injection
+A04-C1,combined,"missing security requirement, no threat model",A04,Insecure Design
+A04-R1,single,insecure design pattern,A04,Insecure Design
+A04-R2,single,missing security requirement,A04,Insecure Design
+A04-R3,single,no threat model,A04,Insecure Design
+A05-C1,combined,"stack trace exposed, verbose error",A05,Security Misconfiguration
+A05-C2,combined,"debug mode, stack trace exposed",A05,Security Misconfiguration
+A05-C3,combined,"default credentials, open port",A05,Security Misconfiguration
+A05-R1,single,debug mode,A05,Security Misconfiguration
+A05-R2,single,default credentials,A05,Security Misconfiguration
+A05-R3,single,open port,A05,Security Misconfiguration
+A05-R4,single,stack trace exposed,A05,Security Misconfiguration
+A05-R5,single,unnecessary service,A05,Security Misconfiguration
+A05-R6,single,verbose error,A05,Security Misconfiguration
+A06-C1,combined,"known cve, outdated library",A06,Vulnerable and Outdated Components
+A06-C2,combined,"known cve, unpatched",A06,Vulnerable and Outdated Components
+A06-R1,single,deprecated component,A06,Vulnerable and Outdated Components
+A06-R2,single,known cve,A06,Vulnerable and Outdated Components
+A06-R3,single,old version,A06,Vulnerable and Outdated Components
+A06-R4,single,outdated library,A06,Vulnerable and Outdated Components
+A06-R5,single,unpatched,A06,Vulnerable and Outdated Components
+A07-C1,combined,"brute force, no rate limiting",A07,Identification and Authentication Failures
+A07-C2,combined,"no mfa, weak password policy",A07,Identification and Authentication Failures
+A07-R1,single,brute force,A07,Identification and Authentication Failures
+A07-R2,single,no mfa,A07,Identification and Authentication Failures
+A07-R3,single,no rate limiting,A07,Identification and Authentication Failures
+A07-R4,single,session not invalidated,A07,Identification and Authentication Failures
+A07-R5,single,weak password policy,A07,Identification and Authentication Failures
+A08-C1,combined,"unsigned code, unverified update",A08,Software and Data Integrity Failures
+A08-R1,single,insecure deserialization,A08,Software and Data Integrity Failures
+A08-R2,single,supply chain,A08,Software and Data Integrity Failures
+A08-R3,single,unsigned code,A08,Software and Data Integrity Failures
+A08-R4,single,unverified update,A08,Software and Data Integrity Failures
+A09-C1,combined,"no logging, no monitoring",A09,Security Logging and Monitoring Failures
+A09-C2,combined,"no alerting, no monitoring",A09,Security Logging and Monitoring Failures
+A09-R1,single,audit trail missing,A09,Security Logging and Monitoring Failures
+A09-R2,single,no alerting,A09,Security Logging and Monitoring Failures
+A09-R3,single,no logging,A09,Security Logging and Monitoring Failures
+A09-R4,single,no monitoring,A09,Security Logging and Monitoring Failures
+A10-C1,combined,"server fetches user url, unvalidated url",A10,Server-Side Request Forgery
+A10-C2,combined,"internal network access, server fetches user url",A10,Server-Side Request Forgery
+A10-C3,combined,"internal network access, ssrf",A10,Server-Side Request Forgery
+A10-R1,single,internal network access,A10,Server-Side Request Forgery
+A10-R2,single,server fetches user url,A10,Server-Side Request Forgery
+A10-R3,single,ssrf,A10,Server-Side Request Forgery
+A10-R4,single,unvalidated url,A10,Server-Side Request Forgery

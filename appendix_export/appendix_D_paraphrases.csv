@@ -1,0 +1,31 @@
+﻿scenario_id,paraphrase,text
+T01,P1,Editing the numeric identifier in the order page address allows me to view orders that belong to other customers.
+T01,P2,i just swapped the last digits in the order link and another person's order came up on my screen
+T01,P3,The details of a different customer's order are displayed when the number at the end of the order link is altered.
+T16,P1,"User passwords are protected only by the MD5 hash function, and automated scripts are able to submit thousands of login attempts every minute."
+T16,P2,passwords are md5 hashed and bots can hammer the login with thousands of guesses a minute
+T16,P3,"Our login form does not stop bots from trying thousands of passwords per minute, and the stored passwords are MD5 hashes."
+T22,P1,"The login page places no limit on attempts, so a password can be tried many times without being blocked."
+T22,P2,"login page no limit lah, try password how many times also won't kena block"
+T22,P3,"Nothing is ever blocked on the login page, because passwords may be attempted repeatedly with no restriction."
+T28,P1,"All database queries are parameterised through prepared statements, and the server validates all input."
+T28,P2,we use prepared statements for every query and validate inputs server side
+T28,P3,"Server-side validation is applied to inputs, and prepared statements are used for each query."
+T04,P1,The credit card numbers of our customers are stored in the database in unencrypted form.
+T04,P2,"our customers' card numbers are just sitting in the db, not encrypted at all"
+T04,P3,No encryption is applied to the credit card numbers that the database holds for customers.
+T19,P1,"Our image proxy depends on an outdated library that has a publicly disclosed CVE, and it requests any URL supplied by the client."
+T19,P2,"image proxy uses an old lib with a known cve, plus it'll grab any url the client gives it"
+T19,P3,"Whatever URL a client submits is retrieved by the image proxy, which also relies on an old library for which a CVE has been published."
+T25,P1,"Our WordPress plugins have not been updated for a long time, and the default admin/admin login still works."
+T25,P2,"wordpress plugins long time never update already, default admin admin login also still working"
+T25,P3,"The default admin/admin login remains usable on our WordPress site, and its plugins have not been updated in a long while."
+T07,P1,"No threat analysis was carried out for the checkout flow, and its design was driven only by speed."
+T07,P2,"we never sat down to think about threats, checkout was just built to be quick"
+T07,P3,"Speed was the sole consideration when the checkout process was designed, and the team did not analyse potential threats."
+T10,P1,Our website is built on a release of its framework that has been out of support for three years.
+T10,P2,site still on a framework version thats been EOL for 3 years now
+T10,P3,"Support for the framework version used by this site ended three years ago, and the site has not moved off it."
+T13,P1,The application installs plugins obtained from a mirror and does not verify their signatures.
+T13,P2,"plugins come off some mirror and go straight in, nobody checks the signature"
+T13,P3,"Signature verification is not performed on plugins, which are downloaded from a mirror before being installed."

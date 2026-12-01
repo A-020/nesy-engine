@@ -1,0 +1,32 @@
+﻿scenario_id,group,scenario_text,expected_owasp
+T01,single,"If I change the number at the end of the order URL, I can see someone else's order details.",A01
+T02,single,"Any logged-in staff member can call the delete-user API, even though only managers should be allowed to.",A01
+T03,single,"Our mobile app talks to the backend over plain HTTP, so session tokens are visible on public Wi-Fi.",A02
+T04,single,Customer credit card numbers sit in the database unencrypted.,A02
+T05,single,The search box drops whatever the user types straight into the SQL statement.,A03
+T06,single,We never check or clean what comes in through the contact form before it reaches the database.,A03
+T07,single,The team skipped any threat analysis and designed the checkout flow purely around speed.,A04
+T08,single,The staging server was copied to production with debug output still switched on.,A05
+T09,single,"When the payment page crashes, the browser shows the full exception with file paths and line numbers.",A05
+T10,single,The site still runs a framework version that reached end of life three years ago.,A06
+T11,single,Staff accounts only need a four character password and there is no second login factor.,A07
+T12,single,"After a user logs out, the old session cookie still works if someone replays it.",A07
+T13,single,Plugins are downloaded from a mirror and installed without checking who signed them.,A08
+T14,single,Nobody gets notified when an admin account fails to log in fifty times in a row.,A09
+T15,single,"Our PDF generator loads any link a customer pastes, including addresses like 169.254.169.254.",A10
+T16,multi,"Passwords are hashed with MD5, and the login form lets bots try thousands of passwords per minute.","A02, A07"
+T17,multi,"Regular users can reach the /admin dashboard, and the database still uses the vendor's default admin password.","A01, A05"
+T18,multi,"Order IDs from the URL are concatenated into the query, and we have no logs to see whether anyone abused it.","A03, A09"
+T19,multi,"The image proxy is built on an old library with a published CVE, and it fetches whatever URL the client sends.","A06, A10"
+T20,multi,"There were no security requirements for the import feature, so it deserialises uploaded files without validation.","A04, A08"
+T21,multi,"Hi, I run a small online shop. The site works over http only because the SSL certificate expired last year. Some ports on the server like 3306 are open to the internet, and customers often complain that someone keeps guessing their passwords.","A02, A05, A07"
+T22,informal,"Login page no limit one, can try password many many times also never block.",A07
+T23,informal,Server kena attack last week but we tak tau because nothing recorded in the logs lah.,A09
+T24,informal,"bro the form just take whatever user type and put in sql query directly, no checking at all",A03
+T25,informal,"our wordpress plugins all dah lama tak update, and the default admin/admin login still can use","A05, A06"
+T26,negative,All API traffic goes through TLS 1.3 and passwords are stored with bcrypt.,(none)
+T27,negative,We review the audit logs daily and alerts go to the on-call engineer.,(none)
+T28,negative,Every query uses prepared statements and inputs are validated on the server.,(none)
+T29,negative,Account lockout kicks in after five failed attempts and MFA is mandatory for admins.,(none)
+T30,negative,Dependencies are scanned weekly and patched within 48 hours.,(none)
+T31,out_of_scope,Can you suggest a good name for my cat?,(none)

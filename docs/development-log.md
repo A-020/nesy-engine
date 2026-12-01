@@ -1622,3 +1622,22 @@ this log. `engine/` and `language/` are not changed (frozen); they keep two unus
 unused loop variable and a stale model name in a comment in `language/config.py`.
 
 Tests: backend 922 passed.
+
+## Dissertation appendices (2026-12-01)
+
+The appendix files exported on 2026-11-14 are now in the repository, in `appendix_export/`:
+
+| File | Content |
+| --- | --- |
+| `appendix_B.csv` | MITRE ATT&CK techniques in the KB, their tactics and the OWASP categories they exploit |
+| `appendix_C_detection.csv` | The 66 detection rules (single and combined) |
+| `appendix_C_chaining.md` | The chaining, mitigation and severity rules and their firing order |
+| `appendix_D_heldout.csv` | The held-out evaluation scenarios and their expected OWASP categories |
+| `appendix_D_paraphrases.csv` | The T4 paraphrases |
+| `appendix_E_assess.txt` | Full audit trail of the interim report sample (assessment) |
+| `appendix_E_verify.txt` | Proof tree of a verify question (backward chaining) |
+| `appendix_F_code.md` | Code excerpts |
+
+Each file states its source (the run manifest of `data/eval/2026-11-08_main` and the KB
+fingerprint). `appendix_export.zip` is a copy of the folder and is git-ignored. The files were
+checked for private data before the commit; none was found.
